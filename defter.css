@@ -1,0 +1,14 @@
+/* Cep defteri: biten derslerin cümleleri; kâğıtta beyaz A4 */
+.tepe{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:4px var(--p) 30px}.tepe h1,.bos h1{font-size:clamp(40px,4.6vw,84px)}.tepe p{font-size:20px;margin-top:8px}
+.alan{padding:0 var(--p) 30px;-webkit-user-select:text;user-select:text}.alan h2{display:flex;align-items:center;gap:14px;font-size:34px;padding-bottom:18px}.alan h2::before{content:"";width:8px;height:34px;border-radius:4px;background:color-mix(in srgb,var(--r) 80%,var(--y))}
+.uniteler{columns:3 340px;column-gap:40px}.uniteler section{break-inside:avoid;padding-bottom:24px}.uniteler h3{font-weight:600;font-size:18px;letter-spacing:-.01em;padding-bottom:4px}
+.uniteler a{display:block;margin:0 -14px;padding:8px 14px 10px;border-radius:18px}.uniteler a:hover{background:var(--kart)}.uniteler b{display:block;font-weight:600;font-size:21px;line-height:1.28;letter-spacing:-.015em}.uniteler span{font-size:16px;line-height:1.3}
+.bos{padding:clamp(40px,16vh,170px) var(--p)}.bos p{font-size:22px;max-width:36ch;margin:18px 0 28px}
+@media (max-width:899px),(max-width:1000px) and (max-height:499px){.tepe{padding-bottom:22px}.tepe h1,.bos h1{font-size:28px}.tepe p{font-size:17px;margin-top:4px}.tepe .dugme{width:auto;min-height:44px;padding:8px 22px;font-size:16px}.alan{padding-bottom:16px}.alan h2{font-size:24px;padding-bottom:12px}.alan h2::before{height:24px;width:6px}.uniteler b{font-size:18px}.bos{padding-top:40px}.bos p{font-size:18px;margin:12px 0 22px}}
+@media print{
+  @page{size:A4;margin:15mm}
+  html,html.koyu{--z:#fff;background:#fff;color-scheme:light}body,.koyu body{--y:#12110f;font-size:10.5pt;line-height:1.35;overflow:visible}
+  .ust,.tepe .dugme{display:none}.tepe{padding:0 0 7mm}.tepe h1{font-size:24pt}.tepe p{font-size:11pt;margin-top:1mm}
+  .alan{padding:0 0 4mm}.alan h2{font-size:16pt;padding-bottom:3mm;break-after:avoid}.alan h2::before{height:6mm;width:1.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .uniteler{columns:2;column-gap:9mm}.uniteler section{padding-bottom:4mm}.uniteler h3{font-size:10.5pt;padding-bottom:1mm}.uniteler a{margin:0;padding:0 0 2mm}.uniteler b{font-size:11.5pt}.uniteler span{font-size:9.5pt}
+}

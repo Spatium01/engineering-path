@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b4672">
+<meta name="description" content="FRC yapısını profil ve perçinle kur, maç yüküyle sına, nerede kırıldığını gör, güçlendir.">
+<title>Kır ve güçlendir · Engineering Path</title>
+<link rel="icon" href="data:,">
+<script src="../../mod.js"></script>
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../../kapi.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="salon yapi">
+<canvas id="alan" tabindex="0" role="application" aria-label="Kurma alanı. Ok tuşları noktalar arasında gezer, Enter profili başlatır ve bitirir, E seçer, Delete söker, S sınar."></canvas>
+<header id="bas">
+  <a class="geri" href="../../simulasyon.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Simülasyonlar</a>
+  <div class="araclar">
+    <button id="gorevler" class="hap" type="button">Görevler</button>
+    <button id="ipucu" class="hap" type="button">İpucu</button>
+    <button id="ayrinti" class="hap" type="button">Ayrıntı</button>
+    <button id="geri" class="hap yuv" type="button" aria-label="Geri al" title="Geri al"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 010 12h-2"/></svg></button>
+    <button id="ses" class="hap yuv" type="button" aria-label="Ses" title="Ses" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="dalga" d="M17 9a4 4 0 010 6"/></svg></button>
+  </div>
+  <h1 id="cumle" aria-live="polite"></h1>
+  <div id="olcu"><div id="kg"></div><div id="sag"></div></div>
+</header>
+<div id="etiketler" aria-hidden="true"></div>
+<div id="buyut" hidden></div>
+<div id="serit" role="toolbar" aria-label="Seçilen parça" hidden></div>
+<footer id="alt">
+  <div id="raf" role="toolbar" aria-label="Parçalar"></div>
+  <div id="is"><button id="kir" class="dugme ikinci" type="button" hidden>Kır</button><button id="sina" class="dugme" type="button">Sına</button></div>
+</footer>
+<img id="suruk" alt="" hidden>
+<dialog id="liste" aria-label="Görevler"></dialog>
+<dialog id="bilgi" aria-label="Ayrıntı"></dialog>
+<noscript><p>Simülasyon için JavaScript açık olmalı.</p></noscript>
+<script defer src="../../marka.js"></script>
+<script defer src="../../lib/three.min.js"></script>
+<script defer src="../../lib/model.js"></script>
+<script defer src="../../malzeme.js"></script>
+<script defer src="../../lib/core.js"></script>
+<script defer src="../../lib/parts.js"></script>
+<script defer src="../../lib/models.js"></script>
+<script defer src="../../isik.js"></script>
+<script defer src="../../kayit.js?v=6"></script>
+<script defer src="../../kapi.js" data-kapi="yapi"></script>
+<script defer src="hesap.js"></script>
+<script defer src="gorev.js"></script>
+<script defer src="yikim.js"></script>
+<script defer src="profil.js"></script>
+<script defer src="sahne.js"></script>
+<script defer src="ses.js"></script>
+<script defer src="oyun.js"></script>
+</body>
+</html>

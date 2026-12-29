@@ -1,0 +1,82 @@
+/* Ayarla ve Sür. Oda: çam. */
+:root{--z:#1f5f63;color-scheme:dark}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{--k:#17494c;--k2:#2f7074;position:fixed;inset:0;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-size:17px;line-height:1.35}
+#saha{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+[hidden]{display:none!important}
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 28px;pointer-events:none}header>*{pointer-events:auto}
+.geri{display:flex;align-items:center;gap:6px;min-height:44px;font-weight:600}.geri:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.dugme{width:auto;min-height:54px;padding:10px 26px}.dugme.ikinci{--ton:var(--k)}.dugme.ikinci:hover{background:#123b3e}
+#parkurlar{display:flex;gap:4px;padding:4px;border-radius:28px;background:var(--k)}
+#parkurlar button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:none;font-weight:600;cursor:pointer;white-space:nowrap}#parkurlar button:hover{background:var(--k2)}#parkurlar [aria-pressed=true],#parkurlar [aria-pressed=true]:hover{background:#fff;color:#12110f}
+#surus{display:none;gap:8px}#surus .dugme{min-height:44px;padding:0 20px;font-size:16px}
+
+#ayar,#sonuc{position:absolute;left:0;top:0;bottom:0;width:436px;padding:80px 28px 28px;background:var(--z);display:flex;flex-direction:column;justify-content:flex-end}header{z-index:2}
+#ayar h1{font-size:76px;margin-left:-3px}#is{margin:12px 0 22px;font-size:20px}
+#cipler{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#cipler button{display:flex;flex-direction:column;align-items:flex-start;padding:10px 18px 9px;border:0;border-radius:22px;background:var(--k);cursor:pointer;text-align:left;font-size:15px;line-height:1.25}#cipler button:hover{background:var(--k2)}
+#cipler b{font-weight:600;font-size:25px;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}#cipler small{font-size:15px;font-weight:500;letter-spacing:0}
+#cipler .tek{grid-column:1/-1}
+#cipler [aria-pressed=true],#cipler [aria-pressed=true]:hover{background:#fff;color:#12110f}
+.kaydir{display:block;padding:14px 0 6px}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;cursor:pointer;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--k)}input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--k)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#fff}input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:#fff}
+#soz{min-height:46px}
+.alt{display:flex;gap:8px;margin-top:16px}.alt .dugme:first-child{flex:1}#sur{font-size:22px;background:#c23a31;color:#fff}#sur:hover{background:#a92e26}
+
+#egri{position:fixed;right:20px;bottom:20px;width:380px;padding:20px 22px 14px;border-radius:26px;background:var(--z)}#egri svg{display:block;width:100%;height:auto;overflow:visible;stroke:none;stroke-width:0;stroke-linecap:butt}#egri figcaption{font-size:14px;margin-top:6px;opacity:.85}
+#egri text{fill:#fff;font:500 14px "IBM Plex Sans",sans-serif}
+
+#hud{position:absolute;top:0;left:50%;transform:translateX(-50%);min-width:300px;padding:12px 24px 14px;border-radius:0 0 34px 34px;background:var(--z);text-align:center;white-space:nowrap;pointer-events:none}
+#saat{font-size:76px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}#fark{margin-top:4px;font-size:20px;font-weight:600;min-height:27px}
+#fark i{font-style:normal;display:inline-block;padding:3px 14px;border-radius:16px;background:var(--k)}#fark i.iyi{background:#9fc5ad;color:#12110f}#fark i.kotu{background:#ea6565;color:#12110f}
+#gosterge{position:absolute;left:20px;bottom:20px;padding:12px 26px 12px 14px;border-radius:30px;background:var(--z);display:flex;align-items:center;gap:20px;pointer-events:none}#gosterge svg{width:128px;height:128px;stroke:none;stroke-width:0}
+#gosterge dl{display:grid;gap:4px}#gosterge dt{font-size:14px;line-height:1.1}#gosterge dd{margin:0;font-size:25px;font-weight:600;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}#gosterge .dus{color:#fbbf24}
+#ates{position:absolute;right:28px;bottom:28px;min-width:104px;height:104px;border-radius:52px;font-size:24px;background:#fbbf24;color:#12110f;touch-action:none}#ates:hover{background:#fbbf24}#ates.kapali{background:var(--k);color:#fff}
+
+#sonuc h2{font-size:92px;font-variant-numeric:tabular-nums;margin-left:-4px;white-space:nowrap}#sonuc h2 small{font-size:32px;letter-spacing:-.01em}#s-fark{margin-top:8px;font-size:21px;font-weight:600}#s-soz{margin:8px 0 18px;font-size:19px}
+.renk{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#renkler{display:flex;padding:4px;border-radius:24px;background:var(--k)}#renkler button{min-height:40px;padding:0 16px;border:0;border-radius:20px;background:none;font-weight:600;font-size:16px;cursor:pointer}#renkler [aria-pressed=true],#renkler [aria-pressed=true]:hover{background:#fff;color:#12110f}
+#olcek{display:flex;align-items:center;gap:3px;font-size:15px}#olcek i{width:14px;height:14px;border-radius:7px}#olcek i:first-of-type{margin-left:5px}#olcek i:last-of-type{margin-right:5px}
+
+#cizelge{width:100%;height:auto;margin-bottom:auto;overflow:visible;stroke:none;stroke-width:0;stroke-linecap:butt}#cizelge text{fill:#fff;font:500 14px "IBM Plex Sans",sans-serif}
+[data-hal=sur] .geri{padding:0 18px 0 10px;margin-left:-10px;border-radius:22px;background:var(--k)}
+
+/* hangi bölüm ne zaman */
+#hud,#gosterge,#ates,#sonuc{display:none}
+[data-hal=sur] #hud{display:block}[data-hal=sur] #gosterge,[data-hal=sur] #surus{display:flex}[data-hal=sur].at #ates{display:block}[data-hal=sur] :is(#ayar,#egri,#parkurlar){display:none}
+[data-hal=son] #sonuc{display:flex}[data-hal=son] :is(#ayar,#egri){display:none}
+[data-hal=yukle] :is(#ayar,#egri,header nav){visibility:hidden}
+#yok{position:absolute;inset:auto 24px 40%;text-align:center;font-size:22px}
+
+#cubuk{display:none}#cubuk i{position:absolute;width:128px;height:128px;margin:-64px;border-radius:50%;background:var(--k);opacity:.55;pointer-events:none}#cubuk b{position:absolute;left:34px;top:34px;width:60px;height:60px;border-radius:50%;background:#fff}
+#cubuk .sol{left:92px;bottom:92px;top:auto}#cubuk .sag{right:92px;bottom:92px;left:auto}
+.dokun[data-hal=sur] #cubuk{display:block}
+.dokun #gosterge{left:auto;right:12px;bottom:auto;top:128px;padding:10px 12px;border-radius:22px;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.dokun #gosterge svg{width:84px;height:84px}.dokun #gosterge dd{font-size:20px}.dokun #gosterge dt{font-size:13px}
+.dokun #ates{right:36px;bottom:176px;min-width:96px;height:80px;border-radius:40px}
+
+@media(max-width:1000px) and (min-width:700px) and (min-height:481px){#ayar h1{font-size:56px}#egri{width:280px}#ayar,#sonuc{width:380px}header{padding:0 20px}#parkurlar{display:grid;grid-template-columns:repeat(4,auto);align-self:flex-start;margin-top:8px}#parkurlar button{padding:0 14px}}
+@media(max-width:699px){
+  body{font-size:16px}header{height:52px;padding:0 14px}
+  #parkurlar{position:absolute;top:52px;left:12px;right:12px;overflow-x:auto;scrollbar-width:none}#parkurlar button{flex:none;padding:0 15px;font-size:15px}
+  #ayar,#sonuc{left:0;right:0;top:auto;bottom:0;width:auto;padding:14px 14px max(14px,env(safe-area-inset-bottom))}#ayar h1{display:none}#is{margin:0 0 8px;font-size:18px;font-weight:600}
+  #cipler button{padding:7px 16px 6px;font-size:14px}#cipler b{font-size:20px}.kaydir{padding:4px 0 0}#soz{min-height:42px;font-size:16px;line-height:1.3}.alt{margin-top:8px}.alt .dugme{padding:8px 18px}
+  #egri{position:static;flex:none;width:118px;padding:0}.anlat{display:flex;align-items:center;gap:16px}#soz{flex:1}#egri figcaption{display:none}#egri text{font-size:30px}#cizelge text{font-size:22px}.geri{padding:0 18px 0 10px;margin-left:-10px;border-radius:22px;background:var(--k)}
+  #cizelge{height:104px;width:auto;align-self:flex-start;margin-bottom:8px}#hud{top:56px;min-width:210px;padding:4px 14px 8px;border-radius:26px;left:12px;transform:none}#saat{font-size:56px}#fark{font-size:15px}
+  .dokun #gosterge{top:66px;right:14px}#surus .dugme{padding:0 16px}
+  #sonuc h2{font-size:64px}#sonuc h2 small{font-size:24px}#s-fark{margin-top:2px;font-size:18px}#s-soz{margin:4px 0 10px;font-size:17px}
+}
+@media(max-height:480px){
+  body{font-size:15px}header{height:46px;padding:0 max(16px,env(safe-area-inset-left))}#parkurlar{gap:2px}#parkurlar button{min-height:36px;padding:0 9px;font-size:15px}
+  #ayar,#sonuc{width:calc(346px + max(16px,env(safe-area-inset-left)));padding:46px 16px 12px max(16px,env(safe-area-inset-left))}#ayar h1,#is{display:none}
+  #cipler button{padding:5px 14px 4px;font-size:13px;border-radius:18px}#cipler b{font-size:18px}#cipler small{font-size:13px}.kaydir{padding:2px 0 0}input[type=range]{height:40px}#soz{min-height:38px;line-height:1.25}.alt{margin-top:8px}.dugme{min-height:44px;padding:6px 18px;font-size:16px}#sur{font-size:19px}
+  #egri{width:200px;right:12px;bottom:12px;padding:10px 14px 8px;border-radius:20px}#egri text{font-size:20px}#egri figcaption{display:none}
+  #cizelge{display:none}#hud{min-width:210px;padding:2px 16px 8px;border-radius:0 0 24px 24px}#saat{font-size:46px}#fark{font-size:16px;margin-top:2px}#surus .dugme{min-height:38px}
+  .dokun #gosterge{top:50px;right:16px;flex-direction:row}.dokun #gosterge svg{width:66px;height:66px}.dokun #gosterge dl{display:flex;gap:14px}.dokun #ates{right:176px;bottom:52px;width:88px}
+  #sonuc h2{font-size:52px}#sonuc h2 small{font-size:20px}#s-fark{margin-top:2px;font-size:17px}#s-soz{margin:2px 0 8px;font-size:16px}#renkler button{min-height:34px;padding:0 12px;font-size:15px}
+}
+@media(max-width:699px){.alt .dugme{width:auto}.dokun #ates{width:96px}}
+@media(prefers-reduced-motion:no-preference){#cipler button,#parkurlar button{transition:background-color .15s}}
+
+/* koyu mod */
+html.koyu{--z:#17494c}html.koyu body{--k:#103639;--k2:#1f5f63}

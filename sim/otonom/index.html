@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4f4">
+<meta name="description" content="Robotun 20 saniyelik otonomunu komut parçalarıyla kur, beş koşuda sına.">
+<title>Otonom kur · Engineering Path</title>
+<link rel="icon" href="data:,">
+<script src="../../mod.js"></script>
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../../kapi.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="oto">
+<canvas id="maket" aria-hidden="true"></canvas>
+<header id="ust"><a class="geri" href="../../simulasyon.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Simülasyonlar</span></a>
+  <button id="gorevler" class="hap" type="button" aria-expanded="false"></button><button id="ipucu" class="hap" type="button">İpucu</button><button id="kodac" class="hap" type="button" aria-expanded="false">Kod</button><button id="bilgi" class="hap" type="button" aria-expanded="false">Ayrıntı</button>
+  <button id="geri" class="hap yuv" type="button" aria-label="Geri al" title="Geri al"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 010 12h-2"/></svg></button></header>
+<h1 id="soz" aria-live="polite"></h1>
+<div id="yer"></div>
+<div id="tut"><svg id="plan" aria-hidden="true"></svg><div id="noktalar"></div><div id="aktif" aria-hidden="true"></div></div>
+<section id="panel" aria-label="Beş koşu"><h2 id="kac"></h2><div id="bes"></div><div class="is"><button id="oynat" class="dugme ikinci" type="button" aria-label="Oynat"></button><button id="dene" class="dugme" type="button">Beş koşu</button></div></section>
+<section id="ek" hidden aria-label="Ayrıntı"></section>
+<section id="serit" aria-label="Zaman şeridi"><div id="kay"><div id="ic"><div id="cetvel" role="slider" tabindex="0" aria-label="Zaman" aria-valuemin="0" aria-valuemax="20"></div><div id="bloklar"></div><div id="imlec" aria-hidden="true"><b></b></div><i id="yuva" hidden></i></div></div><div id="arac" role="group" aria-label="Seçili parça"></div></section>
+<footer id="raf" role="toolbar" aria-label="Parçalar"></footer>
+<p id="yok" hidden>Bu tarayıcı 3B çizemiyor; WebGL açık bir tarayıcı gerekir.</p>
+<noscript><p>Simülasyon için JavaScript açık olmalı.</p></noscript>
+<script defer src="../../marka.js"></script>
+<script defer src="../../lib/three.min.js"></script>
+<script defer src="../../lib/model.js"></script>
+<script defer src="../../malzeme.js"></script>
+<script defer src="../../lib/core.js"></script>
+<script defer src="../../lib/parts.js"></script>
+<script defer src="../../lib/frc.js"></script>
+<script defer src="../../lib/robot.js"></script>
+<script defer src="../../isik.js"></script>
+<script defer src="../../kayit.js?v=6"></script>
+<script defer src="../../kapi.js" data-kapi="otonom"></script>
+<script defer src="hesap.js"></script>
+<script defer src="program.js"></script>
+<script defer src="gorev.js"></script>
+<script defer src="serit.js"></script>
+<script defer src="maket.js"></script>
+<script defer src="oyun.js"></script>
+</body>
+</html>

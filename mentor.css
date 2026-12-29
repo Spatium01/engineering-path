@@ -1,0 +1,33 @@
+/* Mentor planları: solda sekiz plan, sağda seçilen planın zaman çizelgesi. Kâğıtta tek A4. */
+#mentor h1{font-size:clamp(40px,4.6vw,76px);padding:4px var(--p) 28px}
+.govde{display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:clamp(28px,4vw,72px);padding:0 var(--p) 56px;max-width:1500px;align-items:start}
+.birlikte{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding:0 var(--p) 26px;font-size:18px}.birlikte .git{font-size:18px}
+.planlar{position:sticky;top:20px;display:grid;gap:4px;margin-left:-20px}.planlar a{display:flex;align-items:center;min-height:50px;padding:8px 20px;border-radius:25px;font-weight:600;font-size:19px;line-height:1.2}.planlar a:hover{background:var(--kart)}.planlar [aria-current]{background:var(--dol)!important;color:var(--dy)}
+.plan{max-width:1000px;-webkit-user-select:text;user-select:text}.bas{display:flex;align-items:center;justify-content:space-between;gap:20px}.plan h2{font-size:clamp(32px,3.2vw,52px);line-height:1.05}.yazdir{min-height:50px;flex:none}
+.amac{font-size:21px;margin-top:8px}.hazirla{margin:4px 0 24px}
+.akis{padding:0;list-style:none}.akis>li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:28px}
+.dk{padding:18px 20px;background:var(--r);color:var(--ry);font-variant-numeric:tabular-nums}.akis>li+li .dk{margin-top:3px}.akis>li:first-child .dk{border-radius:22px 22px 0 0}.akis>li:last-child .dk{border-radius:0 0 22px 22px}
+.dk b{display:block;font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.02em}.dk span{font-size:17px}
+.sure5{min-height:104px}.sure10{min-height:176px}.ic{padding:16px 0 26px;max-width:70ch}
+.plan h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:4px}.plan h4{font-size:18px;font-weight:600}
+.soru{font-size:20px}.cevap{color:color-mix(in srgb,var(--y) 78%,var(--z))}
+.git{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:20px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.git:hover{text-decoration-thickness:4px}
+.pcli,.pcsiz{padding-top:4px}.ic:has(.pcli){display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:0 32px;max-width:none}.ic:has(.pcli) h3{grid-column:1/-1}.pcsiz p{margin-top:8px}
+.telefon .pcli,.telefon .pcsiz h4{display:none}.telefon .ic:has(.pcli){display:block}
+.is{padding-left:22px;list-style:decimal}.is li{margin-top:4px}.gozet{margin-top:8px;font-weight:600}
+@media (max-width:899px){
+  #mentor h1{font-size:28px;padding:4px var(--p) 10px}.birlikte{font-size:16px;padding-bottom:16px}.birlikte .git{font-size:16px}.govde{display:block;padding:0 var(--p) 32px}
+  .planlar{position:static;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 28px}.planlar a{min-height:48px;padding:6px 16px;font-size:16px;background:var(--kart)}
+  .plan{scroll-margin-top:16px}.plan h2{font-size:26px}.yazdir{width:auto;min-height:44px;padding:8px 22px;font-size:16px}.amac{font-size:18px}.hazirla{margin-bottom:18px}
+  .akis>li{grid-template-columns:72px minmax(0,1fr);gap:16px}.dk{padding:14px 10px}.dk b{font-size:20px}.dk span{font-size:15px}.sure5,.sure10{min-height:0}.ic{padding:12px 0 20px}.plan h3{font-size:19px}.soru,.git{font-size:18px}
+}
+@media (max-width:599px){.ic:has(.pcli){display:block}.pcsiz{padding-top:12px}.telefon .pcsiz{padding-top:0}.telefon .pcsiz p{margin-top:0}}
+@media print{
+  @page{size:A4;margin:14mm}
+  html,html.koyu{--z:#fff;background:#fff;color-scheme:light}body,.koyu body{--y:#12110f;font-size:11.5pt;line-height:1.4;overflow:visible}
+  .ust,#mentor h1,.birlikte,.planlar,.yazdir{display:none}.govde{display:block;padding:0;max-width:none}.plan{max-width:none}
+  .plan h2{font-size:26pt}.amac{font-size:13pt;margin-top:2mm}.hazirla{margin:1mm 0 6mm}
+  .akis>li{grid-template-columns:26mm minmax(0,1fr);gap:7mm;break-inside:avoid}.dk{padding:4mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.dk b{font-size:16pt}.dk span{font-size:11pt}
+  .sure5{min-height:26mm}.sure10{min-height:46mm}.ic{padding:3mm 0 5mm}.plan h3{font-size:14pt}.plan h4,.soru,.git{font-size:12pt}.git{min-height:0;text-decoration:none}
+  .telefon .pcli,.telefon .pcsiz h4{display:block}.ic:has(.pcli),.telefon .ic:has(.pcli){display:grid;grid-template-columns:1fr 1fr;gap:0 7mm}.pcli,.pcsiz{padding-top:1mm}.pcsiz p{margin-top:0}
+}

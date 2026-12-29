@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5f63">
+<meta name="description" content="Robotu ayarla, aynı parkuru sür, kendi hayaletinle yarış.">
+<title>Ayarla ve sür · Engineering Path</title>
+<link rel="icon" href="data:,">
+<script src="../../mod.js"></script>
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../../kapi.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="salon" data-hal="yukle">
+<canvas id="saha" tabindex="0" aria-label="Saha. WASD ya da oklarla sür, Q ve E ile döndür, boşlukla at."></canvas>
+<div id="cubuk" aria-hidden="true"><i class="sol"><b></b></i><i class="sag"><b></b></i></div>
+<header><a class="geri" href="../../simulasyon.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Simülasyonlar</a><nav id="parkurlar" aria-label="Parkur"></nav><div id="surus"><button class="dugme ikinci" id="bastan" type="button">Baştan</button><button class="dugme ikinci" id="vazgec" type="button">Ayar</button></div></header>
+<main>
+  <section id="ayar" aria-label="Robotun ayarı">
+    <h1 id="ad"></h1><p id="is"></p>
+    <div id="cipler"></div>
+    <label class="kaydir"><span class="sr" id="kad"></span><input id="k" type="range"></label>
+    <div class="anlat"><p id="soz" aria-live="polite"></p><figure id="egri"><svg viewBox="0 0 360 200" role="img" aria-label="Robotun itme gücü ve hızı"></svg><figcaption>Tutuş, akü, hazne, toplayıcı ve ağırlık merkezi örnek değerdir.</figcaption></figure></div>
+    <div class="alt"><button class="dugme" id="sur" type="button">Sür</button></div>
+  </section>
+  <section id="hud" aria-label="Sürüş"><div id="saat"></div><div id="fark" aria-live="polite"></div></section>
+  <div id="gosterge"><svg viewBox="-60 -60 120 120" aria-hidden="true"></svg><dl><div><dt>Hız</dt><dd id="g-hiz"></dd></div><div><dt>Akü</dt><dd id="g-aku"></dd></div><div id="g-hz"><dt>Hazne</dt><dd id="g-top"></dd></div></dl></div>
+  <button id="ates" class="dugme" type="button">At</button>
+  <section id="sonuc" aria-label="Sonuç"><svg id="cizelge" viewBox="0 -24 360 168" role="img" aria-label="Zamana göre değişim: sen ve hayalet"></svg><h2 id="s-puan"></h2><p id="s-fark"></p><p id="s-soz"></p>
+    <div class="renk"><div id="renkler" role="group" aria-label="İzin rengi"></div><span id="olcek"></span></div>
+    <label class="kaydir"><span class="sr">Tekrarda zaman</span><input id="zaman" type="range" min="0" max="1000" value="0"></label>
+    <div class="alt"><button class="dugme" id="ayarla" type="button">Ayarı değiştir</button><button class="dugme ikinci" id="yine" type="button">Yine sür</button></div>
+  </section>
+</main>
+<p id="yok" hidden>Bu tarayıcı 3B çizemiyor; WebGL açık bir tarayıcı gerekir.</p>
+<noscript><p>Simülasyon için JavaScript açık olmalı.</p></noscript>
+<script defer src="../../marka.js"></script>
+<script defer src="../../lib/three.min.js"></script>
+<script defer src="../../lib/model.js"></script>
+<script defer src="../../malzeme.js"></script>
+<script defer src="../../lib/core.js"></script>
+<script defer src="../../lib/parts.js"></script>
+<script defer src="../../lib/frc.js"></script>
+<script defer src="../../lib/robot.js"></script>
+<script defer src="../../isik.js"></script>
+<script defer src="../../kayit.js?v=6"></script>
+<script defer src="../../kapi.js" data-kapi="saha"></script>
+<script defer src="hesap.js"></script>
+<script defer src="parkur.js"></script>
+<script defer src="cizim.js"></script>
+<script defer src="oyun.js"></script>
+</body>
+</html>

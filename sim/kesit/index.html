@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5f63">
+<meta name="description" content="Aküden halıya, enkoderden kontrolcüye: bir FRC robotunun içine kesintisiz bir yolculuk.">
+<title>İçeri yolculuk · Engineering Path</title>
+<link rel="icon" href="data:,">
+<script src="../../mod.js"></script>
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../../kapi.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="salon kesit">
+<main id="yazi">
+<div class="bas"><a id="geri" href="../../simulasyon.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Simülasyonlar</a></div>
+<div id="metin">
+<h1 id="soz">Robot hazırlanıyor.</h1>
+<p id="bilgi"></p>
+<p id="deger"></p>
+<label id="ayar" hidden><span class="sr" id="ayarad"></span><input id="kol" type="range"></label>
+<div id="gorev" hidden><p id="hedef" aria-live="polite"></p><div id="dolu" aria-hidden="true"><i></i></div></div>
+<p id="ayrinti" hidden></p>
+<div id="dugmeler"><button id="oyna" class="dugme" type="button" hidden></button><button id="secenek" class="dugme ikinci" type="button" hidden></button><button id="ayr" class="dugme ikinci" type="button" aria-expanded="false" hidden>Ayrıntı</button></div>
+</div>
+<nav class="alt" aria-label="Yolculuk"><button id="onceki" class="yuvarlak yok" type="button" aria-label="Önceki durak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11.5l7-7 7 7"/></svg></button><button id="ileri" class="yuvarlak" type="button" aria-label="Sonraki durak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></button><button id="harita" class="dugme ikinci" type="button" aria-pressed="false">Harita</button><div id="olcek" aria-hidden="true"><i></i><span></span></div></nav>
+</main>
+<div id="cam"><canvas id="film" tabindex="0" role="application" aria-label="Robotun kesiti. Sol ve sağ ok nesneyi oynatır, yukarı ve aşağı ok duraklar arasında gezer."></canvas><div id="tut" aria-hidden="true" hidden></div><svg id="cizgiler" aria-hidden="true"></svg><div id="noktalar" hidden></div></div>
+<noscript><p>Yolculuk için JavaScript açık olmalı.</p></noscript>
+<script defer src="../../marka.js"></script>
+<script defer src="../../lib/three.min.js"></script>
+<script defer src="../../lib/model.js"></script>
+<script defer src="../../malzeme.js"></script>
+<script defer src="../../lib/core.js"></script>
+<script defer src="../../lib/parts.js"></script>
+<script defer src="../../lib/frc.js"></script>
+<script defer src="../../lib/robot.js"></script>
+<script defer src="../../lib/models.js"></script>
+<script defer src="../../kayit.js?v=6"></script>
+<script defer src="../../kapi.js" data-kapi="kesit"></script>
+<script defer src="hesap.js"></script>
+<script defer src="goruntu.js"></script>
+<script defer src="makine.js"></script>
+<script defer src="duraklar.js"></script>
+<script defer src="oyun.js"></script>
+</body>
+</html>

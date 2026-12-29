@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5f63">
+<title>Arıza avı · Engineering Path</title>
+<link rel="icon" href="data:,">
+<script src="../../mod.js"></script>
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../../kapi.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="menu">
+<canvas id="sahne" aria-hidden="true"></canvas>
+<div id="noktalar"></div>
+<header><a class="geri" href="../../simulasyon.html">Simülasyonlar</a><button id="vakalar" type="button">Vakalar</button><div id="saat" role="timer" aria-label="Maça kalan süre"><span>Maça</span><b>15:00</b></div></header>
+<h1 id="baslik" aria-live="polite" tabindex="-1"></h1>
+<main id="menu"></main>
+<section id="dosya" aria-label="Şüpheliler"></section>
+<section id="dizustu" aria-label="Dizüstü" hidden></section>
+<div id="onar" role="group" aria-label="Onarım"></div>
+<nav id="aletler" aria-label="Alet çantası"></nav>
+<button id="uzak" type="button" aria-label="Bütün robotu göster" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+<button id="takil" type="button">İpucu</button>
+<button id="calistir" type="button">Etkinleştir</button>
+<section id="neden" aria-label="Neden böyle oldu" hidden></section>
+<noscript><p>Bu simülasyon için JavaScript açık olmalı.</p></noscript>
+<script defer src="../../marka.js"></script>
+<script defer src="../../lib/three.min.js"></script>
+<script defer src="../../lib/model.js"></script>
+<script defer src="../../malzeme.js"></script>
+<script defer src="../../lib/core.js"></script>
+<script defer src="../../lib/parts.js"></script>
+<script defer src="../../lib/frc.js"></script>
+<script defer src="../../lib/robot.js"></script>
+<script defer src="../../lib/models.js"></script>
+<script defer src="../../lib/systemcore.js"></script>
+<script defer src="../../isik.js"></script>
+<script defer src="../../parcalar.js"></script>
+<script defer src="../../kayit.js?v=6"></script>
+<script defer src="../../kapi.js" data-kapi="ariza"></script>
+<script defer src="hesap.js"></script>
+<script defer src="vakalar.js"></script>
+<script defer src="sahne.js"></script>
+<script defer src="oyun.js"></script>
+</body>
+</html>

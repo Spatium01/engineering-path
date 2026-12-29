@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr" style="--z:#a92e26">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a92e26">
+<meta name="description" content="Rampada kalan robotu tek hamlede kurtar.">
+<title>Engineering Path · Robotu kurtar</title>
+<link rel="icon" href="data:,">
+<script src="mod.js"></script>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="salon">
+<main id="ekran" class="soruda kurtar">
+<div class="zemin"><canvas id="rampa" role="img" aria-label="Robot 15 derecelik rampanın önünde duruyor"></canvas><a class="yuvarlak" href="index.html#alan/mechanics/m02" aria-label="Salona dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a></div>
+<section class="yazi"><h1>Robot rampayı çıkamıyor</h1><p>Motor tekere doğrudan bağlı, dişli oranı 1:1. Tek şeyi değiştir, robot yeniden denesin.</p>
+<dl class="kuvvet"><div><dt>İten kuvvet</dt><dd id="iten"></dd><i id="itenc"></i></div><div><dt>Rampanın istediği</dt><dd id="gerek"></dd><i id="gerekc"></i></div></dl>
+<div class="secenek"><button class="sik" data-h="aku"><span>Dolu akü tak</span></button><button class="sik" data-h="hafif"><span>Robotu 10 kg hafiflet</span></button><button class="sik" data-h="disli"><span>Dişli oranını 6,75:1 yap</span></button></div>
+<div class="sonuc" id="sonuc" role="status"></div></section>
+</main>
+<script defer src="marka.js"></script>
+<script defer src="lib/three.min.js"></script>
+<script defer src="malzeme.js"></script>
+<script defer src="lib/core.js"></script>
+<script defer src="lib/parts.js"></script>
+<script defer src="lib/frc.js"></script>
+<script defer src="lib/robot.js"></script>
+<script defer src="isik.js"></script>
+<script defer src="kayit.js?v=6"></script>
+<script defer src="kurtar.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* Atölyede ne yanlış?: sahne ekranı doldurur, soru üstte, açıklama altta. */
+.ato{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:600px;overflow:hidden}.ato .ust{flex:none}
+.sor{flex:none;padding:0 var(--p)}.ad{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-variant-numeric:tabular-nums}.ad b,.say{font-weight:600}.sor h1{font-size:clamp(24px,6.6vw,52px);line-height:1.1}
+.sahne{flex:1;min-height:0;position:relative;margin:4px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent}.sahne canvas{position:absolute;inset:0;width:100%;height:100%}
+/* noktalar klavye ve ekran okuyucu içindir; bulununca işaret olur. Dolu daire: tehlikeydi, halka: zaten doğru */
+.nokta{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:50%;background:none;color:inherit;font:inherit;pointer-events:none}
+.nokta:is(.buldu,.dogru)::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--dol) center/18px no-repeat;animation:gel .35s cubic-bezier(.2,1.5,.4,1)}
+.nokta.buldu::after{background-color:#fbbf24;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%2312110f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.5 3.5L14 5.5'/%3E%3C/svg%3E")}
+.nokta.dogru::after{inset:12px;background:none;box-shadow:inset 0 0 0 4px var(--y),0 0 0 2px var(--z),inset 0 0 0 6px var(--z)}
+.nokta.goster{box-shadow:0 0 0 5px #fbbf24,0 0 0 8px #12110f;transform:scale(1.35);animation:nabiz 1s ease-in-out 3}
+@keyframes gel{from{transform:scale(0)}}@keyframes nabiz{50%{transform:scale(1.7)}}
+.duz{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-content:start;padding:10px;overflow:auto}.duz .nokta{position:relative;width:auto;height:auto;min-height:56px;margin:0;padding:8px 40px 8px 18px;border-radius:26px;background:var(--kart);font-weight:600;font-size:16px;line-height:1.25;text-align:left;cursor:pointer;pointer-events:auto}.duz .nokta::after{left:auto!important;right:8px!important;top:calc(50% - 13px)!important;bottom:auto!important;width:26px;height:26px}.duz .goster{transform:none;animation:none}
+.ato>.alt{flex:none;display:flex;flex-wrap:wrap;align-items:center;align-content:start;gap:8px;min-height:172px;padding:8px var(--p) max(14px,env(safe-area-inset-bottom))}.neden{flex:0 0 100%;min-height:92px;font-size:17px;line-height:1.35}.neden b{font-weight:600}.alt .dugme{flex:1;min-height:52px}
+.dersi{padding-block:9px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.kaynak{flex:1;position:relative}.kaynak summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;list-style:none}.kaynak summary::-webkit-details-marker{display:none}.kaynak div{position:absolute;left:0;bottom:calc(100% + 6px);z-index:3;width:min(400px,calc(100vw - 2*var(--p)));padding:16px 20px;border-radius:22px;background:var(--dol);color:var(--dy);font-size:16px;line-height:1.4}.kaynak div a{display:block;padding:7px 0;text-decoration:underline;text-underline-offset:3px}.kaynak div p{margin-top:6px}
+.bitti{padding-bottom:28px}.bitti h1{font-size:clamp(34px,6vw,72px);line-height:1.05;padding:10px var(--p) 0}.bitti>p{padding:14px var(--p) 0;max-width:44em;font-size:19px;line-height:1.4}.ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px;padding:22px var(--p)}.ozet section{display:flex;flex-direction:column;gap:12px;padding:20px 24px 22px;border-radius:26px;background:var(--kart)}.ozet h2{font-size:24px}.ozet ul{flex:1;margin:0;padding:0;list-style:none;font-size:18px;line-height:1.7}.ozet .dugme{align-self:start;min-height:48px;padding:8px 24px;font-size:17px}.bitti .alt{display:flex;align-items:center;gap:14px;padding:0 var(--p)}.bitti .alt .dugme{flex:0 1 240px}
+@media (min-width:900px){
+  .ato{display:grid;grid-template:76px auto minmax(0,1fr)/minmax(0,10fr) minmax(300px,4fr)}.ato .ust{grid-column:1/-1}.sahne{grid-area:2/1/4/2;margin:0 0 14px 14px}.sor{grid-area:2/2;padding:18px var(--p) 0 20px}.ad{font-size:18px}.sor h1{font-size:clamp(30px,2.9vw,48px);margin-top:10px}
+  .ato>.alt{grid-area:3/2;padding:20px var(--p) 26px 20px;gap:12px}.neden{min-height:190px;font-size:20px;line-height:1.4}
+}
+@media (max-width:599px) and (max-height:760px){.neden{font-size:16px;line-height:1.3;min-height:84px}.ato>.alt{min-height:150px;padding-top:4px}.alt .dugme{min-height:46px}}
+@media (min-width:600px) and (max-height:499px){
+  .ato{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,7fr) minmax(0,4fr);min-height:330px}.ato .ust{grid-column:1/-1}.sahne{grid-area:2/1/4/2;margin:0 0 6px 6px}.sor{grid-area:2/2;padding:0 var(--p) 0 10px}.ad{font-size:15px}.sor h1{font-size:21px}
+  .ato>.alt{grid-area:3/2;min-height:0;padding:6px var(--p) 10px 10px}.neden{font-size:16px;line-height:1.3;min-height:104px}.alt .dugme{min-height:46px;padding:8px 14px;font-size:16px}.kaynak{flex:none}.kaynak div{left:auto;right:0}
+}
+@media (prefers-reduced-motion:reduce){.nokta,.nokta::after{animation:none!important}}
+[data-az] :is(.nokta,.nokta::after){animation:none!important}[data-az] .nokta::after{animation:none!important}

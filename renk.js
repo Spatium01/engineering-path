@@ -1,0 +1,4 @@
+/* Alanların [zemin, yazı] renkleri. Oyunun kodları: #a92e26 #5190d6 #fbbf24 #9fc5ad #ea6565 #2a2020. Yeni eklenenler: erik #5b3350, çam #1f5f63, gece #2b4672. */
+window.RENK = { mechanics: ["#a92e26", "#fff"], cad: ["#5190d6", "#12110f"], electronics: ["#fbbf24", "#12110f"], robotics: ["#9fc5ad", "#12110f"], strategy: ["#5b3350", "#fff"], media: ["#ea6565", "#12110f"], "public-relations": ["#1f5f63", "#fff"], outreach: ["#2b4672", "#fff"], "award-writing": ["#2a2020", "#fff"] };
+/* koyu mod: aynı renklerin koyu tonu, yazı hep beyaz */
+if (window.KOYU) window.RENK = { mechanics: ["#7d211c", "#fff"], cad: ["#234f80", "#fff"], electronics: ["#6e4c0a", "#fff"], robotics: ["#35604c", "#fff"], strategy: ["#42243a", "#fff"], media: ["#8a3338", "#fff"], "public-relations": ["#17494c", "#fff"], outreach: ["#1f3454", "#fff"], "award-writing": ["#2a2020", "#fff"] };

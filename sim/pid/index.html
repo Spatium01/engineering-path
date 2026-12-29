@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b4672">
+<meta name="description" content="Kolu önce kendin tut, sonra işi P, I, D ve yerçekimi desteğine bırak.">
+<title>PID sensin · Engineering Path</title>
+<link rel="icon" href="data:,">
+<script src="../../mod.js"></script>
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../../kapi.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="salon" data-hal="yukle">
+<canvas id="alan" tabindex="0" role="application" aria-label="Kol. Elle sürerken fareyi yukarı aşağı oynat ya da yukarı ve aşağı ok tuşlarına bas."></canvas>
+<header>
+  <a class="geri" href="../../simulasyon.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Simülasyonlar</a>
+  <nav id="gorevler" aria-label="Görevler"></nav>
+</header>
+<main>
+  <section id="panel" aria-label="Görev">
+    <div aria-live="polite"><h1 id="baslik"></h1><p id="cumle"></p></div>
+    <div id="ayarlar"></div>
+    <dl id="olcu"></dl>
+    <div class="alt"><button id="ana" class="dugme" type="button"></button><button id="yan" class="dugme ikinci" type="button" hidden></button></div>
+    <p id="ornek">Sayılar örnek değerdir. P: volt/radyan, kG: volt.</p>
+  </section>
+  <div id="volt" aria-hidden="true"><b></b><div><i></i><u></u></div><span>Motor</span></div>
+  <canvas id="egri" role="img" aria-label="Kolun açısı ve hedef"></canvas>
+  <div id="tahmin" hidden><span role="status"></span><button type="button" hidden>Çizimi sil</button></div>
+</main>
+<p id="yok" hidden>Bu tarayıcı 3B çizemiyor; WebGL açık bir tarayıcı gerekir.</p>
+<noscript><p>Simülasyon için JavaScript açık olmalı.</p></noscript>
+<script defer src="../../marka.js"></script>
+<script defer src="../../lib/three.min.js"></script>
+<script defer src="../../lib/model.js"></script>
+<script defer src="../../malzeme.js"></script>
+<script defer src="../../lib/core.js"></script>
+<script defer src="../../lib/parts.js"></script>
+<script defer src="../../lib/models.js"></script>
+<script defer src="../../lib/frc.js"></script>
+<script defer src="../../lib/robot.js"></script>
+<script defer src="../../isik.js"></script>
+<script defer src="../../kayit.js?v=6"></script>
+<script defer src="../../kapi.js" data-kapi="pid"></script>
+<script defer src="hesap.js"></script>
+<script defer src="sahne.js"></script>
+<script defer src="oyun.js"></script>
+</body>
+</html>

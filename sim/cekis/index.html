@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a1a1c">
+<meta name="description" content="Çizgide dur, halat çek, tutuşu kapat: tekerleğin yere nasıl tutunduğunu dene.">
+<title>Çekiş pisti · Engineering Path</title>
+<link rel="icon" href="data:,">
+<script src="../../mod.js"></script>
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../../kapi.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="salon" data-oyun="dur" data-hal="yukle">
+<canvas id="alan" tabindex="0" role="application" aria-label="Çekiş pisti. Boşluk tuşu başlatır ve fren yapar."></canvas>
+<header>
+  <a class="geri" href="../../simulasyon.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Simülasyonlar</a>
+  <nav id="oyunlar" aria-label="Oyunlar"><a href="#dur">Çizgide dur</a><a href="#halat">Halat çek</a><a href="#kaygan">Ya olmasaydı?</a></nav>
+</header>
+<main>
+  <section id="kuvvet" aria-label="Kuvvetler" hidden></section>
+  <section id="panel" aria-label="Oyun">
+    <div aria-live="polite"><h1 id="baslik"></h1><p id="cumle"></p></div>
+    <div id="yollar" class="yalniz-dur" hidden></div>
+    <div id="turlar" class="bolum yalniz-dur" role="group" aria-label="Turlar"></div>
+    <div id="secim" class="yalniz-halat"></div>
+    <div class="yalniz-kaygan">
+      <div id="olcum" hidden></div>
+      <div id="neyok" role="group" aria-label="Neyi kapatalım?"></div>
+      <label id="kaydir"><span id="kad"></span><input id="mu" type="range" min="0" max="100" step="5" value="30"></label>
+    </div>
+    <div class="alt"><button id="ana" class="dugme" type="button"></button><button id="yan" class="dugme ikinci" type="button" hidden></button></div>
+    <div id="tahmin" role="group" aria-label="Kim çeker?" hidden></div>
+    <p id="ornek"></p>
+  </section>
+</main>
+<p id="yok" hidden>Bu tarayıcı 3B çizemiyor; WebGL açık bir tarayıcı gerekir.</p>
+<noscript><p>Simülasyon için JavaScript açık olmalı.</p></noscript>
+<script defer src="../../marka.js"></script>
+<script defer src="../../lib/three.min.js"></script>
+<script defer src="../../lib/model.js"></script>
+<script defer src="../../malzeme.js"></script>
+<script defer src="../../lib/core.js"></script>
+<script defer src="../../lib/parts.js"></script>
+<script defer src="../../lib/frc.js"></script>
+<script defer src="../../lib/robot.js"></script>
+<script defer src="../../isik.js"></script>
+<script defer src="../../kayit.js?v=6"></script>
+<script defer src="../../kapi.js" data-kapi="cekis"></script>
+<script defer src="hesap.js"></script>
+<script defer src="sahne.js"></script>
+<script defer src="oyun.js"></script>
+</body>
+</html>
