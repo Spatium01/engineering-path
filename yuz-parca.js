@@ -4,6 +4,7 @@
    Tohumlar sabittir: aynı ayar hep aynı sonucu verir. Biten işler "ep-parca" kaydında durur. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var KAYNAK = [["Protolabs Network, üretim standartları", "https://www.hubs.com/manufacturing-standards/"], ["Protolabs Network, ISO 2768 ile CNC toleransı", "https://www.hubs.com/knowledge-base/cnc-machining-iso-based-tolerances-and-finishes/"]]; /* 2026-12-29'da okundu */
   var MAKINE = { yazici: { ad: "3B yazıcı", t: 0.5 }, freze: { ad: "Freze", t: 0.1 } }, HEDEF = 95, ADET = 100, GOZ = 16, EGIM = 0.34;
   /* B: boşluk sınırı (mm), m: seçilebilen makineler, kay: makinenin her delikteki kayması, ilk: başlangıç boşluğu, iz: karşılaştırma için arkada soluk duran makine */
@@ -113,14 +114,14 @@
   function donus() { var s = history.state && history.state.sonra; if (s != null) history.replaceState(null, ""); return s; }
   function bitir() {
     taze();
-    var s = sonuc.say, d = bul(".neden"), alt = bul(".alt"); kare(); kilit(false);
+    var s = sonuc.say, d = bul(".neden"), alt = bul(".alt"); kare(); kilit(false); TINI.cal(sonuc.oldu ? "dogru" : "yanlis");
     if (!sonuc.oldu) { var iki = s.girmez > 4 && s.bol > 4, sigmaz = 2 * 1.96 * MAKINE[m].t / 3 > a.B; /* %95 aralığı sınırdan geniş */ d.replaceChildren(n("b", "", s.uyar + " parça uydu. "), iki ? s.girmez + " tanesi takılmadı, " + s.bol + " tanesi bol. " + (sigmaz ? "Yığın aralığa sığmıyor." : "Yığını ortala.") : s.girmez > s.bol ? s.girmez + " tanesi takılmadı. Boşluğu artır." : s.bol + " tanesi bol kaldı. Boşluğu azalt."); var b = bul(".bak"); b.textContent = "Yeniden üret"; b.onclick = baslat; return boyut(); }
     if (biten.indexOf(a.id) < 0) { biten.push(a.id); try { localStorage.setItem("ep-parca", JSON.stringify(biten)); } catch (e) { /* saklanamazsa oyun yine sürer */ } }
     kilit(true); d.replaceChildren(n("b", "", "Oldu, " + s.uyar + " parça uydu. "), a.n + " ", dersi(a.id, no + 1)); var q = n("details", "kaynak"), ic = n("div"), ileri = dugme(no + 1 < IS.length ? "Sıradaki iş" : "Bitir", function () { if (no + 1 < IS.length) ac(no + 1); else bitti(); }, "bak"); q.append(n("summary", "", "Kaynak")); KAYNAK.forEach(function (k) { var l = n("a", "", k[0]); l.href = k[1]; l.target = "_blank"; l.rel = "noopener"; ic.append(l); });
     ic.append(n("p", "", "± değerleri kaynaktan; ± 0,5 mm prototip sınıfı (masaüstü) 3B yazıcı için, sanayi tipinde ± 0,3 mm. ± sınırı yayılımın üç katı sayıldı. Normal dağılım, boşluk sınırları ve kayma örnek kabuldür. Yakın çizimde boşluk büyütülmüştür. Kendi makinende önce birkaç parça üretip ölç.")); q.append(ic); alt.replaceChildren(d, q, ileri); boyut(); ileri.focus({ preventScroll: true });
   }
   function bitti() {
-    var h = n("h1", "", "Beş iş tamam"), l = n("ul", "isler"), alt = n("div", "alt"); h.tabIndex = -1; a = null; sonuc = null; IS.forEach(function (v, i) { var li = n("li"), b = n("button", "", v.m.map(function (k) { return MAKINE[k].ad; }).join(" ya da ") + ", sınır " + mm(v.B)); b.type = "button"; b.prepend(n("b", "", v.s)); b.onclick = function () { ac(i); }; li.append(b); l.append(li); });
+    TINI.cal("bitti"); var h = n("h1", "", "Beş iş tamam"), l = n("ul", "isler"), alt = n("div", "alt"); h.tabIndex = -1; a = null; sonuc = null; IS.forEach(function (v, i) { var li = n("li"), b = n("button", "", v.m.map(function (k) { return MAKINE[k].ad; }).join(" ya da ") + ", sınır " + mm(v.B)); b.type = "button"; b.prepend(n("b", "", v.s)); b.onclick = function () { ac(i); }; li.append(b); l.append(li); });
     alt.append(dugme("Baştan oyna", function () { ac(0); }, "bak")); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("yuz-parca.html", "index.html"), h, n("p", "", "Yığının yerini boşlukla, genişliğini makineyle değiştirirsin."), l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
   }
   addEventListener("resize", function () { if (a) boyut(); });

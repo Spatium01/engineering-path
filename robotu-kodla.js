@@ -4,6 +4,7 @@
    Kayıt: "ep-kodla" bitirilen görevlerin kimlikleri. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var PI = Math.PI, DT = 0.02, EN = 7, BOY = 4, YARI = 0.44, UZAK = 3.5, YAKIN = 1.2, HR = 0.3;
   var KAYNAK = [["WPILib, Command Compositions", "https://docs.wpilib.org/en/stable/docs/software/commandbased/commands-v2/command-compositions.html"], ["WPILib, Commands.java", "https://github.com/wpilibsuite/allwpilib/blob/main/commandsv2/src/main/java/org/wpilib/command2/Commands.java"]];
   /* ad, simge, istediği alt sistem, Java karşılığı (birlikteyken süre sınırı yazılmaz) */
@@ -172,7 +173,7 @@
     var s = calistir(a, prog, d), i; taze(); CIZ.sil(); kosu = { s: s, d: d, t: 0 }; isli = 0; ciz(); de(a.den ? n("b", "", d + 1 + ". deneme: " + a.den[d] + ". ") : "Çalışıyor."); if (az.matches) { for (i = 0; i < s.kare.length; i += 6) CIZ.ciz(s.kare[i], s.kare[i + 1], 0); CIZ.ciz(s.kare[s.kare.length - 1], null, 0); bitir(); }
   }
   function bitir() {
-    var s = kosu.s, o = s.olay, m, l; isli = -1; if (s.tamam && a.eng && a.eng.length > kosu.d + 1) return dene(kosu.d + 1); kosu.bitti = true; kosu.t = s.kare.length * DT; taze(); if (s.tamam) return son(); l = grupla(prog); hata = { no: sapma(a, prog, cozum[no]) };
+    var s = kosu.s, o = s.olay, m, l; isli = -1; if (s.tamam && a.eng && a.eng.length > kosu.d + 1) return dene(kosu.d + 1); kosu.bitti = true; kosu.t = s.kare.length * DT; taze(); TINI.cal(s.tamam ? "dogru" : "yanlis"); if (s.tamam) return son(); l = grupla(prog); hata = { no: sapma(a, prog, cozum[no]) };
     m = !o ? a.h && Math.hypot(s.q.x - a.h[0], s.q.y - a.h[1]) >= HR ? "Robot halkaya varmadı." : a.getir && s.q.yuk < a.getir ? "Halkada ama top yanında değil." : "Potaya " + s.q.gol + " top girdi, " + a.gol + " gerekiyordu." : { duvar: "Robot duvara dayandı ve durdu.", robot: "Öteki robota çarptı ve durdu.", pota: "Potaya çarptı ve durdu.", bostopla: "Toplarken önünde top yoktu.", bosat: "Atarken robotta top yoktu.", iska: "Top potaya girmedi." }[o[0]] + (s.sonraCarpti ? " Sonra çarpıp durdu." : ""); if (a.den) m = a.den[kosu.d][0].toLocaleUpperCase("tr") + a.den[kosu.d].slice(1) + ": " + m[0].toLocaleLowerCase("tr") + m.slice(1);
     ciz(); de(n("b", "", m + " "), hata.no >= l.length ? "Buraya kadar doğru, program erken bitti." : "Önce " + (hata.no + 1) + ". satıra bak. Kartı çıkarmak için dokun.");
   }
@@ -183,7 +184,7 @@
     var k = n("pre", "java"), ileri = dugme(no + 1 < GOREV.length ? "Sonraki görev" : "Bitir", function () { no + 1 < GOREV.length ? ac(no + 1) : bitti(); }), y = n("section", "program oldu"), jv = n("details", "javam"); k.append(n("code", "", java(prog))); jv.append(n("summary", "", "Java hâlini gör"), k); y.append(jv); bul(".program").replaceWith(y); bul(".kos").remove(); de(n("b", "", "Oldu. "), a.n, " ", dersi(DERS, no + 1)); bul(".alt").append(ileri); boyut(); ileri.focus({ preventScroll: true });
   }
   function bitti() {
-    taze(); a = null; kosu = null; var h = n("h1", "", "Robot dediğini yaptı"), l = n("ul", "isler"), alt = n("div", "alt"), p = n("p", "", "Gerçek robotta da komutlar böyle dizilir: sırayla, birlikte ya da koşula göre. Commands ile başlayan adlar WPILib'in, surus ve atici gibi adlar bu örnek robotun. "), w = n("a", "dersi", "Adların kaynağı: WPILib"); h.tabIndex = -1; w.href = KAYNAK[0][1]; w.target = "_blank"; w.rel = "noopener"; p.append(w);
+    TINI.cal("bitti"); taze(); a = null; kosu = null; var h = n("h1", "", "Robot dediğini yaptı"), l = n("ul", "isler"), alt = n("div", "alt"), p = n("p", "", "Gerçek robotta da komutlar böyle dizilir: sırayla, birlikte ya da koşula göre. Commands ile başlayan adlar WPILib'in, surus ve atici gibi adlar bu örnek robotun. "), w = n("a", "dersi", "Adların kaynağı: WPILib"); h.tabIndex = -1; w.href = KAYNAK[0][1]; w.target = "_blank"; w.rel = "noopener"; p.append(w);
     GOREV.forEach(function (g, i) { var li = n("li"), b = n("button"); b.type = "button"; b.append(n("b", "", g.s), n("span", "", g.n)); b.onclick = function () { ac(i); }; li.append(b); l.append(li); }); alt.append(dugme("Baştan oyna", function () { ac(0); })); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("robotu-kodla.html", "index.html"), h, p, l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
   }
   function boyut() { var s = bul(".saha"); if (!s) return; var q = s.getBoundingClientRect(), k = kosu && kosu.s.kare; CIZ.boyut(q.width, q.height); CIZ.ciz(k ? k[Math.min(k.length - 1, Math.floor(kosu.t / DT))] : resim(ilk(a, 0), a, -1, [], false, 0), null, 0); }

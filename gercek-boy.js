@@ -3,6 +3,7 @@
    Kayıt: "ep-boy" = {k: 1 mm kaç CSS pikseli, d: devicePixelRatio, p: pencere oranı (Safari yakınlaştırmada d'yi değiştirmez)}. Ölçüler mm, çizimler düz görünüştür. HTD ölçüleri MISUMI sayfasının arama sonucunda görüldü, sayfa açılamadı; toplam kalınlık üreticiye göre 3,6-3,8 mm. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var IN = 25.4, PI = Math.PI, KART = [85.6, 53.98], EN_AZ = 2.4, EN_COK = 8.5;
   var A = "https://andymark.com/products/", M = "https://www.mcmaster.com/product/", PEER = ["PEER Chain, zincir tablosu", "https://www.peerchain.com/wp-content/uploads/2024/09/Single-Strand-Roller-Chain-Size-Chart.pdf"], WCP = "https://docs.wcproducts.com/welcome/";
   var C = { celik: "#b9b6ba", koyu: "#3a3537", al: "#d4d1ce", cizgi: "#5f595b", siyah: "#262223", kirmizi: "#c8322a", turuncu: "#c96a2b", bosluk: "var(--z)" };
@@ -58,7 +59,7 @@
     function sec(p) {
       if (kok.classList.contains("belli")) return; kok.classList.add("belli"); var w = c2.map(function (x) { return x.c()[0]; }), buyuk = c2[w[0] > w[1] ? 0 : 1], son = no === TAHMIN.length - 1, t0 = performance.now(), ileri;
       ik.querySelectorAll("button").forEach(function (b, i) { var x = c2[i]; boyla(b.firstChild, x.c(), 146 * olc / Math.max(w[0], w[1])); b.querySelector("em").textContent = yaz(w[i]); b.setAttribute("aria-disabled", "true"); if (x === buyuk) b.classList.add("buyuk"); if (x === p) b.setAttribute("aria-pressed", "true"); });
-      d.replaceChildren(n("b", "", p === buyuk ? "Evet, " + buyuk.ad + ". " : "Hayır, " + buyuk.ad + " daha geniş. "), "Şimdi birbirine oranları doğru.");
+      TINI.cal(p === buyuk ? "dogru" : "yanlis"); d.replaceChildren(n("b", "", p === buyuk ? "Evet, " + buyuk.ad + ". " : "Hayır, " + buyuk.ad + " daha geniş. "), "Şimdi birbirine oranları doğru.");
       ileri = dugme(son ? "Gerçek boylarını gör" : "Sıradaki", function () { if (performance.now() - t0 < 500) return; if (son) { secili = TAHMIN[no].slice(); gec(); } else tahmin(no + 1); }, "bak"); alt.replaceChildren(ileri); ileri.focus({ preventScroll: true });
     }
     bas.append(h, d); alt.append(dugme("Tahmini geç", gec, "ikinci")); kok.className = "tahminde"; kok.replaceChildren(KAYIT.ust("gercek-boy.html", "index.html"), bas, ik, alt); scrollTo(0, 0); h.focus({ preventScroll: true });

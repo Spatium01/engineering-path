@@ -3,6 +3,7 @@
    IS.durum(t) ve karar(is, m) saftır, kareyi-sec.test.js denetler. Yazı sınırı 1,5 mm, 35 cm'den 15 yay dakikasıdır (Medya derslerindeki altyazı ölçüsü). Takım adı marka.js’den gelir; öteki adlar, numara ve şifre örnektir. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var M = Math, PI = M.PI, SURE = 8, EN = 65, HARF = 1.5, IZ = 1;
   function yum(u) { u = M.max(0, M.min(1, u)); return u * u * (3 - 2 * u); }
   function ara(t, a, b) { return yum((t - a) / (b - a)); }
@@ -202,13 +203,13 @@
   function getir() { try { kucuk = JSON.parse(sessionStorage.getItem("ep-kare-resim")) || {}; } catch (e) { kucuk = {}; } IS.forEach(function (x) { if (!kucuk[x.id]) return; resim[x.id] = new Image(); resim[x.id].src = kucuk[x.id]; }); }
   function cek() {
     oynat(false); var is = IS[no], m = CIZ.olc(t), s = karar(is, m), c = kopya(CIZ.cv), f, sh = kok.querySelector(".sahne"), y = kok.querySelector(".yan"), h = n("h1", "", s.tamam ? "Bu kare olur" : "Bir kare daha çek"), l = n("ul", "gozlem"), alt = n("div", "alt"), bas1; vizor = null; h.tabIndex = -1;
-    if (s.tamam) { resim[is.id] = c; kucuk[is.id] = kucult(c); sakla(); if (biten.indexOf(is.id) < 0) { biten.push(is.id); try { localStorage.setItem("ep-kare", JSON.stringify(biten)); } catch (e) { /* saklanamazsa oyun yine sürer */ } } }
+    TINI.cal(s.tamam ? "dogru" : "yanlis"); if (s.tamam) { resim[is.id] = c; kucuk[is.id] = kucult(c); sakla(); if (biten.indexOf(is.id) < 0) { biten.push(is.id); try { localStorage.setItem("ep-kare", JSON.stringify(biten)); } catch (e) { /* saklanamazsa oyun yine sürer */ } } }
     s.soz.forEach(function (x) { var li = n("li"), p = n("span"); li.append(sv(x[0] ? "M5 12.500l5 5L19.500 7" : "M6.500 6.500l11 11M17.500 6.500l-11 11"), p); p.append(n("span", "sr", x[0] ? "İyi: " : "Düzelt: "), x[1]); l.append(li); });
     function yine() { ac(no, true); } function ileri() { if (no + 1 < IS.length) ac(no + 1); else bitti(); } bas1 = s.tamam ? dugme(no + 1 < IS.length ? "Sıradaki iş" : "Kareleri gör", ileri) : dugme("Yeniden çek", yine); alt.append(bas1, s.tamam ? dugme("Yeniden çek", yine, "ikinci") : dugme(no + 1 < IS.length ? "Bu işi geç" : "Bitir", ileri, "ikinci"));
     f = gonderi(is, c); f.classList.add("gel"); sh.replaceChildren(f); y.classList.add("cekildi"); y.replaceChildren(n("p", "kacinci", is.ad), h, l, alt); sigdir(); h.focus({ preventScroll: true }); window.KARE_DENEME.son = { m: m, s: s };
   }
   function bitti() {
-    vizor = null; oynat(false); try { history.replaceState({ bitti: true }, ""); } catch (e) { /* file:// */ } var h = n("h1", "", IS.every(function (x) { return resim[x.id]; }) ? "Beş kare, beş paylaşım" : "Karelerin"), l = n("ul", "isler"), p = n("p", "", "Paylaşmadan önce iki adım daha var: karede görünenlerden izin al, sonra mentora onaylat. "), a = n("a", "", "Dersi: Paylaşmadan önce"), alt = n("div", "altta"); a.href = "ders.html#pm02l01"; p.append(a); h.tabIndex = -1;
+    TINI.cal("bitti"); vizor = null; oynat(false); try { history.replaceState({ bitti: true }, ""); } catch (e) { /* file:// */ } var h = n("h1", "", IS.every(function (x) { return resim[x.id]; }) ? "Beş kare, beş paylaşım" : "Karelerin"), l = n("ul", "isler"), p = n("p", "", "Paylaşmadan önce iki adım daha var: karede görünenlerden izin al, sonra mentora onaylat. "), a = n("a", "", "Dersi: Paylaşmadan önce"), alt = n("div", "altta"); a.href = "ders.html#pm02l01"; p.append(a); h.tabIndex = -1;
     IS.forEach(function (x, i) { var li = n("li"), b = bas(n("button"), function () { ac(i); }); if (resim[x.id]) b.append(gonderi(x, resim[x.id])); else b.append(n("div", "bos", x.ad + (biten.indexOf(x.id) < 0 ? ": bu kareyi daha çekmedin" : ": yeniden çek"))); li.append(b); l.append(li); });
     alt.append(dugme("Baştan oyna", function () { resim = {}; kucuk = {}; sakla(); ac(0); })); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("kareyi-sec.html", "index.html"), h, p, l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
   }

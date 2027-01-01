@@ -2,6 +2,7 @@
    KART: [alan, ders kimliği, soru, duyulacak beş şey, bir dahaki sefere tek cümle]. Beş şey, adı yazılan dersin öğrettiğidir; resmî ödül ölçütü değildir. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var SURE = 60, KART = [
     ["award-writing", "pa00l05", "Takımınızı bir dakikada tanıtır mısınız?", ["Tek cümlede kim olduğu", "Başta sayılı bir kanıt", "Etkiyi robottan önce anlattı", "Takımın amacı", "Süre dolmadan bitirdi"], "Kısa selam ver, ilk kanıtı hemen söyle."],
     ["award-writing", "pa01l01", "Siz çekilseniz okullardaki atölye sürer mi?", ["Atölyeyi kimin sürdürdüğü", "Ona ne öğrettiğiniz", "Okula ne bıraktığınız", "Kaç okulun kendi yaptığı", "Yardımınızın nasıl sürdüğü"], "Etki, sen yokken de devam ediyorsa güçlüdür."],
@@ -70,13 +71,13 @@
     function dur() { if (tek) isaretle(k, duy); else sonuc(k, duy); }
     if (tek) sag.append.apply(sag, takim(k).concat(dugme("Anlatım bitti", dur))); else { liste(k, duy, l); sag.append(n("p", "", "Duyduğuna dokun. Listeyi anlatana gösterme."), l, dugme("Anlatım bitti", dur)); }
     ekran(RENK[k[0]], "anlatirken" + (tek ? ornek ? " tek ornekli" : " tek" : ""), [sol, sag]);
-    saat = setInterval(function () { var t = kalan(bas, performance.now()), y = Math.ceil(t); s.textContent = y; cub.style.transform = "scaleX(" + t / SURE + ")"; if (y === 10 && ses !== y) { ses = y; son.textContent = "10 saniye kaldı"; } if (!t) dur(); }, 100);
+    saat = setInterval(function () { var t = kalan(bas, performance.now()), y = Math.ceil(t); s.textContent = y; cub.style.transform = "scaleX(" + t / SURE + ")"; if (y === 10 && ses !== y) { ses = y; son.textContent = "10 saniye kaldı"; } if (!t) { if (tek) TINI.cal("hedef"); dur(); } }, 100);
   }
   function liste(k, duy, l) { k[3].forEach(function (x, i) { var li = n("li"), b = n("button", "", x); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.onclick = function () { duy[i] = !duy[i]; b.setAttribute("aria-pressed", String(duy[i])); }; li.append(b); l.append(li); }); }
   /* tek başına: liste anlatım bitmeden görünmez */
   function isaretle(k, duy) { var o = n("div", "orta"), a = n("div", "alt"), l = n("ul", "duyulan"); liste(k, duy, l); o.append(n("h1", "", "Hangilerini söyledin?"), n("p", "", k[2] + " Yalnız gerçekten söylediğine dokun."), l); a.append(dugme("Sonuca bak", function () { sonuc(k, duy); })); ekran(RENK[k[0]], "soruda60", [o, a]); }
   function sonuc(k, duy) {
-    var a = ayir(k, duy), o = n("div", "orta"), iki = n("div", "iki"), alt = n("div", "alt"), d = DERS[k[1]], bag = n("a", "git", "Dersi aç: " + d.ad);
+    TINI.cal("bitti"); var a = ayir(k, duy), o = n("div", "orta"), iki = n("div", "iki"), alt = n("div", "alt"), d = DERS[k[1]], bag = n("a", "git", "Dersi aç: " + d.ad);
     [["Söyledin", a.soyledi], ["Bir dahaki sefere", a.sonra]].forEach(function (x) { if (!x[1].length) return; var b = n("section"), u = n("ul"); x[1].forEach(function (y) { u.append(n("li", "", y)); }); b.append(n("h2", "", x[0]), u); iki.append(b); });
     bag.href = d.adres; o.append(n("h1", "", k[2]), iki, n("p", "ipucu", k[4]), n("p", "", "Neden? " + NEDEN[k[0]]), bag); alt.append(dugme("Aynı soruyu yeniden anlat", function () { kart(k); }), dugme("Yeni soru", yeni, "ikinci")); ekran(RENK[k[0]], "bitti60", [o, alt]);
   }

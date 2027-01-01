@@ -9,10 +9,13 @@ window.SAHNELIK = (function () {
     try { r = new T.WebGLRenderer({ canvas: tuval, alpha: true, antialias: true, powerPreference: "high-performance" }); } catch (e) { return kok.classList.add("duz"); }
     var akis = window.AKICI(function () { boyut(); }), tek = false, cizgi = false;
     var sahne = new T.Scene(), kam = new T.PerspectiveCamera(38, 1, 0.3, 400), dunya = new T.Group(); CIZ.kur(r, sahne); sahne.add(dunya);
+    /* etiketler() tüm dünya matrislerini çizimden hemen önce bir kez kuruyor.
+       Çizgi ve yazı geçişleri de aynı matrisleri kullanabilir. */
+    sahne.autoUpdate = false;
     var simdi = null, hepsiS = [], P = new T.Vector3(6.5, 4.6, 8.5), B = new T.Vector3(0, 1.1, 0), hP = P.clone(), hB = B.clone(), fov = 38, hFov = 38, W = 1, H = 1;
     var don = 0, egim = 0, hDon = 0, hEgim = 0, px = 0, py = 0, tut = null, onceki = 0, yon = 1, k0 = null, k1 = null, olc = 0, bak = 0, S = { d: 1, x: 0, y: 0 }, hS = { d: 1, x: 0, y: 0 };
     var kur = new T.Spherical(), fark = new T.Vector3(), sag = new T.Vector3(), v = new T.Vector3();
-    function boyut() { W = innerWidth; H = innerHeight; r.setPixelRatio(akis.oran(W, H)); r.setSize(W, H, false); kam.aspect = W / H; olc = 0.6; bak = 3; k0 = null; }
+    function boyut() { bekleyen = true; W = innerWidth; H = innerHeight; r.setPixelRatio(akis.oran(W, H)); r.setSize(W, H, false); kam.aspect = W / H; olc = 0.6; bak = 3; k0 = null; }
     function kutu() { /* boş alan: listede etkin kapının üst bölümü, adımda .bosluk */
       var a = document.querySelector(".bosluk"); if (!a) return; a = a.getBoundingClientRect(); k1 = { x: a.left, y: a.top, w: Math.max(40, a.width), h: Math.max(40, a.height) }; if (!k0 || az) k0 = Object.assign({}, k1);
     }
@@ -32,10 +35,10 @@ window.SAHNELIK = (function () {
     Sahne.kur = function (id) { var e = FRC.scenes[id]; if (!e || e.api) return e;
       e.root = new T.Group(); e.root.visible = false; e.yol = 1; e.t = 0; dunya.add(e.root); hepsiS.push(e);
       try { e.api = e.build({ THREE: T, K: K, C: FRC.C, root: e.root, hud: function (h) { if (simdi === e) Sahne.olcum(h); }, kadraj: function () { if (simdi === e) nisan(); }, reduce: az, camera: kam }) || {}; } catch (x) { console.error("Sahne kurulamadı: " + id, x); e.api = {}; e.failed = true; } return e; };
-    Sahne.goster = function (id, durum, y, kal) { var e = Sahne.kur(id); yon = y || 1; olc = 0.6; kutu(); if (!e) return; hDon = hEgim = 0;
+    Sahne.goster = function (id, durum, y, kal) { bekleyen = true; var e = Sahne.kur(id); yon = y || 1; olc = 0.6; kutu(); if (!e) return; hDon = hEgim = 0;
       if (simdi !== e) { if (simdi) { simdi.giden = true; simdi.yon = yon; } e.giden = false; e.root.visible = true; e.yol = simdi ? 1 : 0.4; e.yon = yon; e.id = id; simdi = e; e.durum = durum; nisan(); P.copy(hP); B.copy(hB); fov = hFov; S.yeni = 1; }
       kal = kal && simdi === e && !S.yeni && e.durum === durum; /* kal: çözülmüş model olduğu gibi durur */ e.durum = durum; try { if (e.api.enter && !kal) e.api.enter(durum, {}); if (e.api.hud) Sahne.olcum(e.api.hud(durum) || ""); } catch (x) { console.error("enter: " + id, x); } nisan(); bak = 3; sigdir(); if (S.yeni) S = Object.assign({}, hS); };
-    Sahne.ayar = function (a, d) { if (simdi && simdi.api.set) try { simdi.api.set(a, d, simdi.durum); } catch (x) { console.error(x); } };
+    Sahne.ayar = function (a, d) { bekleyen = true; if (simdi && simdi.api.set) try { simdi.api.set(a, d, simdi.durum); } catch (x) { console.error(x); } };
     /* nesneye dokunma: api.tutamak parçası sürüklenir, api.parca parçası seçilir; boş yerden sürüklemek kamerayı döndürür */
     var isin = new T.Raycaster(), fare = new T.Vector2();
     function vur(e, l) { fare.set(e.clientX / W * 2 - 1, 1 - e.clientY / H * 2); isin.setFromCamera(fare, kam); isin.layers.enableAll(); var h = isin.intersectObjects(l.map(function (x) { return x[1]; }), true), i, o, k;
@@ -59,9 +62,16 @@ window.SAHNELIK = (function () {
     Sahne.taban = function (id, durum) { var e = Sahne.kur(id), l; try { e.api.enter(durum, {}); l = e.api.olc(durum); return l && l.length ? JSON.stringify(l) : null; } catch (x) { return null; } };
     Sahne.parcalar = function () { return Object.keys(simdi && simdi.api.parca || {}); };
     /* parçayı renge boyar; paylaşılan malzemeye dokunmaz */
-    Sahne.vurgula = function (ad, renk) { var p = simdi && simdi.api.parca && simdi.api.parca[ad]; if (!p) return; [].concat(p).forEach(function (n) { n.traverse(function (o) { if (!o.isMesh || !o.material.color || o.userData.asil) return; o.userData.asil = o.material; o.material = o.material.clone(); o.material.vertexColors = false; o.material.color.copy(K.col(renk)); boyali.push(o); }); }); };
-    Sahne.temizle = function () { boyali.forEach(function (o) { o.material.dispose(); o.material = o.userData.asil; o.userData.asil = null; }); boyali = []; }; var boyali = [];
+    Sahne.vurgula = function (ad, renk) { bekleyen = true; var p = simdi && simdi.api.parca && simdi.api.parca[ad]; if (!p) return; [].concat(p).forEach(function (n) { n.traverse(function (o) { if (!o.isMesh || !o.material.color || o.userData.asil) return; o.userData.asil = o.material; o.material = o.material.clone(); o.material.vertexColors = false; o.material.color.copy(K.col(renk)); boyali.push(o); }); }); };
+    Sahne.temizle = function () { bekleyen = true; boyali.forEach(function (o) { o.material.dispose(); o.material = o.userData.asil; o.userData.asil = null; }); boyali = []; }; var boyali = [];
 
+    /* Bu iki düzenekte hareketi giriş mili belirliyor. Tam duruşta da
+       süre, fizik ve hedef denetimi çalışır. Yalnız aynı resmi yeniden çizme. */
+    var sonAci, sonKamera = new T.Matrix4(), sonMercek = new T.Matrix4(), bekleyen = true;
+    function degisti(m, once) {
+      for (var i = 0; i < 16; i++) if (Math.abs(m.elements[i] - once.elements[i]) > 1e-7) return true;
+      return false;
+    }
     function adim(dt) {
       if (olc > 0) { olc -= dt; kutu(); if (bak && olc < bak * 0.18) { bak--; sigdir(); } } if (!k0) return; for (var m in hS) S[m] = K.damp(S[m], hS[m], az ? 60 : 4, dt);
       var f = az ? 60 : 7, i, e, s; for (s in k0) k0[s] = K.damp(k0[s], k1[s], f, dt);
@@ -76,13 +86,25 @@ window.SAHNELIK = (function () {
         e.root.position.copy(sag).multiplyScalar((e.giden ? -1 : 1) * e.yon * e.yol * yari); 
         if (e.giden && e.yol > 0.93) { e.root.visible = false; if (e.api.exit) try { e.api.exit(); } catch (x) { /* sahne zaten kapandı */ } continue; }
         if (e === simdi && !e.broken) { e.t += dt; try { if (e.api.update) e.api.update(e.t, dt, e.durum); Sahne.olc(); } catch (x) { e.broken = true; console.error("update: sahne durdu", x); } } }
-      etiketler(); 
-      tek = !tek; CIZ.ciz(r, sahne, kam, 0, 0, 0, 0, { golge: tek, cizgi: cizgi });
+      tek = !tek;
+      var golge = tek;
+      if (simdi && !simdi.broken && !simdi.failed && (simdi.id === "disli" || simdi.id === "sanziman" && simdi.durum === "don") &&
+          olc <= 0 && simdi.yol < 1e-6 && !hepsiS.some(function (x) { return x.giden && x.root.visible; })) {
+        var aci = simdi.api.tutamak[0].oku();
+        if (aci !== sonAci) bekleyen = true;
+        sonAci = aci;
+        if (!bekleyen && !degisti(kam.matrixWorld, sonKamera) && !degisti(kam.projectionMatrix, sonMercek)) return;
+        sonKamera.copy(kam.matrixWorld); sonMercek.copy(kam.projectionMatrix);
+        golge = tek && bekleyen;
+        if (golge) bekleyen = false;
+      } else bekleyen = true;
+      etiketler();
+      CIZ.ciz(r, sahne, kam, 0, 0, 0, 0, { golge: golge, cizgi: cizgi });
     }
     /* etiketler ekranda sabit boyda durur, üst üste binmez, boş alandan taşmaz */
     function etiketler() { var dar = W < 700 || H < 500, ph = !dar ? 28 : k0.h < 200 ? 18 : 22, pb = 2 * Math.tan(fov * Math.PI / 360) / H, y = []; cizgi = false;
       sahne.updateMatrixWorld(); sahne.traverseVisible(function (o) { if (o.isLine) cizgi = true;
-        if (o.isSprite && o.userData.oran) { o.parent.getWorldScale(v); var ps = v.x || 1; v.setFromMatrixPosition(o.matrixWorld).applyMatrix4(kam.matrixWorldInverse); var s = ph * pb * -v.z / ps; o.scale.set(s * o.userData.oran, s, 1); v.applyMatrix4(kam.projectionMatrix); y.push({ o: o, w: ph * o.userData.oran, x: (v.x + 1) * W / 2, y: (1 - v.y) * H / 2 }); }
+        if (o.isSprite && o.userData.oran) { var ps = v.setFromMatrixColumn(o.parent.matrixWorld, 0).length() || 1; v.setFromMatrixPosition(o.matrixWorld).applyMatrix4(kam.matrixWorldInverse); var s = ph * pb * -v.z / ps; o.scale.set(s * o.userData.oran, s, 1); o.updateMatrixWorld(true); v.applyMatrix4(kam.projectionMatrix); y.push({ o: o, w: ph * o.userData.oran, x: (v.x + 1) * W / 2, y: (1 - v.y) * H / 2 }); }
         else if (o.layers.mask === 1 && o.material && (o.isLine || o.isSprite || o.material.transparent)) o.layers.set(o.isLine ? 3 : 1); });
       y.sort(function (a, b) { return b.y - a.y; }).forEach(function (n, i) { var x = K.clamp(n.x, k0.x + n.w / 2 + 6, Math.max(k0.x + n.w / 2 + 6, k0.x + k0.w - n.w / 2 - 6)), t = K.clamp(n.y, k0.y + ph / 2, Math.max(k0.y + ph / 2, k0.y + k0.h - ph / 2));
         if (simdi && simdi.yol > 0.05) x = n.x; var alt = y.slice(0, i), bos = function (a, b) { return b >= k0.y + ph / 2 - 0.1 && b <= k0.y + k0.h - ph / 2 + 0.1 && alt.every(function (p) { return Math.abs(p.nx - a) >= (p.w + n.w) / 2 + 3.9 || Math.abs(p.ny - b) >= ph + 2.9; }); };
@@ -90,8 +112,9 @@ window.SAHNELIK = (function () {
         if (!bos(x, t)) { var yer = alt.map(function (p) { return p.ny - ph - 3; }).filter(function (b) { return b <= t; }).sort(function (a, b) { return b - a; }).concat(alt.map(function (p) { return p.ny + ph + 3; }).filter(function (b) { return b > t; }).sort(function (a, b) { return a - b; })).find(function (b) { return bos(x, b); }); if (yer != null) t = yer; }
         n.nx = x; n.ny = t; n.o.center.set(0.5 - (x - n.x) / n.w, 0.5 + (t - n.y) / ph); }); }
     function kare(z) { requestAnimationFrame(kare); if (!akis.gec(z)) return; var dt = Math.min((z - onceki) / 1000, 0.05); onceki = z; adim(dt); }
+    tuval.addEventListener("webglcontextrestored", function () { bekleyen = true; });
     addEventListener("resize", boyut); boyut(); requestAnimationFrame(kare);
-    Sahne.yenidenOlc = function () { olc = 0.6; bak = 3; }; Sahne.deger = function () { try { return simdi && simdi.api.olc ? simdi.api.olc(simdi.durum) : null; } catch (x) { console.error(x); return null; } };
+    Sahne.yenidenOlc = function () { bekleyen = true; olc = 0.6; bak = 3; }; Sahne.deger = function () { try { return simdi && simdi.api.olc ? simdi.api.olc(simdi.durum) : null; } catch (x) { console.error(x); return null; } };
     FRC._dbg = { tick: function (sn) { for (var i = 0; i < sn * 30; i++) adim(1 / 30); }, cur: function () { return simdi; } }; /* deneme betikleri için */
   })();
   return Sahne;

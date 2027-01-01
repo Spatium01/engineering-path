@@ -101,16 +101,18 @@
     var b = d.b, sure = d.P.sure, t = sure ? Math.max(0, sure - d.t) : d.t + d.ceza; $("saat").textContent = sure ? d.puan : say(t, 1);
     $("g-hiz").textContent = say(b.hiz, 1) + " m/s"; $("g-aku").textContent = say(b.V, 1) + " V"; $("g-aku").className = b.kesik || b.V < 7.5 ? "dus" : ""; if (d.P.sarj) $("g-top").textContent = "%" + Math.round(b.sarj * 100); else if (d.P.top) { $("g-top").textContent = b.n + " / " + d.kap; ates.classList.toggle("kapali", !d.bolge() || !b.n || !!d.P.git && b.hiz < 1); }
     var o = d.olay; d.olay = null; if (o === "kapi") { C.kapiRenk(d.kapi); var f = hy.gecis[d.kapi - 1]; if (f != null) { f = d.t - f; if (Math.abs(f) < 0.005) isaret("Başa baş"); else isaret(say(Math.abs(f), 2) + " sn " + (f < 0 ? "öndesin" : "geridesin"), f < 0 ? "iyi" : "kotu"); } }
-    if (o === "carp" || o === "direk") { if (!sure) { isaret("Çarptın: 1 sn ceza", "kotu"); } }
-    if (o === "devril" || o === "otur") isaret(o === "devril" ? "Devrildin: 2 sn ceza" : "Taban plakası oturdu: 2 sn ceza", "kotu");
+    if (o === "carp" || o === "direk") { if (!sure) { if (!d.P.hedef) tin("yanlis"); isaret("Çarptın: 1 sn ceza", "kotu"); } }
+    if (o === "devril" || o === "otur") tin("yanlis"), isaret(o === "devril" ? "Devrildin: 2 sn ceza" : "Taban plakası oturdu: 2 sn ceza", "kotu");
     if (d.P.hedef && d.yurur) { var hp = C.ara(hy.kayit, d.t); isaret(d.puan + " / " + d.P.hedef + " · hayalet " + Math.round(hp[7])); }
     if (sure && d.yurur) { if (g.at && !d.bolge() && b.n) isaret("Önce kırmızı bölgeye dön", "kotu"); else if (g.at && d.P.git && b.n && b.hiz < 1) isaret("Durma, giderken at", "kotu"); else { var q = C.ara(hy.kayit, d.t); isaret(say(t, 1) + " sn · hayalet " + Math.round(q[7])); } }
     var s = '<rect x="-34" y="-34" width="68" height="68" rx="10" fill="' + (KOYU ? "#103639" : "#17494c") + '"/>'; b.mod.forEach(function (m, j) { var x = -H.MOD[j][1] / H.L * 34, y = -H.MOD[j][0] / H.L * 34, kay = H.kis(m.s / 1.2, 0, 1); s += '<g transform="translate(' + x + " " + y + ") rotate(" + (-m.a * 180 / PI).toFixed(1) + ')"><rect x="-7" y="-15" width="14" height="30" rx="5" fill="' + (kay > 0.5 ? "#ea6565" : kay > 0.2 ? "#fbbf24" : "#fff") + '"/></g>'; }); $("gosterge").firstElementChild.innerHTML = s;
   }
 
+  function tin(ad) { if (window.TINI) TINI.cal(ad); }
   /* ===== Sonuç ===== */
   function bitir() {
     var id = S.id, o = ozet(d), sure = d.P.sure, r = hy, fark = o.sonuc - r.sonuc, iyi = sure ? fark > 0 : fark < 0, kim = r.ornek ? "Örnek sürüşten " : "Önceki denemenden ";
+    tin(!S.son[id] && Object.keys(P.LISTE).every(function (k) { return k === id || S.son[k]; }) ? "bitti" : iyi || Math.abs(fark) < 0.005 ? "hedef" : "dogru");
     ek = { ben: o, o: r }; S.son[id] = o; yaz();
     $("s-puan").innerHTML = sure ? o.sonuc + "<small>" + (d.P.sarj ? " kapı" : " FUEL") + "</small>" : say(o.sonuc, 2) + "<small> sn</small>";
     var degis = ayarlar().filter(function (k) { return o.c[k] !== r.c[k]; }), yz = function (k, c) { return AYAR[k].y(c[k]).replace(/<[^>]+>/g, "").replace(" : 1", ""); };

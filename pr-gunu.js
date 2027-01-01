@@ -3,6 +3,7 @@
    Seçenek: [ad, kazandığın, bedeli, masaya gelen eşya, eğilim]. Metinler s'ye göre değişebilir (fonksiyon). */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   function v(s, k) { return s[+k[0] - 1] === k[1]; }
   var SAHNE = [
     { saat: "08.30", ad: "Sponsor erken geldi", neden: "Sponsor önce parasının nereye gittiğini merak eder.", esya: "ph00",
@@ -64,7 +65,7 @@
     ekran("giris", KAYIT.ust("pr-gunu.html", "index.html"), [n("h1", "", "PR masasında bir gün"), n("p", "", "Yarışma günü pitin önündeki masa sende. Altı an gelecek, her birinde bir yol seç. Hiçbiri bedava değil."), dugme("Günü başlat", function () { if (P) for (var i = 0; i < 6; i++) P.koy(i, []); sahne(0); })]); }
   function sahne(i) {
     var x = SAHNE[i], l = n("div", "secenek"); if (P) { P.koy(i, [x.esya]); P.git(i); }
-    x.sec.forEach(function (c, j) { l.append(dugme(c[0], function () { s += "abc"[j]; sonuc(i); }, "sik")); });
+    x.sec.forEach(function (c, j) { l.append(dugme(c[0], function () { s += "abc"[j]; TINI.cal("sec"); sonuc(i); }, "sik")); });
     ekran("an", pullar(i), [n("p", "saat", x.saat), n("h1", "", x.ad), n("p", "", x.metin(s)), l]);
   }
   function sonuc(i) {
@@ -73,7 +74,7 @@
     ekran("an", pullar(i), [n("p", "saat", x.saat), n("h1", "", c[0]), d, n("p", "", "Neden önemli? " + x.neden), dugme(i < 5 ? "Saat " + SAHNE[i + 1].saat : "Günün özeti", function () { if (i < 5) sahne(i + 1); else son(); })]);
   }
   function son() {
-    var o = ozet(s), iz = n("ol", "iz"), k = n("ul", "kalan"), alt = n("div", "alt"), ust = n("div", "oyunust"); ust.append(n("span", "", "Günün özeti"), dugme("Bitir", giris, "bitir")); if (P) { P.git(-1); }
+    TINI.cal("bitti"); var o = ozet(s), iz = n("ol", "iz"), k = n("ul", "kalan"), alt = n("div", "alt"), ust = n("div", "oyunust"); ust.append(n("span", "", "Günün özeti"), dugme("Bitir", giris, "bitir")); if (P) { P.git(-1); }
     o.iz.forEach(function (y) { var li = n("li"), w = n("div"); w.append(n("strong", "", y[1]), n("p", "", y[2])); li.append(n("b", "", y[0]), w); iz.append(li); }); o.kalan.forEach(function (y) { var li = n("li"), a = n("a"), w = n("span", "", y[0]); a.href = "ders.html#" + y[1]; w.append(n("small", "", "Ders: " + y[2])); a.append(w); li.append(a); k.append(li); });
     adres("#aksam/" + s); /* dersin çarpısı bu özete döner */
     alt.append(dugme("Günü yeniden yaşa", function () { s = ""; adres(""); for (var i = 0; P && i < 6; i++) P.koy(i, []); sahne(0); })); ekran("aksam", ust, [n("h1", "", o.cumle), n("h2", "", "Yarına kalanlar"), k, n("h2", "", "Günün izi"), iz, alt]);

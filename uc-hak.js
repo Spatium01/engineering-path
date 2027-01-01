@@ -3,6 +3,7 @@
    Kalan her sayı örnek değerdir: 52 kg robot, 20 saatlik yapım süresi, 0,2 sn kesilme, 8 m yol, 1,1 tutunma, 0,85 verim, akünün 12,5 V'u ve 0,020 Ω'u, akım sınırları, parça ağırlıkları, saatler, top süreleri. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var DG = typeof require !== "undefined" && typeof module !== "undefined" ? require("./gercek-deger.js") : window.DEGER, MT = DG.MOTOR, LB = 0.45359237, KG0 = 52, YOL = 8, OHM = 0.02, BOS = 12.5, SURE = 20, KES = 6.75, GERI = 7.5;
   /* adresler 2026-12-29'da okundu */
   var KAYNAK = {
@@ -132,7 +133,7 @@
   function bas(id) {
     var i = sec.indexOf(id), k = kart(id), s, y, en, once = sec.length; if (i < 0 && once === 3) return soz("Üç hakkın da dolu.", "Önce seçtiklerinden birini bırak.");
     if (i >= 0) sec.splice(i, 1); else sec.push(id); if (sec.length === 3 || once === 3) taze(); s = tazele(); if (ROB) ROB.don(i < 0 ? id : null); if (i >= 0) return sec.length ? soz(k.ad + " çıktı.", "Bir hakkın geri geldi.") : giris();
-    if (s.sa > SURE) return yetmez(s); if (sec.length === 3) return sonuc(s);
+    if (s.sa > SURE || sec.length === 3) TINI.cal(s.sa > SURE || s.say ? "yanlis" : "hedef"); if (s.sa > SURE) return yetmez(s); if (sec.length === 3) return sonuc(s);
     if (s.say) return soz("Gerilim çöktü.", "Akü " + yaz(KES, 2) + " V’un altına indi, motorlar kesildi, tur uzadı." + (sec.indexOf("sinir") < 0 ? " Akım sınırı bunu önler." : ""), "motor");
     soz(k.k, "Bedeli: " + k.b.charAt(0).toLocaleLowerCase("tr") + k.b.slice(1), id);
   }

@@ -174,8 +174,17 @@ window.SALON = (function () {
     if (salon.visible) { for (n in sergiler) { e = sergiler[n]; if (e.k !== e.h) { e.k = sak ? e.h : e.k + Math.max(-1, Math.min(1, (e.h - e.k) * 6)) * dt * (e.k > 1 ? 1.5 : 0.9); if (Math.abs(e.k - e.h) < 0.004) e.k = e.h; oyn = golge = true; } e.o.userData.kalk(e.k); if (e.gizli) e.o.visible = false; else e.o.visible = e.k < 1.98; if (e.g.visible && e.p.visible && e.k > 0.05 && e.p.userData.adim && e.p.userData.adim(dt)) oyn = golge = true; } if (su && su.userData.adim && su.userData.adim(dt)) oyn = golge = true; }
     if (hol && !sak && dt && robot && yer_ !== "pr") { if (yer_ === "ana") robot.rotation.y += dt * 0.12; else saha.tik(dt); oyn = golge = true; }
     if (!oyn) return; var zor = kirli; kirli = false; tek = !tek; /* boştaki harekette gölge ve yansıma dönüşümlü yenilenir */ var a = k[4] + fk[0] * 0.22, b = k[5] + fk[1] * 0.07, d = k[3]; kam.position.set(k[0] + Math.sin(a) * d * Math.cos(b), Math.max(0.12, k[1] + Math.sin(b) * d), k[2] + Math.cos(a) * d * Math.cos(b)); kam.lookAt(k[0], k[1], k[2]); kam.setViewOffset(W, H, W / 2 - k[6], H / 2 - k[7], W, H);
-    if (golge && (zor || tek)) { r.shadowMap.needsUpdate = true; golge = false; r.setRenderTarget(nokta); r.render(sahne, kam); r.setRenderTarget(null); } /* gölge haritası düz sahneyle, tek piksellik hedefte çıkarılır */
-    if (window.HAFIF) cila.visible = false; else if (zor || yuru || !tek) { yer.visible = cila.visible = false; kok.scale.y = -1; r.setRenderTarget(ayna); r.render(sahne, kam); r.setRenderTarget(null); kok.scale.y = 1; yer.visible = cila.visible = true; } r.render(sahne, kam);
+    /* Aynanın çizilmediği karede gölgeyi doğrudan ana geçişte güncelle.
+       Ayna varsa gölgeyi önce düz modelden al, ters modele bırakma. */
+    var yansit = !window.HAFIF && (zor || yuru || !tek);
+    if (golge && (zor || tek)) {
+      golge = false;
+      r.shadowMap.needsUpdate = true;
+      if (yansit) { r.setRenderTarget(nokta); r.render(sahne, kam); r.setRenderTarget(null); }
+    }
+    if (window.HAFIF) cila.visible = false;
+    else if (yansit) { yer.visible = cila.visible = false; kok.scale.y = -1; r.setRenderTarget(ayna); r.render(sahne, kam); r.setRenderTarget(null); kok.scale.y = 1; yer.visible = cila.visible = true; }
+    r.render(sahne, kam);
     if (geldi && !yuru && giren < 0) { geldi = false; eskiKare(); robotYerles(); }
   }
   cv.addEventListener("webglcontextrestored", function () { location.reload(); });

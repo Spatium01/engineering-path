@@ -1,4 +1,4 @@
-/* Çekiş pisti. Oda: bordo. Yalnız bilgisayar ekranı için. */
+/* Çekiş pisti. Oda: bordo. */
 :root{--z:#4a1a1c;color-scheme:dark}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{--k:#351214;--k2:#6b2a2d;position:fixed;inset:0;user-select:none;-webkit-user-select:none;font-size:17px;line-height:1.35}
@@ -42,6 +42,39 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;heigh
 #kuvvet p{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
 #yok{position:absolute;inset:auto 24px 40%;text-align:center;font-size:22px}
 @media(max-height:719px){#panel h1{font-size:42px}#cumle{margin:8px 0 14px;font-size:18px}}
+
+/* Dar düzende panel ve kamera birbirine yer bırakır. */
+@media (768px <= width < 1280px){
+  #panel{
+    --pist-dar:1;
+    top:72px;
+    width:min(384px,49vw);
+    padding:12px 20px 18px;
+    justify-content:safe flex-end;
+    overflow-y:auto;
+  }
+  #panel>*{flex-shrink:0}
+  #panel h1{font-size:40px}
+  #cumle{margin:8px 0 14px;font-size:18px;min-height:0}
+  .sira{grid-template-columns:72px minmax(0,1fr);gap:8px;font-size:15px}
+  .bolum button{padding:0 4px;font-size:15px}
+  .alt .dugme{min-width:0;padding:8px 12px}
+  #olcum div{padding:8px 10px}
+  #olcum b{white-space:normal}
+  #kuvvet{left:calc(min(384px,49vw) + 16px);right:16px;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #kuvvet h2{font-size:18px;gap:6px}
+  #kuvvet h2 b{font-size:24px}
+  #kuvvet p{font-size:13px;gap:4px;flex-wrap:wrap}
+}
+
+@media (768px <= width <= 960px) and (min-height:720px) and (max-aspect-ratio:1/1){
+  #panel{inset:auto 0 0;width:auto;max-height:56%;padding-inline:24px;justify-content:safe flex-start}
+  #yollar{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;margin-bottom:14px}
+  #secim{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+  #neyok{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #kuvvet{left:24px;right:24px;gap:24px}
+}
+
 @media(prefers-reduced-motion:no-preference){.bolum button,#neyok button,#oyunlar a{transition:background-color .15s}}
 
 /* koyu mod */

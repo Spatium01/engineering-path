@@ -30,11 +30,35 @@ h1{font-size:40px;margin-left:-1px}#cumle{margin-top:10px;font-size:18px;text-wr
 [data-hal=oyna] .kutu,[data-hal=son] .kutu{background:color-mix(in srgb,var(--r) 38%,var(--k));color:#fff}[data-hal=oyna] .kutu{cursor:default}
 .ry>i{position:absolute;top:0;bottom:0;border-radius:16px;background:var(--r);pointer-events:none;z-index:2}.ry>em{position:absolute;z-index:2;top:0;line-height:32px;padding-left:10px;font-style:normal;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
 .ry>.icte{color:#12110f}
+.ry>.baslangic{display:none}
 #eksen{position:relative;height:22px;margin-left:var(--ad);font-size:14px;font-variant-numeric:tabular-nums}#eksen span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}#eksen span:first-child{transform:none}#eksen span:last-child{transform:translateX(-100%)}
 #imlec{position:absolute;top:0;bottom:20px;width:3px;margin-left:-1.5px;border-radius:2px;background:#fff;pointer-events:none;z-index:3}
 #yok{position:absolute;inset:auto 24px 40%;text-align:center;font-size:22px}
 @media(min-width:1400px){body{--sol:380px}h1{font-size:46px}#cumle{font-size:20px}}
 @media(max-height:759px){.satir2{height:34px}.ry,.kis{height:28px}.kutu,.ry>em{line-height:28px}#saat{font-size:52px}#yazi{min-height:220px}}
+@media(min-width:768px) and (width < 1280px){
+  body{--sol:clamp(262px,30vw,330px);--ad:148px;--olcum:68px}
+  #saat{left:min(50%,calc(100% - 424px))}
+  #masa{grid-template-columns:var(--sol) minmax(0,1fr);gap:20px;padding:16px 24px 14px}
+  #yazi{min-height:220px}
+  h1{font-size:34px}
+  #cumle{margin:8px 0 12px;font-size:17px}
+  .alt .dugme{min-width:0;min-height:48px;padding:8px 10px;font-size:16px;white-space:normal}
+  #egri{width:calc(100% - var(--olcum));height:clamp(104px,17vh,180px)}
+  .satir2,#eksen{margin-right:var(--olcum)}
+  .ad{gap:6px;padding-right:8px;font-size:16px}
+  .kis{min-width:56px;padding-inline:8px}
+  .kutu{min-width:0;padding:0;overflow:visible;font-size:0}
+  .kutu::before{content:"";position:absolute;inset:0 auto 0 0;width:100%;min-width:32px}
+  .kutu[data-sag]::before{left:auto;right:0}
+  .ry>em{left:100%!important;color:var(--y)}
+  .ry>.baslangic{display:block}
+}
+@media(min-width:768px) and (width < 1280px) and (max-height:639px){
+  #masa{padding-block:12px}
+  #yazi{min-height:190px}
+  #egri{height:104px}
+}
 @media(prefers-reduced-motion:no-preference){#gorevler button,.kis{transition:background-color .15s}}
 
 /* koyu mod */

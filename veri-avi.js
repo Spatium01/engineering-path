@@ -2,6 +2,7 @@
    Doğrusal model: devir = w0(1−x), akım = i0+(is−i0)x, güç = tork × açısal hız; x = tork / kilit torku. Bulunan avlar "ep-av" kaydında durur. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var D = typeof module !== "undefined" ? require("./gercek-deger.js") : window.DEGER, PI = Math.PI, V = 12;
   function nokta(m, x) { var o = D.MOTOR[m], n = o.w0 * (1 - x), t = o.ts * x, i = o.i0 + (o.is - o.i0) * x, w = t * n * 2 * PI / 60; return { tork: t, devir: n, akim: i, guc: w, verim: w / (V * i) }; }
   function akimda(m, a) { var o = D.MOTOR[m]; return (a - o.i0) / (o.is - o.i0); }
@@ -77,21 +78,21 @@
     s.addEventListener("keydown", function (e) { var h = { ArrowLeft: -0.01, ArrowDown: -0.01, ArrowRight: 0.01, ArrowUp: 0.01, PageDown: -0.1, PageUp: 0.1 }[e.key]; if (h) { e.preventDefault(); koy(x + h * (e.shiftKey ? 5 : 1)); } else if (e.key === "Home" || e.key === "End") { e.preventDefault(); koy(e.key === "Home" ? 0 : 1); } else if (e.key === "Enter" && !durum) { e.preventDefault(); if (!e.repeat) birak(); } });
   }
   function birak() {
-    var y = bak(a, x), d = bul(".neden"), alt = bul(".alt"); if (!y) return buldu(true); deneme++; d.textContent = Math.abs(x - a.x) < a.tol * 2.5 ? (y > 0 ? "Çok yaklaştın, biraz sağa." : "Çok yaklaştın, biraz sola.") : y > 0 ? "Daha sağda, yük daha fazla." : "Daha solda, yük daha az.";
+    var y = bak(a, x), d = bul(".neden"), alt = bul(".alt"); if (!y) return buldu(true); TINI.cal("yanlis"); deneme++; d.textContent = Math.abs(x - a.x) < a.tol * 2.5 ? (y > 0 ? "Çok yaklaştın, biraz sağa." : "Çok yaklaştın, biraz sola.") : y > 0 ? "Daha sağda, yük daha fazla." : "Daha solda, yük daha az.";
     if (!alt.querySelector(".goster")) alt.insertBefore(dugme("Göster", function () { buldu(false); }, "ikinci goster"), alt.lastChild);
   }
   /* derse gider; geri dönünce kaldığı yerden sürer */
   function dersi(id, sonra) { var d = DERSI[id], l; if (!d) return ""; l = n("a", "dersi", "Dersi: " + d[1]); l.href = "ders.html#" + d[0]; l.onclick = function () { history.replaceState({ sonra: sonra }, ""); }; return l; }
   function donus() { var s = history.state && history.state.sonra; if (s != null) history.replaceState(null, ""); return s; }
   function buldu(kendi) {
-    var bu = a, ilk = x, t0 = performance.now(), d = bul(".neden"), alt = bul(".alt"), p; durum = 1; if (bulunan.indexOf(a.id) < 0 && kendi) { bulunan.push(a.id); try { localStorage.setItem("ep-av", JSON.stringify(bulunan)); } catch (e) { /* saklanamazsa oyun yine sürer */ } }
+    var bu = a, ilk = x, t0 = performance.now(), d = bul(".neden"), alt = bul(".alt"), p; durum = 1; if (kendi) TINI.cal("dogru"); if (bulunan.indexOf(a.id) < 0 && kendi) { bulunan.push(a.id); try { localStorage.setItem("ep-av", JSON.stringify(bulunan)); } catch (e) { /* saklanamazsa oyun yine sürer */ } }
     if (az.matches) x = a.x; ciz(); if (x !== a.x) requestAnimationFrame(function kay(z) { var u = Math.min(1, Math.max(0, (z - t0) / 500)); u = 1 - Math.pow(1 - u, 3); if (a !== bu || !durum) return; x = ilk + (a.x - ilk) * u; imlec(); if (u < 1) requestAnimationFrame(kay); });
     p = nokta(a.m, a.x); d.replaceChildren(n("b", "", kendi ? "Buldun. " : "Burasıydı. "), a.n + " ", dersi(a.id, no + 1)); TERIMLE(d); bul(".egri").setAttribute("aria-disabled", "true");
     var k = D.KAYNAK[D.MOTOR[a.m].k], q = n("details", "kaynak"), ic = n("div"), l = n("a", "", k[0]); l.href = k[1]; l.target = "_blank"; l.rel = "noopener"; q.append(n("summary", "", "Kaynak")); ic.append(l, n("p", "", (a.k ? a.k + " Bu model " + (a.id === "verim" ? "%" + String((p.verim * 100).toFixed(1)).replace(".", ",") : sayi(a.id === "cim200" ? nokta("cim", 0.5).guc : p.guc, "W")) + " verir. " : "") + "Eğri, üreticinin 12 V’taki dört sayısından düz çizgilerle çizilir; gerçek motor biraz farklı davranır.")); q.append(ic);
     var g2 = alt.querySelector(".goster"), ileri = dugme(no + 1 < AV.length ? "Sıradaki av" : "Bitir", function () { if (no + 1 < AV.length) ac(no + 1); else bitti(); }, "bak"); if (g2) g2.remove(); alt.querySelector(".bak").replaceWith(q, ileri); boyut(); ileri.focus({ preventScroll: true });
   }
   function bitti() {
-    var h = n("h1", "", "Eğri artık elinde"), l = n("ul", "avlar"), alt = n("div", "alt"); h.tabIndex = -1; a = null; tez = null; AV.forEach(function (v, i) { var li = n("li"), b = n("button", "", v.s); b.type = "button"; b.prepend(n("b", "", D.MOTOR[v.m].ad)); b.onclick = function () { ac(i); }; li.append(b); l.append(li); });
+    TINI.cal("bitti"); var h = n("h1", "", "Eğri artık elinde"), l = n("ul", "avlar"), alt = n("div", "alt"); h.tabIndex = -1; a = null; tez = null; AV.forEach(function (v, i) { var li = n("li"), b = n("button", "", v.s); b.type = "button"; b.prepend(n("b", "", D.MOTOR[v.m].ad)); b.onclick = function () { ac(i); }; li.append(b); l.append(li); });
     alt.append(dugme("Baştan oyna", function () { ac(0); }, "bak")); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("veri-avi.html", "index.html"), h, n("p", "", "Yeni bir motorun veri sayfasında da aynı dört sayıyı ara: boşta devir, kilit torku, kilit akımı, boşta akım."), l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
   }
   requestAnimationFrame(function don(z) { requestAnimationFrame(don); var dt = Math.min(0.05, (z - son) / 1000 || 0), c; son = z; if (!tez || document.hidden || az.matches || !a) return; c = bul("canvas"); if (!c) return; tez.don(-nokta(a.m, x).devir / 60 * 2 * PI * dt / 60); tez.ciz(c); }); /* 60 kat yavaş */

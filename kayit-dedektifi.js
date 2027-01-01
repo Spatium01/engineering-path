@@ -4,6 +4,7 @@
    Kalan her sayı (sürüş akımları, 0,012 Ω akü + 0,008 Ω kablo, telsiz ve kodun dönüş süresi, kesicinin soğuma süresi) örnek değerdir. Çözülen vakalar "ep-dedektif" kaydında durur. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var KES = 6.75, GERI = 7.5, SURE = 160, DT = 0.1, N = SURE / DT + 1;
   /* adresler 2026-12-29'da okundu */
   var KAYNAK = {
@@ -128,7 +129,7 @@
     s.addEventListener("keydown", function (e) { var h = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[e.key]; if (h) { e.preventDefault(); koy(t + h * (e.shiftKey ? 5 : 1)); } else if (e.key === "Home" || e.key === "End") { e.preventDefault(); koy(e.key === "Home" ? 0 : SURE); } else if (e.key === "Enter" && !asama) { e.preventDefault(); birak(); } });
   }
   function birak() {
-    var y = bak(K, t), alt = bul(".alt"); if (!y) return neden("Doğru an. "); bul(".neden").textContent = (Math.abs(t - K.x) < 14 ? "Çok yaklaştın, biraz daha " : "Sorun bundan daha ") + (y > 0 ? "sonra." : "önce.");
+    var y = bak(K, t), alt = bul(".alt"); if (!y) { TINI.cal("dogru"); return neden("Doğru an. "); } TINI.cal("yanlis"); bul(".neden").textContent = (Math.abs(t - K.x) < 14 ? "Çok yaklaştın, biraz daha " : "Sorun bundan daha ") + (y > 0 ? "sonra." : "önce.");
     if (!alt.querySelector(".goster")) alt.insertBefore(dugme("Göster", function () { neden("Burada başladı. "); }, "ikinci goster"), alt.lastChild);
   }
   /* derse gider; geri dönünce kaldığı yerden sürer */
@@ -137,17 +138,17 @@
   function neden(soz) {
     taze();
     var bu = a, ilk = t, t0 = performance.now(), alt = bul(".alt"), d = bul(".neden"), l = n("div", "secim"), sik = [a.id].concat(Object.keys(a.o)).sort(function (p, q) { return (p.charCodeAt(1) * a.tohum) % 17 - (q.charCodeAt(1) * a.tohum) % 17; });
-    asama = 1; d.replaceChildren(n("b", "", soz), a.tek ? "Gerilim ve akım da açıldı. Neden oldu?" : "Neden?"); bul(".kayit").setAttribute("aria-disabled", "true"); sik.forEach(function (k) { var b = dugme(NEDEN[k], function () { if (k === a.id) return coz(); b.disabled = true; d.textContent = a.o[k]; var s = l.querySelector("button:not(:disabled)"); if (s) s.focus({ preventScroll: true }); }, "ikinci"); b.dataset.k = k; l.append(b); }); alt.replaceChildren(d, l); boyut();
+    asama = 1; d.replaceChildren(n("b", "", soz), a.tek ? "Gerilim ve akım da açıldı. Neden oldu?" : "Neden?"); bul(".kayit").setAttribute("aria-disabled", "true"); sik.forEach(function (k) { var b = dugme(NEDEN[k], function () { if (k === a.id) return coz(); TINI.cal("yanlis"); b.disabled = true; d.textContent = a.o[k]; var s = l.querySelector("button:not(:disabled)"); if (s) s.focus({ preventScroll: true }); }, "ikinci"); b.dataset.k = k; l.append(b); }); alt.replaceChildren(d, l); boyut();
     if (az.matches) { t = K.x; imlec(); } else requestAnimationFrame(function kay(z) { var u = Math.min(1, Math.max(0, (z - t0) / 450)); u = 1 - Math.pow(1 - u, 3); if (a !== bu) return; t = ilk + (K.x - ilk) * u; imlec(); if (u < 1) requestAnimationFrame(kay); }); l.firstChild.focus({ preventScroll: true });
   }
   function coz() {
     taze();
-    var d = bul(".neden"), q = n("details", "kaynak"), ic = n("div"), ileri = dugme(no + 1 < VAKA.length ? "Sıradaki kayıt" : "Bitir", function () { if (no + 1 < VAKA.length) ac(no + 1); else KAPI.son(bitti); }, "bak"); asama = 2; if (cozulen.indexOf(a.id) < 0) { cozulen.push(a.id); try { localStorage.setItem("ep-dedektif", JSON.stringify(cozulen)); } catch (e) { /* saklanamazsa oyun yine sürer */ } }
+    var d = bul(".neden"), q = n("details", "kaynak"), ic = n("div"), ileri = dugme(no + 1 < VAKA.length ? "Sıradaki kayıt" : "Bitir", function () { if (no + 1 < VAKA.length) ac(no + 1); else KAPI.son(bitti); }, "bak"); asama = 2; TINI.cal("dogru"); if (cozulen.indexOf(a.id) < 0) { cozulen.push(a.id); try { localStorage.setItem("ep-dedektif", JSON.stringify(cozulen)); } catch (e) { /* saklanamazsa oyun yine sürer */ } }
     d.replaceChildren(n("b", "", NEDEN[a.id] + ". "), a.n + " ", dersi(a.id, no + 1)); TERIMLE(d); q.append(n("summary", "", "Kaynak")); a.k.concat(a.k.indexOf("mac") < 0 ? ["mac"] : []).forEach(function (k) { var l = n("a", "", KAYNAK[k][0]); l.href = KAYNAK[k][1]; l.target = "_blank"; l.rel = "noopener"; ic.append(l); });
     ic.append(n("p", "", "Bu bir örnek kayıttır, gerçek bir maçtan alınmadı. Sınırlar ve kesici süresi kaynaktan; akımlar, dirençler ve öteki süreler örnek değer. 6,75 V Systemcore’un varsayılanıdır, yazılımdan değişir.")); q.append(ic); bul(".alt").replaceChildren(d, q, ileri); boyut(); if (ROB) ROB.goster(a.yer); else bul(".etiket").classList.add("var"); ileri.focus({ preventScroll: true });
   }
   function bitti() {
-    var h = n("h1", "", "Kayıtlar çözüldü"), l = n("ul", "vakalar"), alt = n("div", "alt"); h.tabIndex = -1; a = null; VAKA.forEach(function (v, i) { var li = n("li"), b = n("button", "", v.s); b.type = "button"; b.prepend(n("b", "", NEDEN[v.id])); b.onclick = function () { ac(i); }; li.append(b); l.append(li); });
+    TINI.cal("bitti"); var h = n("h1", "", "Kayıtlar çözüldü"), l = n("ul", "vakalar"), alt = n("div", "alt"); h.tabIndex = -1; a = null; VAKA.forEach(function (v, i) { var li = n("li"), b = n("button", "", v.s); b.type = "button"; b.prepend(n("b", "", NEDEN[v.id])); b.onclick = function () { ac(i); }; li.append(b); l.append(li); });
     alt.append(dugme("Baştan oyna", function () { ac(0); }, "bak")); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("kayit-dedektifi.html", "index.html"), h, n("p", "", "Kendi maç kaydında da önce bağlantıya, sonra gerilime, sonra akıma bak."), l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
   }
   addEventListener("resize", function () { if (a) boyut(); });

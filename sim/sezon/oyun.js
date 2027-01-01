@@ -37,7 +37,7 @@
     var s = ilkSorun(); S.sorun(s && s.id, s && soylendi !== s.m); soylendi = s ? s.m : null; bitti = k === G.n && sim.tamam && durum === H.durumlar(G) - 1;
     cumle.textContent = bitti ? G.tamam : s ? s.m : durum && k < G.n ? "Şimdi salon " + is("salon").belki[durum] + ". haftada veriliyor." : G.gorev;
     dug.textContent = oynuyor ? "Dur" : bitti ? (no + 1 < L.length ? "Sonraki görev" : "Görevler") : k === G.n ? "Başa sar" : k ? "Devam et" : "İlerlet"; dug.classList.toggle("bitti", bitti && !oynuyor);
-    if (bitti && !KY.bitti[no]) { KY.bitti[no] = 1; yazKayit(); }
+    if (bitti && !KY.bitti[no]) { KY.bitti[no] = 1; yazKayit(); tin(L.every(function (g, i) { return KY.bitti[i]; }) ? "bitti" : "hedef"); }
   }
   function satir() {
     var o = sec && is(sec), t; if (o) {
@@ -47,11 +47,12 @@
     else t = no === 0 && !Object.keys(plan).length ? "Bloğu tut, panoda bir haftaya bırak." : G.para ? "Kasada " + H.para(G.kasa || 0) + " var." : ""; bilgi.textContent = t;
   }
 
+  function tin(ad) { if (window.TINI) TINI.cal(ad); }
   /* Haftaları yürütme */
   function dur() { clearTimeout(zaman); oynuyor = 0; }
   function adim() {
-    if (k >= G.n) { if (!ilkSorun() && durum < H.durumlar(G) - 1) { durum++; k = 0; tazele(); zaman = setTimeout(adim, sade ? 900 : 1500); return; } dur(); tazele(); return; }
-    var once = ilkSorun(); k++; tazele(); var s = ilkSorun(); if (bitti || (s && !once && k < G.n)) { dur(); soyle(); return; }
+    if (k >= G.n) { if (!ilkSorun() && durum < H.durumlar(G) - 1) { durum++; k = 0; tazele(); zaman = setTimeout(adim, sade ? 900 : 1500); return; } dur(); tazele(); if (!bitti) tin("yanlis"); return; }
+    var once = ilkSorun(), eskiden = KY.bitti[no]; k++; tazele(); var s = ilkSorun(); if (bitti || (s && !once && k < G.n)) { dur(); soyle(); if (!bitti) tin("yanlis"); else if (eskiden) tin("hedef"); return; }
     zaman = setTimeout(adim, k >= G.n ? 350 : G.n > 9 ? 620 : 760);
   }
   dug.onclick = function () {

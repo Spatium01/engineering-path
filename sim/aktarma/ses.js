@@ -3,7 +3,7 @@ window.SES = (function () {
   "use strict";
   var c = null, ana, m, m2, hz, mg, gur, acik = true;
   function kur() {
-    if (c || !acik) return; var A = window.AudioContext || window.webkitAudioContext; if (!A) return; c = new A(); ana = c.createGain(); ana.gain.value = 0.45; ana.connect(c.destination);
+    if (c || !acik || window.TINI && !TINI.acik()) return; var A = window.AudioContext || window.webkitAudioContext; if (!A) return; c = new A(); ana = c.createGain(); ana.gain.value = 0.45; ana.connect(c.destination);
     var b = c.createBuffer(1, c.sampleRate, c.sampleRate), d = b.getChannelData(0), i; for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; gur = b;
     hz = c.createBiquadFilter(); hz.type = "lowpass"; hz.frequency.value = 300; mg = c.createGain(); mg.gain.value = 0; hz.connect(mg); mg.connect(ana);
     m = c.createOscillator(); m.type = "sawtooth"; m.connect(hz); m.start(); m2 = c.createOscillator(); m2.type = "triangle"; m2.connect(hz); m2.start();

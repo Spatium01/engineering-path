@@ -4,6 +4,7 @@
    Kayıt: "ep-hangi" bitirilen turların kimlikleri. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var R = 0.34, N = 8, PI = Math.PI, EKS = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
   /* Parça = kutu + işlemler. x sağa, y yukarı, z öne; aralıklar dahil. "-" boşalt · "c" cep: boşluktur, yarı saydam turda yüzü görünür · "+" doldur · "d" delik (eksen) · "p" silindir (eksen) · "k" kama (kesilen köşenin iki yönü). ic: parçalar yarı saydam çizilir, içteki delik görünür */
   var TUR = [
@@ -170,7 +171,7 @@
   }
   function dene(i) {
     var P = par[i], k = kok.querySelectorAll(".kart"); if (yolda || tamam || elenen.indexOf(i) >= 0) return; yolda = true; temizle(); P.g = P.g || GOR.map(function (G) { return gorunus(P, G); }); k.forEach(function (b) { b.setAttribute("aria-disabled", "true"); }); k[i].classList.add("secili"); bul(".neden").textContent = "Parça yuvarlanıyor, görünüşlere bak.";
-    function bitir() { yolda = false; k[i].classList.remove("secili"); if (P.dogru) return son(i); elenen.push(i); k[i].classList.add("elendi"); k[i].setAttribute("aria-label", "Parça " + (i + 1) + ", uymadı. " + P.soz); k[i].firstChild.textContent = "✗"; k.forEach(function (b, j) { if (elenen.indexOf(j) < 0) b.removeAttribute("aria-disabled"); });
+    function bitir() { yolda = false; k[i].classList.remove("secili"); TINI.cal(P.dogru ? "dogru" : "yanlis"); if (P.dogru) return son(i); elenen.push(i); k[i].classList.add("elendi"); k[i].setAttribute("aria-label", "Parça " + (i + 1) + ", uymadı. " + P.soz); k[i].firstChild.textContent = "✗"; k.forEach(function (b, j) { if (elenen.indexOf(j) < 0) b.removeAttribute("aria-disabled"); });
       var l = GOR.filter(function (G, j) { return !ayni(P.g[j], par[sira.indexOf(0)].g[j]); }).map(function (G) { return G.ad.toLocaleLowerCase("tr"); }), s = l.length > 1 ? l.slice(0, -1).join(", ") + " ve " + l[l.length - 1] : l[0]; bul(".neden").replaceChildren(n("b", "", s[0].toLocaleUpperCase("tr") + s.slice(1) + " görünüş uymadı. "), "Kırmızı çizgiler farkı gösteriyor. Başka parça dene."); }
     if (!CIZ || az.matches) { GOR.forEach(function (_, j) { isik(j, P); }); return bitir(); }
     var bas = { x: 0, y: 0, k: 0 }, R0 = bul(".sahne").getBoundingClientRect(), q = k[i].getBoundingClientRect(); bas = { x: q.left - R0.left + q.width / 2, y: q.top - R0.top + q.height / 2, k: Math.min(q.width / 5.1, q.height / 5.2), sure: 0.7 };
@@ -186,7 +187,7 @@
     bul(".neden").replaceChildren(n("b", "", "Üçüne de uydu. "), a.n, " ", dersi(["c09l01", "Üç görünüş"], no + 1)); bul(".alt").append(ileri); boyut(); ileri.focus({ preventScroll: true });
   }
   function bitti() {
-    taze(); a = null; var h = n("h1", "", "Resimden parçayı okudun"), l = n("ul", "isler"), alt = n("div", "alt"); h.tabIndex = -1;
+    TINI.cal("bitti"); taze(); a = null; var h = n("h1", "", "Resimden parçayı okudun"), l = n("ul", "isler"), alt = n("div", "alt"); h.tabIndex = -1;
     TUR.forEach(function (t, i) { var li = n("li"), b = n("button"), P = kur(t.d), s = sv("svg", { viewBox: "-.2 -.2 7.4 " + (P.b[1] + 0.4), "aria-hidden": "true" }), x = 0; [0, 1].forEach(function (j) { var g = cizgiler(gorunus(P, GOR[j])); g.setAttribute("transform", "translate(" + x + " " + P.b[1] + ")"); x += P.b[0] + 1; s.append(g); }); b.type = "button"; b.append(s, n("b", "", t.s)); b.onclick = function () { ac(i); }; li.append(b); l.append(li); });
     alt.append(dugme("Baştan oyna", function () { ac(0); }, "bak")); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("hangi-parca.html", "index.html"), h, n("p", "", "Atölyeye giden resimde de aynı düzen vardır: önden görünüşün sağında soldan, altında üstten. Kimi ülkelerde yerleri değişir, resmin köşesindeki işaret hangisi olduğunu söyler."), l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
   }

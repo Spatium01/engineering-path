@@ -21,12 +21,14 @@
   var gun = new T.DirectionalLight(0xfff1e0, 1.5), ar = new T.DirectionalLight(0x9fc0ff, 0.5); gun.castShadow = true; gun.shadow.mapSize.set(2048, 2048); gun.shadow.radius = 3; s.add(gun, gun.target, ar, ar.target);
   function MW(x, y, z) { return [G.yer.x + x * 0.004, 0.163 + y * 0.004, G.yer.z + z * 0.004]; }
 
+  var elde = 0; /* bu durakta kullanıcı bir şey yaptı mı: durağa dönünce eski sonuç ses çıkarmasın */
+  function tin(ad) { if (window.TINI) TINI.cal(ad); }
   /* ---- durakların kullandığı ortak yüz ---- */
   var C = { G: G, D: D, f: f, MW: MW, t: 0, motAci: 0, egim: 0, ark: 0, bz: 0, kay: 0, sap: 0, kalan: 0, titre: 0, iz0: null };
   var mesaj = "";
-  C.uyar = function (m) { mesaj = m || ""; if (m) DR[simdi].tam = 0; yaz(); };
+  C.uyar = function (m) { mesaj = m || ""; if (m) { var d = DR[simdi]; d.tam = 0; if (elde && (d.gorev || d.id === "sonuc") && m.indexOf("İçeride") !== 0) tin(m.indexOf("topu soktu") > 0 ? "hedef" : "yanlis"); } yaz(); };
   C.dolu = function (v) { if (!DR[simdi].tam) el("dolu").firstChild.style.transform = "translateX(" + (sin(v, 0, 1) * 100 - 100) + "%)"; };
-  C.basardi = function (d, m) { if (d.tam) return; d.tam = 0; C.dolu(1); d.tam = 1; mesaj = m; d.bitti = 1; bitti[d.id] = 1; kaydet(); yaz(); };
+  C.basardi = function (d, m) { if (d.tam) return; if (elde) tin(!bitti[d.id] && DR.every(function (q) { return !q.gorev || q === d || bitti[q.id]; }) ? "bitti" : "hedef"); d.tam = 0; C.dolu(1); d.tam = 1; mesaj = m; d.bitti = 1; bitti[d.id] = 1; kaydet(); yaz(); };
   C.yaz = function () { kaydet(); yaz(); };
   var DR = DURAKLAR(C); DR.forEach(function (d) { d.bitti = bitti[d.id]; d.oldu = function () { if (!d.gorev && !bitti[d.id]) { bitti[d.id] = 1; kaydet(); } }; });
 
@@ -91,7 +93,7 @@
   }
   function git(i, hemen) {
     i = sin(i, 0, DR.length - 1); if (harita) haritaKapat(); if (i === simdi && kd1 && !hemen) return; var e = DR[simdi], d = DR[i]; if (kd1) { onceki = e.id; if (e.git) e.git(); } e.tam = 0;
-    simdi = i; mesaj = ""; ayrAcik = 0; C.egim = 0; C.kay = 0; C.sap = 0; C.kalan = 0; C.titre = 0; C.iz(0, null); C.iz(1, null); G.top.visible = false; surukle = null; d.dokundu = d.dokundu || 0; if (d.gel) d.gel(); C.dolu(0); hedef();
+    simdi = i; elde = 0; mesaj = ""; ayrAcik = 0; C.egim = 0; C.kay = 0; C.sap = 0; C.kalan = 0; C.titre = 0; C.iz(0, null); C.iz(1, null); G.top.visible = false; surukle = null; d.dokundu = d.dokundu || 0; if (d.gel) d.gel(); C.dolu(0); hedef();
     if (!kd1 || hemen || az) { kd1 = kamHal(d); DUZ.forEach(function (k) { A[k] = X[k].slice(); }); TEK.forEach(function (k) { A[k] = X[k] || 0; }); yol = null; }
     else { var q = kamHal(d), z = zoomYolu(kd1, q), da = ((q.a - kd1.a) % 360 + 540) % 360 - 180; yol = { p: { h: kd1.h.slice(), d: kd1.d, a: kd1.a, e: kd1.e, ac: kd1.ac }, q: q, da: da, z: z, t: 0, T: sin(z.L * 0.52, 1.2, 3.4) }; }
     uyan = C.t + 1; kaydet(); yaz();
@@ -128,14 +130,14 @@
   function tutKoy() { var d = DR[simdi], v = d.jest && d.tut && !d.dokundu && !yol && !harita; tutE.hidden = !v; if (!v) return; if (tutE.dataset.j !== d.jest) { tutE.dataset.j = d.jest; tutE.className = d.jest; tutE.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + JEST[d.jest] + '"/></svg>'; } var q = ekran(d.tut()); tutE.style.transform = "translate(" + sin(q[0], 40, W - 40).toFixed(1) + "px," + sin(q[1], 40, HH - 40).toFixed(1) + "px)"; }
   function aciOku(d, x, y) { var m = d.merkez(); isin.setFromCamera({ x: x / W * 2 - 1, y: 1 - y / HH * 2 }, kam); var ez = d.eksen === "z"; pl.setFromNormalAndCoplanarPoint(new T.Vector3(0, ez ? 0 : 1, ez ? 1 : 0), new T.Vector3(m[0], m[1], m[2])); if (!isin.ray.intersectPlane(pl, P)) return null; return ez ? Math.atan2(P.y - m[1], P.x - m[0]) : Math.atan2(-(P.z - m[2]), P.x - m[0]); }
   function yerel(e) { var q = film.getBoundingClientRect(); return [e.clientX - q.left, e.clientY - q.top]; }
-  function dok() { var d = DR[simdi]; sonGir = uyan = C.t; uyan += 0.5; if (!d.dokundu) { d.dokundu = 1; tutKoy(); } }
+  function dok() { var d = DR[simdi]; elde = 1; sonGir = uyan = C.t; uyan += 0.5; if (!d.dokundu) { d.dokundu = 1; tutKoy(); } }
   film.addEventListener("pointerdown", function (e) { if (yol || harita || surukle || e.button) return; var d = DR[simdi], q = yerel(e); film.setPointerCapture(e.pointerId); surukle = { id: e.pointerId, x: q[0], y: q[1], t: performance.now(), a: d.merkez ? aciOku(d, q[0], q[1]) : 0 }; dok(); if (d.bas) d.bas(); });
   film.addEventListener("pointermove", function (e) { var u = surukle, d = DR[simdi]; if (!u || e.pointerId !== u.id) return; var q = yerel(e), n = Math.min(W, HH), t = performance.now(), a = d.merkez ? aciOku(d, q[0], q[1]) : 0, da = 0; if (d.merkez && a != null && u.a != null) { da = a - u.a; da = (da + 3 * PI) % (2 * PI) - PI; } if (d.sur) d.sur((q[0] - u.x) / n, (u.y - q[1]) / n, da, (t - u.t) / 1000); u.x = q[0]; u.y = q[1]; u.a = a; u.t = t; dok(); });
   function birak(e) { if (!surukle || e.pointerId !== surukle.id) return; surukle = null; if (DR[simdi].birak) DR[simdi].birak(); dok(); }
   film.addEventListener("pointerup", birak); film.addEventListener("pointercancel", birak);
   var kilit = 0, topla = 0;
   window.addEventListener("wheel", function (e) { if (harita || e.ctrlKey) return; var y = el("ayrinti"); if (!y.hidden && y.contains(e.target) && y.scrollHeight > y.clientHeight) return; var t = performance.now(); if (t - kilit < 950) { kilit = Math.max(kilit, t - 700); return; } topla = t - (window.kesitT || 0) > 250 ? e.deltaY : topla + e.deltaY; window.kesitT = t; if (Math.abs(topla) > 40) { kilit = t; git(simdi + (topla > 0 ? 1 : -1)); topla = 0; } }, { passive: true });
-  function oyna() { var d = DR[simdi]; if (yol || !d.dugme) return; d.tam = 0; C.dolu(d.id === "kapak" && d.tur ? 0.5 : 0); d.oyna(); dok(); }
+  function oyna() { var d = DR[simdi]; if (yol || !d.dugme) return; elde = 1; d.tam = 0; C.dolu(d.id === "kapak" && d.tur ? 0.5 : 0); d.oyna(); dok(); }
   window.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return; var k = e.key, h = e.target, d = DR[simdi];
     if (k === "Escape" && harita) { haritaKapat(); el("harita").focus(); return; } if (harita || (h && h.id === "kol")) return;
@@ -143,7 +145,7 @@
     else if ((k === "ArrowLeft" || k === "ArrowRight") && !yol && d.tus) { e.preventDefault(); d.tus(k === "ArrowRight" ? 1 : -1); dok(); } else if ((k === " " || k === "Enter") && h === film) { e.preventDefault(); if (e.repeat || yol) return; if (d.dugme) oyna(); else if (d.id === "kesici") { d.cevir(); dok(); } }
   });
   el("onceki").onclick = function () { git(simdi - 1); }; el("ileri").onclick = function () { var f = function () { git(simdi + 1); }; if (DR[simdi].id === "tel") KAPI.son(f); else f(); }; el("oyna").onclick = oyna;
-  el("secenek").onclick = function () { DR[simdi].sec(); dok(); }; el("ayr").onclick = function () { ayrAcik = !ayrAcik; yaz(); }; el("kol").oninput = function () { var d = DR[simdi]; d.kolu(+this.value); d.tam = 0; mesaj = ""; dok(); yaz(); };
+  el("secenek").onclick = function () { if (!DR[simdi].o) tin("sec"); DR[simdi].sec(); dok(); }; el("ayr").onclick = function () { ayrAcik = !ayrAcik; yaz(); }; el("kol").oninput = function () { var d = DR[simdi]; d.kolu(+this.value); d.tam = 0; mesaj = ""; dok(); yaz(); };
 
   /* ---- harita: robotun ve modülün kesiti, çevresinde duraklar ---- */
   var harita = 0, sonOdak = null;

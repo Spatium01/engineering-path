@@ -2,6 +2,8 @@
    Bilen: üniteyi öğrenen (kayit.js, haller) ya da anlatan kişi. Anlattı işaretini kaptan ya da mentor koyar; üyenin kaydında durur, [{ad, kod, anlatti: [ünite]}], kodla gelmez. */
 (function () {
   "use strict";
+  /* yayın geçişi: saklanan eski kayit.js bu yeni betikle açıldıysa sayfa bir kez yenilenir */
+  if (typeof document !== "undefined" && !KAYIT.kapsam) try { if (!sessionStorage.getItem("ep-gecis-takim")) { sessionStorage.setItem("ep-gecis-takim", "1"); location.reload(); return; } } catch (o) { /* kapalı */ }
   var AD = "ep-takim", ENUZUN = 40, ENKOD = 60000; /* her sorunun iki listede de durduğu uç kod 47 bin karakter; bir WhatsApp mesajı 65 bin alır */
   var PARCALA = typeof Intl !== "undefined" && Intl.Segmenter;
   /* Kodu kayit.js'in kendi yukle()'si çözer: ilerleme bir an boşaltılır, kod yüklenir, sonuç okunur, ilerleme geri konur. Kuru yükleme depoya dokunmaz; buradaki kayda da açık sekmelere de bir şey geçmez. Bozuk kodda null. */
@@ -41,7 +43,7 @@
   function n(t, c, y) { var e = document.createElement(t); if (c) e.className = c; if (y != null) e.textContent = y; return e; }
   function dugme(y, f, c) { var b = n("button", c, y); b.type = "button"; b.onclick = f; return b; }
   function cozul(kod) { return coz(kod, KAYIT, function (i) { return DERS.hasOwnProperty(i); }, function (i) { return OYUN.havuz.hasOwnProperty(i); }); }
-  function uyesi(ad, kod, c, anlatti) { return { ad: ad, kod: kod, ders: c.ders, gec: c.gec, hal: KAYIT.haller(OYUN.yollar, c), anlatti: anlatti || {} }; }
+  function uyesi(ad, kod, c, anlatti) { return { ad: ad, kod: kod, ders: c.ders, gec: c.gec, hal: KAYIT.haller(OYUN.yollar, c), kapsam: KAYIT.kapsam(OYUN.yollar, c), anlatti: anlatti || {} }; }
   function oku() { if (kapali || ornek) return; var l; try { l = JSON.parse(localStorage.getItem(AD)); } catch (e) { l = null; } uyeler = []; okunmayan = []; (Array.isArray(l) ? l : []).forEach(function (x) { var c = x && typeof x.ad === "string" && typeof x.kod === "string" && adi(x.ad) && cozul(x.kod); if (c) { var a = {}; (Array.isArray(x.anlatti) ? x.anlatti : []).forEach(function (i) { if (typeof i === "string") a[i] = 1; }); uyeler.push(uyesi(adi(x.ad), x.kod, c, a)); } else if (x) okunmayan.push(x); }); }
   function yaz() { var l = uyeler.map(function (x) { var a = Object.keys(x.anlatti); return a.length ? { ad: x.ad, kod: x.kod, anlatti: a } : { ad: x.ad, kod: x.kod }; }).concat(okunmayan); try { if (l.length) localStorage.setItem(AD, JSON.stringify(l)); else localStorage.removeItem(AD); kapali = false; return ""; } catch (e) { kapali = true; return " Bu tarayıcı saklamıyor, sayfayı kapatınca silinir."; } }
 
@@ -78,7 +80,7 @@
   }
   /* üyenin adına basmak anlattı işaretini koyar ya da kaldırır; örnek takımda adlar düz yazıdır */
   function isaretle(ad, u) { oku(); var x = uyeler.find(function (y) { return ayni(y.ad, ad); }); if (!x) return ciz(); if (x.anlatti[u.id]) delete x.anlatti[u.id]; else x.anlatti[u.id] = 1; var not = yaz(); ciz(); soyle(u.ad + ": " + x.ad + (x.anlatti[u.id] ? " anlattı." : " için anlattı işareti kalktı.") + not, function () { isaretle(ad, u); }); var b = [].find.call(pano.querySelectorAll("details[open] .kisi"), function (b) { return b.textContent === x.ad; }); if (b) b.focus({ preventScroll: true }); }
-  function satir(ic, ad, l, u) { if (!l.length) return; var p = n("p"); p.append(n("b", "", ad + ":"), " "); if (ornek) p.append(l.join(", ")); else l.forEach(function (k) { var b = dugme(k, function () { isaretle(k, u); }, "kisi"); b.setAttribute("aria-pressed", ad === "Anlattı"); b.setAttribute("aria-label", k + ", anlattı"); p.append(b); }); ic.append(p); }
+  function satir(ic, ad, l, u) { if (!l.length) return; var p = n("p"); p.append(n("b", "", ad + ":"), " "); if (ornek) p.append(l.join(", ")); else l.forEach(function (k) { var b = dugme(k, function () { isaretle(k, u); }, "kisi"); b.setAttribute("aria-pressed", ad === "Anlattı"); b.setAttribute("aria-label", k + ", anlattı"); p.append(b); var x = (ad === "Öğrendi" || ad === "Bitirdi") && uyeler.find(function (y) { return y.ad === k; }); if (x && x.kapsam) p.append(n("small", "", x.kapsam[u.id])); }); ic.append(p); }
   function cizPano() {
     var l = harita(OYUN.yollar, uyeler), say = uyeler.length; pano.textContent = "";
     [["technical", "Mühendislik"], ["pr", "PR ve takım"]].forEach(function (g) {
@@ -89,7 +91,7 @@
           c.open = acik === x.u.id; c.ontoggle = function () { if (c.open) { acik = x.u.id; pano.querySelectorAll("details[open]").forEach(function (o) { if (o !== c) o.open = false; }); } else if (acik === x.u.id) acik = ""; }; s.append(c); }); b.append(s); }); pano.append(b); });
     /* çekmece eski doluluğundan yenisine akar: önce eskisi çizilir, sonra yenisi verilir */
     void pano.offsetWidth; pano.classList.toggle("az", !!KAYIT.K.az); pano.querySelectorAll("details").forEach(function (c) { getComputedStyle(c.firstChild).backgroundSize; c.style.setProperty("--k", c.dataset.k); });
-    if (say) pano.append(n("p", "aciklama", "Sayı: üniteyi öğrenen ya da anlatan kişi. Öğrendi: dersler bitti, en az iki soru doğru, biri ders dışında, bekleyen yanlış yok. Üniteye dokun, kim nerede gör."));
+    if (say) pano.append(n("p", "aciklama", "Sayı: üniteyi öğrenen ya da anlatan kişi. Öğrendi: dersler bitti, iki ayrı dersten doğru cevap var, biri ders dışında, bekleyen yanlış yok. Tek dersli ünitede iki soru yeter; her dersten en çok iki doğru sayılır. Üniteye dokun, kim nerede gör."));
   }
   function ciz() { orn.hidden = !ornek && !!uyeler.length; ekle.hidden = !!ornek; uydurma.textContent = ornek ? "Bu takım uydurma, kaydedilmez." : ""; ac.textContent = ornek ? "Örneği kapat" : "Örnek takımla gör"; cizHafta(); cizKisiler(); cizPano(); kok.classList.toggle("bos", !uyeler.length); }
   addEventListener("storage", function (o) { if (o.key === AD || o.key === null) { oku(); ciz(); } }); /* başka sekmede eklenen üye */

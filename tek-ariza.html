@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4f4">
+<meta name="description" content="Maçta bir teker durdu. Nedenini bul, sonra takımın açıklamasını düzelt.">
+<title>Tek arıza, dört göz · Engineering Path</title>
+<link rel="icon" href="data:,">
+<script src="mod.js"></script>
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="tek-ariza.css">
+</head>
+<body class="salon">
+<a class="atla" href="#soru">Soruya geç</a>
+<header class="tepe"><a id="cik" href="index.html" aria-label="Oyundan çık" title="Oyundan çık"></a><h1>Tek arıza, dört göz</h1><nav id="adimlar" aria-label="İnceleme adımları"></nav><details><summary>Ayrıntı</summary><div class="ayrinti"><strong>Tek arıza, dört göz · 3–5 dakika</strong><p>Maçta bir teker durdu. Nedenini bul, sonra takımın açıklamasını düzelt.</p><b>Bu örnek nasıl çalışıyor?</b><p>Bu kurgu maçta yalnız bir arıza var. Bu tekeri tek bir motor döndürüyor. Motor miline sarı dişli bağlı. Model maç kaydındaki hareketi gösteriyor. Komutları robotun beslemesinden bağımsız bir sürücü bilgisayarı kaydediyor. Teker göbeği milde boşa dönerse motor ve dişliler dönmeyi sürdürüyor. Ana besleme kesilirse ölçülen gerilim sıfıra iniyor. Durdurma komutu sıfır olarak kaydediliyor ve mili durduruyor. Her arıza yalnız ilgili kısmı etkiliyor. Motorun güç hattı, ana hattan ayrılan bir kol. Motora güç gelmezse mil duruyor.</p><p>Tüm sayılar ve davranışlar bu oyuna özgü örnek değerlerdir. Yalnız verilen dört olasılığı değerlendir.</p><button id="bastan" type="button">Baştan başla</button></div></details></header>
+<main class="masa"><div class="kanit" id="kanit" tabindex="-1"></div><section class="soru" id="soru" tabindex="-1" aria-label="İnceleme sorusu"></section></main>
+<noscript><p>Bu sayfa için JavaScript açık olmalı.</p></noscript>
+<script defer src="marka.js"></script>
+<script defer src="lib/three.min.js"></script>
+<script defer src="malzeme.js"></script>
+<script defer src="lib/core.js"></script>
+<script defer src="lib/model.js"></script>
+<script defer src="lib/parts.js"></script>
+<script defer src="lib/models.js"></script>
+<script defer src="lib/frc.js"></script>
+<script defer src="isik.js"></script>
+<script defer src="kayit.js?v=7"></script>
+<script defer src="tini.js"></script>
+<script defer src="dersler-cizim.js"></script>
+<script defer src="dersler-icerik.js"></script>
+<script defer src="ders/sahne-mechanics.js"></script>
+<script defer src="tek-ariza.js"></script>
+</body>
+</html>

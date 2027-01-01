@@ -4,6 +4,7 @@
    Kart değerleri (kanal, numara, anahtar boyu...) örnek değerdir; teşhis kuralları gerçek FRC bakımından gelir. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var HARF = ["A", "B", "C", "D"], MOD = ["Ön sağ", "Ön sol", "Arka sol", "Arka sağ"], HAK = 2;
   /* satır: [ad, A, B, C, D]; çok satırlı kartlar liste */
   var KART = {
@@ -179,12 +180,12 @@
     var f = n("form", "onar"), adim = null, ay = null, ic = n("div"), u = dugme("Uygula", null), g = dugme("Geri dön", null, "ikinci"), ids = Object.keys(z.v.adim), alt = n("div", "alt"), saklanan = Array.from(pn.children);
     u.type = "submit"; u.disabled = true; g.onclick = kapat; alt.append(u, g); saklanan.forEach(function (e) { e.hidden = true; });
     f.append(kume("Hangi onarım?", pullar("adim", ids.map(function (i) { return [i, z.v.adim[i][0]]; }), null, function (i) { adim = i; ay = null; var k = z.v.adim[i]; ic.replaceChildren(); if (k[2]) ic.append(kume(k[1], pullar("ay", k[2].map(function (x) { return [x, deger(x) + (k[3] ? " " + k[3] : "")]; }), null, function (x) { ay = x; u.disabled = false; }))); u.disabled = !!k[2]; })), ic, alt); pn.append(f); f.querySelector("input").focus({ preventScroll: true }); yerles();
-    f.onsubmit = function (e) { e.preventDefault(); if (dogru(z, adim, ay)) return bitis(z, true, "Robot çalışıyor"); if (!--z.hak) return bitis(z, false, "Arıza sürüyor"); kapat(); d.textContent = "Belirti sürüyor. Okuduklarını yeniden söyle, bir deneme daha var."; if (S) { S.ac(false); genel(); oynat(); } };
+    f.onsubmit = function (e) { e.preventDefault(); if (dogru(z, adim, ay)) return bitis(z, true, "Robot çalışıyor"); if (!--z.hak) return bitis(z, false, "Arıza sürüyor"); TINI.cal("yanlis"); kapat(); d.textContent = "Belirti sürüyor. Okuduklarını yeniden söyle, bir deneme daha var."; if (S) { S.ac(false); genel(); oynat(); } };
     function kapat() { f.remove(); saklanan.forEach(function (e) { e.hidden = false; }); yerles(); pn.querySelector(".onarac").focus({ preventScroll: true }); }
   }
   function bitis(z, oldu, baslik) {
     var pn = kok.querySelector(".panel"), h = n("h1", "", baslik), k = z.v.kural.filter(function (x) { return x.eger(z.o, z.h); })[0], ad = z.v.adim[z.cevap[0]], alt = n("div", "alt");
-    pn.replaceChildren(h); if (!oldu) pn.append(n("p", "yol", k.s + "."), n("p", "yol", "Onarım: " + ad[0] + (z.cevap[1] == null ? "" : ". " + ad[1] + ": " + deger(z.cevap[1]) + (ad[3] ? " " + ad[3] : "")) + ".")); pn.append(n("p", "", z.v.neden[z.tur]));
+    TINI.cal(oldu ? "hedef" : "yanlis"); pn.replaceChildren(h); if (!oldu) pn.append(n("p", "yol", k.s + "."), n("p", "yol", "Onarım: " + ad[0] + (z.cevap[1] == null ? "" : ". " + ad[1] + ": " + deger(z.cevap[1]) + (ad[3] ? " " + ad[3] : "")) + ".")); pn.append(n("p", "", z.v.neden[z.tur]));
     alt.append(dugme("Yeni arıza", yeni), n("p", "kucuk", "İsterseniz rolleri değiştirin.")); pn.append(alt); odak(h); if (!S) return; yerles();
     var y = z.v.yer[z.tur]; y = typeof y === "function" ? y(z.o, z) : y; calis = 0; s = HESAP.yeni(); if (z.v.govde === "pno") s.depo = 60; if (OZEL[z.tur]) { S.kur({ id: OZEL[z.tur], govde: z.v.govde }); } else if (z.v.id === "kol") S.kur({ id: "pim", govde: "kol" }); S.vana(true); S.ariza(a, true); S.ac(true); S.git(y, 1.3);
     sonra(1500, function () { a = {}; z.sus = null; z.yan = null; z.bitti = true; S.ariza(a); }); sonra(3200, function () { S.ac(false); genel(); oynat(); });

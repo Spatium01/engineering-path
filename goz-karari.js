@@ -2,6 +2,7 @@
    Değerler gercek-deger.js'ten, çizimler gercek-cizim.js'ten gelir. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var D = typeof module !== "undefined" ? require("./gercek-deger.js") : window.DEGER, OYUN = 5;
   function dizi(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
   function karistir(l, r) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
@@ -81,7 +82,7 @@
     oyun = l; no = s.sonra; if (no < OYUN) tur(); else son();
   }
   function sonuc() {
-    var y = yanlis(t, sira), d = dogruSira(t), birim = D.TIP[t.tip][4], en = D.deger(t, d[3]), alt = kok.querySelector(".alt"), neden = alt.querySelector(".neden"); bitti = true; secili = null; donen = null;
+    var y = yanlis(t, sira), d = dogruSira(t), birim = D.TIP[t.tip][4], en = D.deger(t, d[3]), alt = kok.querySelector(".alt"), neden = alt.querySelector(".neden"); bitti = true; secili = null; donen = null; TINI.cal(y.length ? "yanlis" : "dogru");
     liler().forEach(function (li, i) { var v = D.deger(t, +li.dataset.i), iyi = y.indexOf(+li.dataset.i) < 0; li.dataset.sen = i + 1; li.firstChild.append(n("span", "sen", (iyi ? "✓" : "✗") + " sen: " + (i + 1) + ".")); li.style.setProperty("--o", v / en); li.querySelector(".deger").textContent = D.yaz(v, birim); li.classList.add(iyi ? "yerinde" : "kaydi"); }); kok.classList.add("sonucta"); yukselt();
     if (y.length) setTimeout(function () { if (alt.isConnected) diz(d, null, 700); }, az.matches ? 0 : 650); etiket();
     neden.replaceChildren(n("b", "", y.length ? (y.length === 4 ? "Dördünün de yeri başkaymış. " : y.length === 3 ? "Üçü yer değiştirdi. " : "İkisi yer değiştirdi. ") : "Hepsi yerinde. "), t.neden + " ", dersi(t.id, no + 1)); TERIMLE(neden);
@@ -95,7 +96,7 @@
     l.forEach(function (k) { var li = n("li"), a = n("a", "", D.KAYNAK[k][0]); a.href = D.KAYNAK[k][1]; a.target = "_blank"; a.rel = "noopener"; li.append(a); u.append(li); }); if (t.hesap) u.prepend(n("li", "", t.hesap)); u.append(n("li", "", "Çizimler şematiktir, birbirine göre ölçekli değildir.")); d.append(u); return d;
   }
   function son() {
-    var h = n("h1", "", "Beş tur bitti"), l = n("ul", "ozet"), alt = n("div", "alt"), bas = n("header", "bas"), dahaVar = D.TUR.some(function (x) { return goren.indexOf(x.id) < 0; }); h.tabIndex = -1; document.documentElement.style.removeProperty("--z"); document.body.className = ""; bas.append(h, n("p", "", "Her turun iki ucu, yan yana."));
+    TINI.cal("bitti"); var h = n("h1", "", "Beş tur bitti"), l = n("ul", "ozet"), alt = n("div", "alt"), bas = n("header", "bas"), dahaVar = D.TUR.some(function (x) { return goren.indexOf(x.id) < 0; }); h.tabIndex = -1; document.documentElement.style.removeProperty("--z"); document.body.className = ""; bas.append(h, n("p", "", "Her turun iki ucu, yan yana."));
     oyun.forEach(function (x) { var d = dogruSira(x), a = x.p[d[0]], b = x.p[d[3]], li = n("li"), c = n("canvas"), y = n("p"); li.style.setProperty("--k", window.KOYU ? window.KOYUTON(D.TIP[x.tip][3]) : D.TIP[x.tip][3]); if (window.KOYU) li.style.setProperty("--k", "var(--ton)"); c.dataset.ad = b[1]; c.setAttribute("aria-hidden", "true"); y.append(n("b", "", b[0]), n("br"), x.tip === "yogunluk" ? "Kilogram başına güçte " + a[0] + " ile arasında " + kat(x) + " kat fark" : a[0] + " ile arasında " + kat(x) + " kat " + ({ agirlik: "ağırlık", hiz: "hız", disli: "hız", kenar: "hız", tork: "tork", guc: "güç", itme: "kuvvet", dayanim: "dayanım", akim: "akım" }[x.tip]) + " farkı"); li.append(c, y); l.append(li); });
     alt.append(dugme(dahaVar ? "Beş yeni tur" : "Beş tur daha", basla, "bak")); kok.className = "oyunda sonda"; kok.replaceChildren(KAYIT.ust("goz-karari.html", "index.html"), bas, l, alt); scrollTo(0, 0);
     cizHepsi(); h.focus({ preventScroll: true });

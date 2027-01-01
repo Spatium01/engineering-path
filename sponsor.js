@@ -3,6 +3,7 @@
    Söz bir cümleye her birleşimde oturur: "<1>, böylece <2>. <3>." Sayılar uydurulmaz, köşeli boşluk bırakılır (sponsor.test.js denetler); böyle sözün dördüncü öğesi, seçerken görünen düz hâlidir. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var KONU = [
     { id: "swerve", ad: "Swerve", ders: ["m11l03", "Tank mı, swerve mü?"], p: [
       [["Robotumuzun her tekerleği ayrı ayrı yön değiştiriyor", "", "Her biri başka yöne mi? Tamam, anladım."], ["Robotumuz dört modüllü, tam holonomik bir sürüş sistemi kullanıyor", "j", "Holonomik ne demek?"], ["Robotumuzda çok gelişmiş bir tekerlek sistemi var", "b", "Gelişmiş derken? Ne yapıyor?"]],
@@ -96,7 +97,7 @@
     c.setAttribute("aria-label", "Kurduğun cümle"); sag.append(n("p", "adim", (i + 1) + " / 3"), h, l, c, ileri); ekran("oyunda", [ust(), sah, sag]);
   }
   function son() {
-    var t = takilan(k, s), sag = n("div", "kur"), c = n("p", "buyuk"), alt = n("div", "alt"), m = cumle(k, s), sonuc = n("div", "sonuc"), d = n("a", "git", "Dersi: " + k.ders[1]), h = n("h1", "", t.length ? "Biraz daha açabilirsin" : "Nermin Hanım anladı");
+    var t = takilan(k, s); TINI.cal(t.length ? "sec" : "hedef"); var sag = n("div", "kur"), c = n("p", "buyuk"), alt = n("div", "alt"), m = cumle(k, s), sonuc = n("div", "sonuc"), d = n("a", "git", "Dersi: " + k.ders[1]), h = n("h1", "", t.length ? "Biraz daha açabilirsin" : "Nermin Hanım anladı");
     parcalar(k, s).forEach(function (y, i) { if (t.indexOf(i) < 0) return c.append(y); var b = n("a", "duzelt", y.trim()), t0 = performance.now(); b.href = "#"; b.onclick = function (o) { o.preventDefault(); if (performance.now() - t0 > 500) sor(i, true); }; b.setAttribute("aria-label", "Değiştir: " + y.trim()); c.append(b, " "); });
     sonuc.setAttribute("role", "status"); d.href = "ders.html#" + k.ders[0];
     alt.append(dugme("Kopyala", function () { KAYIT.kopyala(m, function (ok) { sonuc.textContent = ok ? "Kopyalandı." : "Kopyalanamadı. Buradan seçip kopyala:"; if (ok) return; var a = n("textarea"); a.readOnly = true; a.rows = 5; a.value = m; a.setAttribute("aria-label", "Cümlen"); sonuc.append(a); a.focus(); a.select(); }); }), dugme("Başka konu", giris, "dugme ikinci"));

@@ -2,6 +2,7 @@
    Kontrast: WCAG 2 oranı. Okunma uzaklığı yaklaşık: büyük harf boyu 15 yay dakikası (boyun yaklaşık 229 katı), kâğıt A3. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var EN = 2100, BOY = 2970, KAGIT = 29.7, KAT = 1 / Math.tan(15 / 60 * Math.PI / 180), HARF = 0.698; /* HARF: IBM Plex Sans büyük harf boyu / punto */
   var PALET = [["#a92e26", "#f5f4f4", "Kırmızı"], ["#12110f", "#fbbf24", "Siyah"], ["#1f5f63", "#f5f4f4", "Çam"], ["#2b4672", "#fbbf24", "Gece"], ["#fbbf24", "#12110f", "Sarı"], ["#9fc5ad", "#4a1a1c", "Yeşil"], ["#5b3350", "#f5f4f4", "Erik"], ["#f5f4f4", "#a92e26", "Beyaz"]];
   var DUZEN = [["numara", "Numara"], ["slogan", "Slogan"], ["iki", "İki renk"]], KOSE = [["solust", "Sol üst"], ["sagust", "Sağ üst"], ["solalt", "Sol alt"], ["sagalt", "Sağ alt"]];
@@ -87,7 +88,7 @@
     d.onchange = function () { var o = new FileReader(); if (!d.files[0]) return; o.onload = function () { logoKur(o.result, function (c) { d.value = ""; if (!c) return soyle("Bu dosya açılamadı. PNG ya da JPG dene."); S.logo = c.toDataURL("image/png"); soyle(""); esle(); degis(); }); }; o.readAsDataURL(d.files[0]); }; esle();
     return e("div", {}, grup("kose", KOSE), e("div.logosec", {}, d, sec, sil), e("small", {}, "Logon bu cihazda kalır, hiçbir yere gönderilmez."));
   }
-  function kaydet() { hazir.then(function () { boya(); buyuk.toBlob(function (b) { if (!b) return soyle("Resim hazırlanamadı. Bir daha dene."); var ad = "afis-" + (S.no || "takim") + ".png", f = null; try { f = new File([b], ad, { type: "image/png" }); } catch (x) { f = null; }
+  function kaydet() { hazir.then(function () { boya(); buyuk.toBlob(function (b) { if (!b) return soyle("Resim hazırlanamadı. Bir daha dene."); TINI.cal("bitti"); var ad = "afis-" + (S.no || "takim") + ".png", f = null; try { f = new File([b], ad, { type: "image/png" }); } catch (x) { f = null; }
       if (f && matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] }).then(function () { soyle(""); }, function (x) { if (x.name !== "AbortError") indir(b, ad); }); indir(b, ad); }, "image/png"); }); }
   function indir(b, ad) { var u = URL.createObjectURL(b), a = e("a", { href: u, download: ad }); document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); soyle("Kaydedildi: " + ad); }
   function uzakYaz() { ana.classList.toggle("uzak", uzak); kagit.style.setProperty("--k", 80 / (kagit.offsetHeight || 1)); bak.textContent = uzak ? "Yakına gel" : "10 metreden bak"; bak.setAttribute("aria-pressed", uzak); }

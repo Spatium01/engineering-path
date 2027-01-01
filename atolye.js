@@ -3,6 +3,7 @@
    y: 1 tehlike, 0 şüpheli görünen ama doğru olan. Biten sahneler "ep-atolye" kaydında durur. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   /* adresler 2026-12-29'da okundu */
   var KAYNAK = {
     first: ["FIRST güvenlik kılavuzu", "https://www.firstinspires.org/hubfs/web/program/all/safety-manual.pdf"],
@@ -189,7 +190,8 @@
   function boyut() { if (!CIZ || !bul(".sahne")) return; CIZ.boyut(); a.i.forEach(function (x) { var y = CIZ.yer(x.id), b = bul('[data-k="' + x.id + '"]'); b.style.left = y[0] + "px"; b.style.top = y[1] + "px"; }); }
   function sec(x) {
     var b = bul('[data-k="' + x.id + '"]'), d = bul(".neden"), t = tehlike(a), hepsi; kok.querySelectorAll(".nokta.goster").forEach(function (q) { q.classList.remove("goster"); });
-    if (x.y && bulunan.indexOf(x.id) < 0) { bulunan.push(x.id); if (CIZ) CIZ.duzelt(x.id); } if (!x.y && bakilan.indexOf(x.id) < 0) bakilan.push(x.id);
+    if (x.y && bulunan.indexOf(x.id) < 0) { bulunan.push(x.id); if (CIZ) CIZ.duzelt(x.id); TINI.cal(bulunan.length === t.length ? "hedef" : "dogru"); } if (!x.y && bakilan.indexOf(x.id) < 0) bakilan.push(x.id);
+    if (!x.y) TINI.cal("sec");
     b.classList.add(x.y ? "buldu" : "dogru"); b.setAttribute("aria-label", x.yer + ": " + x.b); d.replaceChildren(n("b", "", x.b + " "), x.n); say(); boyut(); hepsi = bulunan.length === t.length; if (hepsi && a.sira) d.append(" ", n("b", "", "Sıra: "), a.sira); if (hepsi && a.ders) d.append(" ", dersi(a.ders, no + 1)); if (hepsi && !bul(".kaynak")) son();
   }
   function ipucu() { var x = tehlike(a).filter(function (q) { return bulunan.indexOf(q.id) < 0; })[0], b; if (!x) return; b = bul('[data-k="' + x.id + '"]'); kok.querySelectorAll(".nokta.goster").forEach(function (q) { q.classList.remove("goster"); }); b.classList.add("goster"); bul(".neden").textContent = CIZ ? "Halkanın içine bak." : "Şuna bak: " + x.yer + "."; }
@@ -203,7 +205,7 @@
     q.lastChild.append(n("p", "", "Bölümler: " + a.i.map(function (x) { return x.m; }).join(", ").split(", ").filter(function (m, i, l) { return l.indexOf(m) === i; }).sort().join(", ") + ". " + (a.sira ? "Maddeler kılavuzdan, sıra bizim önerimiz. " : "") + "Sahne örnektir, bütün tehlikeleri göstermez.")); alt.replaceChildren(bul(".neden"), q, ileri); boyut(); ileri.focus({ preventScroll: true });
   }
   function bitti() {
-    taze(); a = null; var h = n("h1", "", "Şimdi kendi atölyene bak"), l = n("div", "ozet"), alt = n("div", "alt"); h.tabIndex = -1;
+    TINI.cal("bitti"); taze(); a = null; var h = n("h1", "", "Şimdi kendi atölyene bak"), l = n("div", "ozet"), alt = n("div", "alt"); h.tabIndex = -1;
     SAHNE.forEach(function (s, i) { var k = n("section"), u = n("ul"); k.append(n("h2", "", s.ad)); tehlike(s).forEach(function (x) { u.append(n("li", "", x.b)); }); k.append(u, dugme("Yeniden bak", function () { ac(i); }, "ikinci")); l.append(k); });
     alt.append(kaynak(["first"]), dugme("Baştan oyna", function () { ac(0); }, "bak")); alt.querySelector(".kaynak div").append(n("p", "", "Kılavuzun sonunda atölyede kullanabileceğin bir kontrol listesi var.")); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("atolye.html", "index.html"), h, n("p", "", "Gerçek atölyede burada olmayan tehlikeler de var. Kendi atölyende mentorunla bak."), l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
   }

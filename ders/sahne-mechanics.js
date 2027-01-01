@@ -178,18 +178,51 @@
   /* m01l03, m09l04: motorlu kol. 1 birim = 20 cm. Mafsal 30 N·m verebilir (örnek değer). */
   FRC.scene("kol", function (c) {
     var LIM = 30, D, boy = 0.4, yuk = 20, hedef = 0, aci = 0, bosluk = 1, it = 0, itG = 0, Y = 3.1, kol = new T.Group(), kiris = Q.beam(5.2, 0.34, 0.24, ACIK), ag = agirlik(6, 0.42), cark = new T.Group(), pin = M.gear(12, SARI, { th: 0.2, k: 0.06 }), cet = new T.Group(), ibre = K.arrow([0, 0, 0], [0, -1, 0], K_AK, { r: 0.05 });
-    var ay = new T.Group(); [-0.32, 0.32].forEach(function (z) { ay.add(ko(direk(3.5, 0.3, 0.14), 0, MY, z)); }); ay.add(ko(profil(0.14, 0.14, 0.5), 0, 1.2, 0), ko(Q.block(0.56, 0.56, 0.2, 0.08), 0, Y, 0.43), ko(Q.motor(0.34, 0.95, { wires: 0 }), -0.98 * 0.94, Y + 0.02, -0.95), ko(Q.plate(Q.rr(1.5, 0.7, 0.2), 0.07, Q.alu(KOYU)), -0.45, Y, -0.42), ko(Q.box(0.34, 0.2, 0.34, Q.rubber()), 0.45, MY, 0), ko(profil(0.2, 0.9, 0.2), 0.62, MY, 0), ko(Q.box(0.3, 0.12, 0.34, Q.rubber()), 0.62, 1.14, 0)); Q.bake(ay);
-    var g48 = M.gear(20, "#8d8a8e", { th: 0.18, k: 0.06 }); cark.add(g48); cark.position.set(0, 0, -0.6); pin.position.set(-0.96, Y, -0.6); kol.add(kiris, cark, Q.hex(0.12, 1.3)); kol.position.y = Y; c.root.add(ko(M.island(7.6, 3.2), 2.1), ko(masa(3, 2.2), 0.2), ay, pin, kol, ag, ibre);
+    /* Motor tablanın arkasında. Mil delikten geçerek öndeki pinyona ulaşır. */
+    var tabla = Q.hole(Q.rr(1.5, 0.7, 0.2), -0.51, 0, 0.15); Q.hole(tabla, 0.45, 0, 0.13);
+    var ay = new T.Group(); [-0.32, 0.32].forEach(function (z) { ay.add(ko(direk(3.5, 0.3, 0.14), 0, MY, z)); }); ay.add(ko(profil(0.14, 0.14, 0.5), 0, 1.2, 0), ko(Q.block(0.56, 0.56, 0.2, 0.08), 0, Y, 0.43), ko(Q.motor(0.34, 0.95, { wires: 0 }), -0.96, Y, -0.947), ko(Q.plate(tabla, 0.07, Q.alu(KOYU)), -0.45, Y, -0.42), Q.bolts("btn", 0.12, [[0, Y, 0.932]], "z"), ko(Q.box(0.34, 0.2, 0.34, Q.rubber()), 0.45, MY, 0), ko(profil(0.2, 0.9, 0.2), 0.62, MY, 0), ko(Q.box(0.3, 0.12, 0.34, Q.rubber()), 0.62, 1.14, 0)); Q.bake(ay);
+    var g48 = M.gear(20, "#8d8a8e", { th: 0.18, k: 0.06 }); cark.add(g48); cark.position.set(0, 0, 0.69); pin.position.set(-0.96, Y, 0.69);
+    /* Motor milinin ucu z = -0,251. Pinyon göbeğinin arkası z = 0,44. */
+    pin.add(ko(Q.bake(Q.hex(0.058, 0.691)), 0, 0, -0.5955));
+    kol.add(kiris, cark, ko(Q.hex(0.12, 1.10), 0, 0, -0.1)); kol.position.y = Y; c.root.add(ko(M.island(7.6, 3.2), 2.1), ko(masa(3, 2.2), 0.2), ay, pin, kol, ag, ibre);
+    /* Motor kilitliyken kol boşluk kadar oynar. Yalnız diş yanaklarına
+       pay ver. Bölüm daireleri, miller ve delikler yer değiştirmez. */
+    function yanak(g) {
+      var n = g.userData.n, adim = 2 * PI / n, dip = M.gearRadius(n, 0.06) - 1.2 * 0.06 - 0.014;
+      var a = g.userData.body.geometry.attributes, p = a.position, normal = a.normal, kenar = [];
+      for (var i = 0; i < p.count; i++) {
+        var x = p.getX(i), y = p.getY(i);
+        if (x * x + y * y < dip * dip) continue;
+        var t = Math.atan2(y, x);
+        kenar.push([i, Math.sign(t - Math.round(t / adim) * adim), x, y, normal.getX(i), normal.getY(i)]);
+      }
+      return function (derece) {
+        /* Bu 20/12 çiftinin orta kesitinde yaklaşık 1° serbestlik var.
+           Fark dört yanağa bölünür ve 20/n oranıyla mile çevrilir. */
+        var pay = D === "bosluk" ? (1 - derece) * PI / 180 * 20 / n / 4 : 0;
+        var c = Math.cos(pay), sin = Math.sin(pay);
+        kenar.forEach(function (v) {
+          var s = v[1] * sin;
+          p.setXY(v[0], c * v[2] - s * v[3], s * v[2] + c * v[3]);
+          normal.setXY(v[0], c * v[4] - s * v[5], s * v[4] + c * v[5]);
+        });
+        p.needsUpdate = normal.needsUpdate = true;
+      };
+    }
+    var pinPay, kolPay;
     /* uçtaki cetvel (boşluk durumu) */
     var yz = [], i; cet.add(ko(masa(1.3, 1.3), 0, 0, 0), ko(direk(4, 0.2, 0.14), 0, MY, 0)); for (i = -20; i <= 20; i++) { var o = E.mesh(new T.BoxGeometry(i % 5 ? 0.12 : 0.24, 0.012, 0.01), Q.black()); o.castShadow = false; yz.push(ko(o, -0.13 + (i % 5 ? 0.06 : 0.12) - 0.12, Y + i * 0.025, 0.1)); } cet.add(Q.bake(G.apply(0, [ko(Q.box(0.34, 1.3, 0.04, Q.plastic("#f5f4f4"), 0.005), -0.08, Y - 0.65, 0.07)].concat(yz)))); cet.scale.set(1, 1, 1); c.root.add(cet);
     var yay = Q.box(0.02, 0.05, 0.05, Q.plastic(SARI), 0.004), ucI = G(ko(Q.rod(0.03, 0.4, Q.plastic(SARI), "x"), 0.2, 0, 0)); kol.add(ucI);
     function tork() { return yuk * boy * Math.cos(aci * PI / 180); } function gereken() { return yuk * boy; }
     function tasir() { return yuk * boy * Math.cos(hedef * PI / 180) <= LIM + 1e-6; }
-    function set(id, v) { if (id === "boy") { boy = v; kiris.userData.set(v * 5); cet.position.x = v * 5 + 0.62; ucI.position.x = v * 5 + 0.02; } else if (id === "yuk") { yuk = v; ag.koy(Math.max(1, Math.round(v / 10))); } else if (id === "aci") { hedef = v; sigdir(); /* kol kalkınca kadraj yeniden ölçülür */ } else if (id === "bosluk") bosluk = v; else if (id === "it") it = v; yaz(); }
-    function yaz() { var a = (D === "bosluk" ? itG * bosluk / 2 : aci) * PI / 180; kol.rotation.z = a; pin.rotation.z = D === "bosluk" ? 0.02 : -aci * PI / 180 * 20 / 12; ag.position.set(Math.cos(a) * boy * 5, Y + Math.sin(a) * boy * 5 - 0.32, 0); var x = ag.position.x, y = ag.position.y - 1.35; ibre.set([x, y, 0], [x, y - Math.max(0.001, yuk / 60 * 1.1), 0]); ibre.visible = D === "tork" && y > 1.2; }
+    function set(id, v) { if (id === "boy") { boy = v; kiris.userData.set(v * 5); cet.position.x = v * 5 + 0.62; ucI.position.x = v * 5 + 0.02; } else if (id === "yuk") { yuk = v; ag.koy(Math.max(1, Math.round(v / 10))); } else if (id === "aci") { hedef = v; sigdir(); /* kol kalkınca kadraj yeniden ölçülür */ } else if (id === "bosluk") {
+        if (!pinPay) { pinPay = yanak(pin); kolPay = yanak(g48); }
+        bosluk = v; pinPay(v); kolPay(v);
+      } else if (id === "it") it = v; yaz(); }
+    function yaz() { var a = (D === "bosluk" ? itG * bosluk / 2 : aci) * PI / 180; kol.rotation.z = a; pin.rotation.z = M.meshAngle(D === "bosluk" ? 0 : a, 20, 12, PI); ag.position.set(Math.cos(a) * boy * 5, Y + Math.sin(a) * boy * 5 - 0.32, 0); var x = ag.position.x, y = ag.position.y - 1.35; ibre.set([x, y, 0], [x, y - Math.max(0.001, yuk / 60 * 1.1), 0]); ibre.visible = D === "tork" && y > 1.2; }
     var B = baslat({ tork: { boy: 0.4, yuk: 20, aci: 0 }, bosluk: { boy: 0.5, bosluk: 2, it: 0 } }, set);
     return { states: { tork: { cam: [2, 4, 10], look: [1.4, 2.4, 0] }, bosluk: { cam: [1.6, 3.8, 9], look: [1.4, 2.6, 0] } },
-      enter: function (d) { D = d; ag.visible = ibre.visible = d === "tork"; cet.visible = ucI.visible = d === "bosluk"; B.gir(d); aci = d === "tork" ? aci : 0; yaz(); if (d === "bosluk") kol.rotation.z = 0; }, exit: B.cik, set: set,
+      enter: function (d) { D = d; ag.visible = ibre.visible = d === "tork"; cet.visible = ucI.visible = d === "bosluk"; if (d === "tork" && pinPay) { pinPay(0); kolPay(0); } B.gir(d); aci = d === "tork" ? aci : 0; yaz(); if (d === "bosluk") kol.rotation.z = 0; }, exit: B.cik, set: set,
       update: function (t, dt) { if (D === "bosluk") itG = K.damp(itG, it, 14, dt); else { var h = tasir() ? hedef : -Math.asin(Math.min(0.78, 1.42 / boy / 5)) * 180 / PI; aci = K.damp(aci, h, tasir() ? 5 : 2.6, dt); } yaz(); },
       olc: function (d) { return d === "bosluk" ? [{ k: "uc", ad: "Uçtaki oynama", v: boy * 1000 * bosluk * PI / 180, b: "mm", h: 0, en: 0, cok: 60 }, { k: "bos", ad: "Mafsaldaki boşluk", v: bosluk, b: "°", h: 1, en: 0, cok: 3 }] : [{ k: "tork", ad: "Gereken tork", v: yuk * boy * Math.cos(hedef * PI / 180), b: "N·m", h: 1, en: 0, cok: 60 }, { k: "sinir", ad: "Motorun verdiği", v: LIM, b: "N·m", h: 0, en: 0, cok: 60 }, { k: "durum", ad: "Kol", v: tasir() ? "taşıyor" : "düştü" }]; },
       parca: { mafsal: ay, kol: kiris, yuk: ag, cark: cark, pinyon: pin },
@@ -201,11 +234,19 @@
     var D, giren = 12, cikan = 48, k1 = 3, k2 = 3, gaz = 0, aci = 0, mil = "altigen", pinyon = 1, yuk = 8, dev = 0, h = 0, Y, l = [], dl = [], hav = {}, govde = new T.Group(), P = {}, cikisAci = 0, kay = 0; c.root.add(govde);
     var teker = M.wheel(1, 0.5, "#c9c6c8"), motor = Q.motor(0.52, 1.25), kasnak = Q.bake(G(Q.lathe([[0.1, -0.2], [0.46, -0.2], [0.46, -0.16], [0.3, -0.14], [0.3, 0.14], [0.46, 0.16], [0.46, 0.2], [0.1, 0.2]], Q.alu("#8d8482"), 40, "z"), Q.bolts("cap", 0.03, Q.circle(4, 0.2, 0.2), "z"))), ag = agirlik(12, 0.55), halat = ip(0.025), top = masa(6.4, 3.4), sut = [], T1 = 1, RK = 0.025;
     c.root.add(top, ag, halat); var tekerG = G(teker); teker.rotation.y = PI / 2; tekerG.scale.setScalar(1);
+    /* M.gear göbeğindeki altıgenin boyu 0,26 + 0,30. İki kademede
+       uçları buluşur. Arkada rulmana kadar kalan kısmı aynı dişli taşır. */
+    var araMil, kademeArasi = 0.56;
     function al(n, r, y) { var a = n + r + y; if (!hav[a]) hav[a] = M.gear(n, r); return hav[a]; }
     function kur() {
       kapat(l); kapat(sut); dl = []; var iki = D === "iki", d = iki ? (k2 > 1 ? [[12, Math.round(12 * k1)], [12, Math.round(12 * k2)]] : [[12, Math.round(12 * k1)]]) : [[giren, cikan]], x = 0, xs = [0], enb = 0, s, i;
       d.forEach(function (q) { x += M.gearRadius(q[0]) + M.gearRadius(q[1]); xs.push(x); enb = Math.max(enb, M.gearRadius(q[1])); }); Y = Math.max(iki ? 2.2 : 2.35, enb + 0.45); if (D === "tork") Y = 4.4; var orta = x / 2, son = xs.length - 1;
-      d.forEach(function (q, j) { var a = al(q[0], j ? "#9fc5ad" : SARI, "a" + j), b = al(q[1], j === d.length - 1 ? ACIK : "#a5a2a6", "b" + j), z = j * 0.42; a.position.set(xs[j] - orta, Y, z); b.position.set(xs[j + 1] - orta, Y, z); govde.add(a, b); l.push(a, b); dl.push([a, b, q[0], q[1]]); });
+      d.forEach(function (q, j) { var a = al(q[0], j ? "#9fc5ad" : SARI, "a" + j), b = al(q[1], j === d.length - 1 ? ACIK : "#a5a2a6", "b" + j), z = j * kademeArasi; a.position.set(xs[j] - orta, Y, z); b.position.set(xs[j + 1] - orta, Y, z); govde.add(a, b); l.push(a, b); dl.push([a, b, q[0], q[1]]); });
+      if (d.length === 2) {
+        if (!araMil) araMil = ko(Q.bake(Q.hex(0.085, 1.32)), 0, 0, -0.94);
+        dl[0][1].add(araMil);
+        sut.push(araMil);
+      }
       P.pinyon = dl[0][0]; P.disli = dl[dl.length - 1][1]; P.pinyon.visible = !!pinyon;
       var g = new T.Group(), en = x + 1.5; s = Q.rr(en, 1.15, 0.2); xs.forEach(function (q) { Q.hole(s, q - orta, 0, 0.2); }); Q.corners(en / 2 - 0.16, 0.42, 0).forEach(function (q) { Q.hole(s, q[0], q[2], 0.05); });
       [-0.36, -1.5].forEach(function (z, j) { if (j) { s = Q.rr(en, 1.15, 0.2); xs.slice(1).forEach(function (q) { Q.hole(s, q - orta, 0, 0.2); }); Q.hole(s, -orta, 0, 0.5); } g.add(ko(Q.plate(s, 0.07, Q.alu(j ? "#4d4648" : KOYU), 0.012), 0, Y, z)); });
@@ -214,7 +255,7 @@
       Q.bake(g); govde.add(g); l.push(g); P.govde = g;
       var r = new T.Group(); xs.slice(1).forEach(function (q) { r.add(ko(Q.bearing(0.21, 0.12), q - orta, Y, -0.3, PI / 2)); }); Q.bake(r); govde.add(r); l.push(r); P.rulman = r;
       motor.position.set(-orta, Y, -0.36 - 0.66); govde.add(motor); l.push(motor); P.motor = motor;
-      sut = []; var uz = D === "hiz" || D === "don" ? 3.3 : D === "tork" ? 2.6 : 1.9, m = mil === "altigen" ? Q.hex(0.11, uz) : Q.bake(G(Q.rod(0.1, uz, Q.steel("#8d8482"), "z", 28))); m = G(m); m.position.set(xs[son] - orta, Y, uz / 2 - 1.6); govde.add(m); l.push(m); P.mil = m; P.milx = xs[son] - orta;
+      var uz = D === "hiz" || D === "don" ? 3.3 : D === "tork" ? 2.6 : d.length === 2 ? 1.88 : 1.9, m = mil === "altigen" ? Q.hex(0.11, uz) : Q.bake(G(Q.rod(0.1, uz, Q.steel("#8d8482"), "z", 28))); m = G(m); m.position.set(xs[son] - orta, Y, uz / 2 - 1.6); govde.add(m); l.push(m); P.mil = m; P.milx = xs[son] - orta;
       if (D === "hiz" || D === "don") { tekerG.position.set(xs[son] - orta, Y, 1.35); govde.add(tekerG); l.push(tekerG); P.teker = tekerG; } if (D === "tork") { kasnak.position.set(xs[son] - orta, Y, 0.62); govde.add(kasnak); l.push(kasnak); P.tambur = kasnak; }
       ag.visible = halat.visible = D === "tork";
       if (iki && dev && k2 > 1) { var n = Math.round(12 * k1) * Math.round(12 * k2) / 12, R = n * 0.055 / 2, w = K.gear({ teeth: Math.round(n), pr: R, th: 0.3, bore: 0.3, lighten: 7, mat: Q.alu("#8d8a8e"), mark: false }), q = K.gear({ teeth: 12, pr: 0.33, th: 0.3, bore: 0.1, mat: Q.plastic(SARI), mark: false }), sh = G(ko(w, 0, R + 0.3, -3.6), ko(q, -R - 0.33, R + 0.3, -3.6), ko(profil(0.4, R + 0.3, 0.3), 0, 0, -4), ko(profil(0.26, R + 0.3, 0.2), -R - 0.33, 0, -3.95), ko(Q.box(0.7, 0.16, 1.4, Q.alu(KOYU)), -R - 0.33, 0, -3.8), ko(Q.box(R * 1.1, 0.16, 1.4, Q.alu(KOYU)), 0, 0, -3.8), ko(Q.rod(0.2, 0.7, Q.steel(), "z"), 0, R + 0.3, -3.7)); govde.add(sh); l.push(sh); P.dev = sh; }
@@ -224,7 +265,7 @@
     function yeter() { return T1 * oran() >= yuk * G0 * RK - 1e-9; }
     function yaz() { var a = aci, i; for (i = 0; i < dl.length; i++) { var q = dl[i]; q[0].rotation.z = a; var b = M.meshAngle(a, q[2], q[3], 0); q[1].rotation.z = b; a = b; } if (!pinyon) dl[0][1].rotation.z = cikisAci; else cikisAci = a; var m = mil === "altigen" ? cikisAci - kay : P.t || 0; P.t = m; P.mil.rotation.z = m; if (P.teker) tekerG.rotation.z = m; if (D === "tork") { kasnak.rotation.z = cikisAci; var y = 2.5 + h; ag.position.set(P.milx + 0.3, y, 0.62); halat.ko([P.milx + 0.3, y + 0.05, 0.62], [P.milx + 0.3, Y, 0.62]); } }
     function set(id, v) {
-      if (id === "giren") giren = v; else if (id === "cikan") cikan = v; else if (id === "k1") k1 = v; else if (id === "k2") k2 = v; else if (id === "dev") dev = +v; else if (id === "gaz") { gaz = v; return; } else if (id === "motor") { gaz = v ? 100 : 0; if (!v) h = 0; yaz(); return; } else if (id === "aci") { cevir(v - aci); return; } else if (id === "teker") { cevir((v - (P.t || 0)) / (dl[0][2] / dl[0][3]) * -1); return; } else if (id === "yuk") { yuk = v; ag.koy(Math.round(v / 2)); if (!yeter()) h = 0; yaz(); return; } else if (id === "mil") mil = v; else if (id === "pinyon") pinyon = +v; else return;
+      if (id === "giren") giren = v; else if (id === "cikan") cikan = v; else if (id === "k1") k1 = v; else if (id === "k2") k2 = v; else if (id === "dev") dev = +v; else if (id === "gaz") { gaz = v; return; } else if (id === "motor") { gaz = v ? 100 : 0; if (!v) h = 0; yaz(); return; } else if (id === "aci") { cevir(v - aci); return; } else if (id === "tur") { cevir(-v * 2 * PI - aci); return; } else if (id === "teker") { cevir((v - (P.t || 0)) / (dl[0][2] / dl[0][3]) * -1); return; } else if (id === "yuk") { yuk = v; ag.koy(Math.round(v / 2)); if (!yeter()) h = 0; yaz(); return; } else if (id === "mil") mil = v; else if (id === "pinyon") pinyon = +v; else return;
       if (D === "tork") h = 0; kur();
     }
     function cevir(d) { aci += d; yaz(); }
@@ -238,7 +279,7 @@
           : d === "tork" ? [{ k: "tork", ad: "Çıkış torku", v: T1 * o, b: "N·m", h: 1, en: 0, cok: 6 }, { k: "gerek", ad: "Yükün istediği", v: yuk * G0 * RK, b: "N·m", h: 1, en: 0, cok: 6 }, { k: "yukseklik", ad: "Yük kalktı", v: h * 23, b: "mm", h: 0, en: 0, cok: 25 }]
           : [{ k: "oran", ad: "Toplam oran", v: o, b: ": 1", h: 1, en: 1, cok: 36 }, { k: "cap", ad: "En büyük dişli", v: Math.max(Math.round(12 * k1), k2 > 1 ? Math.round(12 * k2) : 0) * 1.27 / 10, b: "cm", h: 1, en: 0, cok: 50 }]; },
       get parca() { var p = { motor: motor, pinyon: P.pinyon, disli: P.disli, mil: P.mil, rulman: P.rulman }; if (D === "don" || D === "hiz") p.teker = tekerG; if (D === "tork") { p.tambur = kasnak; p.yuk = ag; } if (D === "iki" && dl[1]) { p.ara = dl[0][1]; p.pinyon2 = dl[1][0]; } return p; },
-      get tutamak() { var a = [{ o: P.pinyon, id: "aci", eksen: "x", adim: -0.02, min: -90, max: 90, oku: function () { return aci; } }]; if (D === "don" || D === "hiz") a.push({ o: tekerG, id: "teker", eksen: "x", adim: -0.01, min: -40, max: 40, oku: function () { return P.t || 0; } }); return a; } };
+      get tutamak() { var a = [{ o: P.pinyon, id: "tur", eksen: "x", adim: 0.0032, min: D === "don" ? -5 : -14, max: D === "don" ? 5 : 14, oku: function () { return -aci / 2 / PI; } }]; if (D === "don") a.push({ o: tekerG, id: "tur", eksen: "x", adim: -0.0064, min: -5, max: 5, oku: a[0].oku }); /* kaydırıcı tekerle de döner */ else if (D === "hiz") a.push({ o: tekerG, id: "teker", eksen: "x", adim: -0.01, min: -40, max: 40, oku: function () { return P.t || 0; } }); return a; } };
   });
 
   /* m05l01, m05l03, m05l04: kayış, zincir, dişli. 1 birim = 10 cm. Taşıma sınırları örnek değerdir. */
@@ -331,11 +372,24 @@
     var rul = Q.bake(G(Q.bearing(0.7, 0.62, "x"))); rul.position.y = Y; [1, -1].forEach(function (k) { var b = Q.bake(G(Q.lathe([[0.3, -0.25], [0.58, -0.25], [0.62, -0.21], [0.62, 0.21], [0.58, 0.25], [0.3, 0.25]], Q.steel("#4a4342"), 40, "x"), Q.bolts("cap", 0.09, [[0, 0.58, 0]], "y"), ko(Q.box(0.5, 0.04, 0.05, Q.black()), 0, 0.6, 0.2))); bl.push(b); hm.add(b); var h = new T.Shape(); h.absarc(0, 0, 0.44, 0.35, 2 * PI - 0.35, false); h.absarc(0, 0, 0.27, 2 * PI - 0.35, 0.35, true); h.closePath(); var z = Q.bake(G(ko(Q.plate(h, 0.09, Q.steel("#3f78bd"), 0.01, 30), 0, 0, 0, 0, PI / 2, 0))); sg.push(z); hm.add(z); });
     var mil = Q.bake(G(ko(Q.hex(0.3, 6.4), 0.5, 0, 0, 0, PI / 2, 0))); g1.position.set(2.2, 0, 0); g1.rotation.y = PI / 2; hm.add(mil, g1); hm.position.y = Y; var dg = new T.Group(); dg.add(g1); hm.add(dg);
     /* karşı dişli, kendi yatağında */
-    var g2k = new T.Group(); g2.rotation.y = PI / 2; g2k.add(g2, Q.bake(G(ko(Q.hex(0.16, 2.2), 0, 0, 0, 0, PI / 2, 0)))); g2k.position.set(2.2, Y, 0); g2k.position.y = Y; var ph = -0.0; g2k.position.set(2.2, Y - (R1 + R2) * Math.cos(1.0), (R1 + R2) * Math.sin(1.0)); var y2 = g2k.position.y, z2 = g2k.position.z; st = Q.bake(G(st, ko(profil(0.2, y2 + 0.35 - MY, 0.3), 1.3, MY, z2), ko(profil(0.2, y2 + 0.35 - MY, 0.3), 3.1, MY, z2), ko(Q.bearing(0.24, 0.24, "x"), 1.3, y2, z2), ko(Q.bearing(0.24, 0.24, "x"), 3.1, y2, z2)));
+    var g2k = new T.Group(); g2.rotation.y = PI / 2; g2k.add(g2, Q.bake(G(ko(Q.hex(0.16, 2.2), 0, 0, 0, 0, PI / 2, 0)))); g2k.position.set(2.2, Y - (R1 + R2) * Math.cos(1.0), (R1 + R2) * Math.sin(1.0)); var y2 = g2k.position.y, z2 = g2k.position.z;
+    /* Dişliler Y etrafında 90° çevrildi. Yerel düzlemde x = -z. */
+    var ph = Math.atan2(y2 - Y, -z2), ayrik = false, faz = 0;
+    st = Q.bake(G(st, ko(profil(0.2, y2 + 0.35 - MY, 0.3), 1.3, MY, z2), ko(profil(0.2, y2 + 0.35 - MY, 0.3), 3.1, MY, z2), ko(Q.bearing(0.24, 0.24, "x"), 1.3, y2, z2), ko(Q.bearing(0.24, 0.24, "x"), 3.1, y2, z2)));
     c.root.add(st, rul, hm, g2k);
     var ok = K.arrow([0, 0, 0], [1, 0, 0], K_AK, { r: 0.07 }); c.root.add(ok);
     function sinirX() { return tutucu === "yok" ? 14 : bos / 2; }
-    function yaz() { hm.position.x = x / 10; hm.rotation.x = a; g2k.rotation.x = -a * 1.5 + 0.1; bl.forEach(function (b, i) { b.visible = tutucu === "bilezik"; b.position.x = (i ? -1 : 1) * (0.31 + 0.25 + bos / 20); }); sg.forEach(function (b, i) { b.visible = tutucu === "segman"; b.position.x = (i ? -1 : 1) * (0.31 + 0.05 + bos / 20); }); ok.set([-3 + x / 10 - (it > 0 ? 1.1 : 0), Y, 0], [-3 + x / 10 - (it > 0 ? 0 : 1.1), Y, 0]); if (Math.abs(it) < 0.05) ok.visible = false; }
+    function yaz() { hm.position.x = x / 10; hm.rotation.x = a;
+      /* Yüz genişliği 1 birim (10 mm). Ayrılınca karşı mil durur,
+         yeniden girerken en yakın diş boşluğuna oturur. */
+      if (Math.abs(x) >= 1) ayrik = true;
+      else {
+        var bAci = M.meshAngle(a, 30, 20, ph), adim = 2 * PI / 20;
+        if (ayrik) faz = Math.round((g2k.rotation.x - bAci) / adim) * adim;
+        g2k.rotation.x = bAci + faz;
+        ayrik = false;
+      }
+      bl.forEach(function (b, i) { b.visible = tutucu === "bilezik"; b.position.x = (i ? -1 : 1) * (0.31 + 0.25 + bos / 20); }); sg.forEach(function (b, i) { b.visible = tutucu === "segman"; b.position.x = (i ? -1 : 1) * (0.31 + 0.05 + bos / 20); }); ok.set([-3 + x / 10 - (it > 0 ? 1.1 : 0), Y, 0], [-3 + x / 10 - (it > 0 ? 0 : 1.1), Y, 0]); if (Math.abs(it) < 0.05) ok.visible = false; }
     function serbest() { return tutucu === "yok" || bos >= 0.2; }
     function set(id, v) { if (id === "tutucu") tutucu = v; else if (id === "bosluk") bos = v; else if (id === "it") it = v; else if (id === "motor") gaz = +v; yaz(); }
     var B = baslat({ tut: { tutucu: "yok", bosluk: 1, it: 0, motor: 0 } }, set);

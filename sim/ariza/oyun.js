@@ -28,6 +28,7 @@
     var l = yap("ul"); V.liste.forEach(function (v, i) { if ((i > 6 ? 1 : 0) !== grup) return; var li = yap("li"), b = yap("button", "", "<strong>" + v.ad + "</strong>" + (K[v.id] ? "<span>çözüldü</span>" : "")); b.type = "button"; b.onclick = function () { basla(i); }; li.appendChild(b); l.appendChild(li); }); menu.appendChild(l);
   }
 
+  function tin(ad) { if (window.TINI) TINI.cal(ad); }
   /* ===== Vaka ===== */
   function basla(i) {
     clearTimeout(nT); kosu = null; grup = i > 6 ? 1 : 0; var v = V.liste[i], m = v.m ? K[v.id] && K[v.id].kez ? v.m[K[v.id].kez % v.m.length] : v.m[0] : 0, k = v.kur(m); o = { i: i, v: v, m: m, a: k.ariza, ilk: Object.assign({}, k.ariza), ad: k.ad || v.ad, sure: SURE, kanit: {}, elenen: {}, adet: 0, yanlis: 0, alet: null, yer: null, ipucu: 0, sifir: false, uc: null, vana: true, rapor: {}, gor: {}, kolH: 0 };
@@ -81,7 +82,8 @@
   function onar(n) {
     if (kosu) return; harca(n[1] * 60); var is = n[2], once = o.a.sigorta, c = is === "yeniZincir" ? (o.a.zincir ? "geri" : "ayni") : H.onar(o.a, is); if (c === "oldu" && is === "miknatis") o.sifir = false; if (is === "sifirla" && o.a.miknatis != null) o.sifir = true;
     if (c !== "oldu") o.yanlis++; onarR.innerHTML = ""; o.kanit = {}; o.kolH = 0; sahneS = Object.assign(H.yeni(), { vana: o.vana, depo: sahneS.depo, is: sahneS.is });
-    if (is === "sigorta" && c === "geri" && once) { S.ariza(Object.assign({}, o.a, { sigorta: false })); setTimeout(function () { if (o) S.ariza(o.a); }, 700); de("Yeni sigorta da attı.", 5); } else { S.ariza(etkin()); if (is === "yeniZincir") de("Yeni zincir de sarktı.", 5); else de(n[3] || "Yapıldı. Etkinleştir ve gör.", 5); }
+    if (is === "sigorta" && c === "geri" && once) { S.ariza(Object.assign({}, o.a, { sigorta: false })); setTimeout(function () { if (o) S.ariza(o.a); }, 700); de("Yeni sigorta da attı.", 5); tin("yanlis"); } else { S.ariza(etkin()); if (is === "yeniZincir") de("Yeni zincir de sarktı.", 5); else de(n[3] || "Yapıldı. Etkinleştir ve gör.", 5); tin(is === "yeniZincir" ? "yanlis" : "sec"); o.sinanacak = is !== "yeniZincir"; } /* onarımın tutup tutmadığı koşu bitince duyulur */
+   
     supheliCiz(); noktaKur(); dug.classList.add("cagir");
   }
   function etkin() { return o.sifir && !(kosu && sahneS.t > 2.2) ? Object.assign({}, o.a, { miknatis: null }) : o.a; }
@@ -89,19 +91,19 @@
   /* ===== Çalıştırma ===== */
   function calis(ilk) {
     if (kosu || ekran !== "vaka") return; dug.classList.remove("cagir"); if (!ilk) harca(45); onarR.innerHTML = "";
-    if (!H.bagli(o.a)) { de("Telsiz sönük. Robot komut almıyor.", 5); if (!o.yer) odak("telsiz"); S.boya(); dizCiz(true); return; }
+    if (!H.bagli(o.a)) { de("Telsiz sönük. Robot komut almıyor.", 5); if (o.sinanacak) { o.sinanacak = false; tin("yanlis"); } if (!o.yer) odak("telsiz"); S.boya(); dizCiz(true); return; }
     kosu = { son: o.v.govde === "pno" ? 7.5 : 5.7 }; var d = sahneS.depo, i = sahneS.is; sahneS = H.yeni(); if (!ilk || o.v.govde !== "pno") { sahneS.depo = d; sahneS.is = i; } sahneS.vana = o.vana; sahneS.etkin = true; o.kolH = 0; izle = []; dug.textContent = "Çalışıyor"; dug.disabled = true; B.classList.add("kosuyor");
   }
   function kosuBitti() {
     var saglam = H.saglam(o.a), s = sahneS; o.rapor.V = o.rapor.V || s.Vmin; o.rapor.P = o.rapor.P || s.depo; if (o.sifir && o.a.miknatis != null) { S.ariza(o.a); o.sifir = false; de("Bir süre düzgündü, sonra yine kaydı.", 6); }
     if (o.v.govde === "pno") { o.kanit["P:depo"] = { t: Math.round(s.depo) + " psi" + (s.vana ? "" : ", vana kapalı") }; o.kanit["P:is"] = { t: Math.round(s.is) + " psi" }; o.gor["P:is"] = 1; supheliCiz(); }
-    if (o.v.kalan) { var kl = Object.keys(o.a).filter(function (k) { return o.a[k] != null && o.a[k] !== false; }); if (kl.length === 1) de(o.v.kalan[kl[0]], 6); }
-    kosu = null; sahneS = Object.assign(H.yeni(), { depo: s.depo, is: s.is, vana: s.vana, mod: s.mod.map(function (m) { return { motor: 0, tek: 0, aci: m.aci, oku: m.oku, sapma: m.sapma }; }) }); dug.textContent = "Etkinleştir"; dug.disabled = false; B.classList.remove("kosuyor"); if (saglam) { if (!o.vana) { de("Vana kapalı kaldı. Aç ve yeniden dene.", 6); return; } cozuldu(); }
+    var ilerledi = false; if (o.v.kalan) { var kl = Object.keys(o.a).filter(function (k) { return o.a[k] != null && o.a[k] !== false; }); if (kl.length === 1) { de(o.v.kalan[kl[0]], 6); ilerledi = !o.biri; o.biri = true; } }
+    kosu = null; sahneS = Object.assign(H.yeni(), { depo: s.depo, is: s.is, vana: s.vana, mod: s.mod.map(function (m) { return { motor: 0, tek: 0, aci: m.aci, oku: m.oku, sapma: m.sapma }; }) }); dug.textContent = "Etkinleştir"; dug.disabled = false; B.classList.remove("kosuyor"); var dene = o.sinanacak; o.sinanacak = false; if (dene && !(saglam && o.vana)) tin(ilerledi ? "dogru" : "yanlis"); if (saglam) { if (!o.vana) { de("Vana kapalı kaldı. Aç ve yeniden dene.", 6); return; } cozuldu(); }
   }
 
   /* ===== Neden böyle oldu: arıza geri konur, zincir sırayla oynar ===== */
   function cozuldu() {
-    ekran = "neden"; clearTimeout(mesajT); var ad = o.v.id, e = K[ad] || {}; K[ad] = { kez: (e.kez || 0) + 1 }; try { localStorage.setItem(AD, JSON.stringify(K)); } catch (x) { /* kayıt kapalıysa oyun yine çalışır */ }
+    ekran = "neden"; clearTimeout(mesajT); var ad = o.v.id, e = K[ad] || {}; tin(!K[ad] && V.liste.every(function (v) { return v.id === ad || K[v.id]; }) ? "bitti" : "hedef"); K[ad] = { kez: (e.kez || 0) + 1 }; try { localStorage.setItem(AD, JSON.stringify(K)); } catch (x) { /* kayıt kapalıysa oyun yine çalışır */ }
     B.className = "neden" + (o.v.acik && !KOYU ? " acikoda" : ""); aletKapat(); baslik.textContent = "Neden böyle oldu?"; nedenB.hidden = false; nedenB.innerHTML = ""; var ol = yap("ol"); o.v.neden.forEach(function (n) { ol.appendChild(yap("li", "", "<button type=button>" + n[0].replace("{V}", vir(o.rapor.V, 1)).replace("{P}", Math.round(o.rapor.P)) + "</button>")); }); nedenB.appendChild(ol); yerles(); nedenAdim(0);
   }
   function aletKapat() { o.alet = null; o.uc = null; S.dokun(null); S.isik(false); nk.innerHTML = ""; noktalar = []; diz.hidden = true; uzak.hidden = true; onarR.innerHTML = ""; alet.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); }

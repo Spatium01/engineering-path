@@ -4,6 +4,7 @@
    Kayıt: "ep-pano" bitirilen turların kimlikleri. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var DAYANIR = { 18: 20, 14: 30, 12: 40, 6: 120 }, SIKISIK = 100, KABLO = [18, 14, 12], KESICI = [20, 30, 40];
   /* yuk: hattın çektiği akım (A) · k, s: seçilebilen kablo (AWG) ve kesici (A), tek değerse takılıdır · ince: yeten en ince kablo istenir · yol: hattın kendisi */
   var TUR = [
@@ -157,7 +158,7 @@
     taze(); if (kos && !kos.bitti) return; var d = durum(); kos = { r: sonuc(a, d.yol === 3 ? d.ana.k : d.hat[a.yol].k, d.yol === 3 ? d.ana.s : d.hat[a.yol].s, d.yuk), t: 0, bitti: false }; de("Güç verildi."); bul(".guc").disabled = true; if (az.matches) { kos.t = SURE[kos.r.tip]; bitir(); }
   }
   function bitir() {
-    kos.bitti = true; taze(); var r = kos.r, g = bul(".guc"); if (r.tip !== "oldu") { de(n("b", "", r.b + " "), r.n); g.disabled = false; g.textContent = "Yeniden dene"; if (document.activeElement === document.body) g.focus({ preventScroll: true }); CIZ.kur(durum()); if (az.matches || CIZ.duz) CIZ.ciz(0); return; }
+    kos.bitti = true; taze(); var r = kos.r, g = bul(".guc"); TINI.cal(r.tip === "oldu" ? "dogru" : "yanlis"); if (r.tip !== "oldu") { de(n("b", "", r.b + " "), r.n); g.disabled = false; g.textContent = "Yeniden dene"; if (document.activeElement === document.body) g.focus({ preventScroll: true }); CIZ.kur(durum()); if (az.matches || CIZ.duz) CIZ.ciz(0); return; }
     if (biten.indexOf(a.id) < 0) { biten.push(a.id); try { localStorage.setItem("ep-pano", JSON.stringify(biten)); } catch (e) { /* saklanamazsa oyun yine sürer */ } }
     var ileri = dugme(no + 1 < TUR.length ? "Sıradaki hat" : "Bitir", function () { no + 1 < TUR.length ? ac(no + 1) : KAPI.son(bitti); }); kok.querySelectorAll(".sik").forEach(function (b) { b.setAttribute("aria-disabled", "true"); }); de(n("b", "", r.b + " "), r.n + " ", dersi(a.d, no + 1)); g.replaceWith(ileri); if (a.yol === 3) kok.querySelectorAll(".et").forEach(function (e) { e.remove(); }); CIZ.kur(durum()); if (az.matches || CIZ.duz) CIZ.ciz(0); ileri.focus({ preventScroll: true });
   }
@@ -165,7 +166,7 @@
   function dersi(d, sonra) { var l = n("a", "dersi", "Dersi: " + DERS[d]); l.href = "ders.html#" + d; l.onclick = function () { history.replaceState({ sonra: sonra }, ""); }; return l; }
   function donus() { var s = history.state && history.state.sonra; if (s != null) history.replaceState(null, ""); return s; }
   function bitti() {
-    taze(); a = null; kos = null; var h = n("h1", "", "Pano kuruldu"), l = n("ul", "isler"), alt = n("div", "alt"), p = n("p", "", "Önce motorun çektiği akım, sonra onu geçiren kesici, sonra o kesiciye dayanan kablo. Motor akımları örnek değerdir, ısınma hızlandırıldı: gerçek kesici hemen değil, ısınınca atar. Kendi panonda o yılın kural kitabındaki tabloya bak. "); h.tabIndex = -1;
+    TINI.cal("bitti"); taze(); a = null; kos = null; var h = n("h1", "", "Pano kuruldu"), l = n("ul", "isler"), alt = n("div", "alt"), p = n("p", "", "Önce motorun çektiği akım, sonra onu geçiren kesici, sonra o kesiciye dayanan kablo. Motor akımları örnek değerdir, ısınma hızlandırıldı: gerçek kesici hemen değil, ısınınca atar. Kendi panonda o yılın kural kitabındaki tabloya bak. "); h.tabIndex = -1;
     TUR.forEach(function (g, i) { var li = n("li"), b = n("button"); b.type = "button"; b.append(n("b", "", g.o ? "Sıkışan motor" : g.ad), n("span", "", g.o ? "Önce nedeni bul" : { surus: "40 A · 12 AWG", toplayici: "30 A · 14 AWG", kucuk: "20 A · 18 AWG", ana: "120 A · 6 AWG" }[g.id])); b.onclick = function () { ac(i); }; li.append(b); l.append(li); }); alt.append(dugme("Baştan oyna", function () { ac(0); })); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("panoyu-kur.html", "index.html"), h, p, l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
   }
   function etiket() { kok.querySelectorAll("[data-et]").forEach(function (e) { if (CIZ.duz) { e.lastChild.textContent = durum().yuk + " A"; return; } var p = CIZ.yer(e.dataset.et); var g = e.parentNode.clientWidth, y = e.offsetWidth / 2 + 6; if (e.dataset.et === "motor" && a.yol) p[0] -= e.offsetWidth / 2 / g; /* alt sıralarda etiket motorun solunda biter, komşu motoru örtmez */ e.style.left = Math.max(y, Math.min(g - y, p[0] * g)) + "px"; e.style.top = Math.max(28, Math.min(e.parentNode.clientHeight - 6, p[1] * e.parentNode.clientHeight)) + "px"; if (e.dataset.et === "civata") e.hidden = !durum().civ; if (e.dataset.et === "motor") e.lastChild.textContent = durum().yuk + " A"; }); }

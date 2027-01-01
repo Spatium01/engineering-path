@@ -34,7 +34,7 @@
   function dinlen() { /* çizgi yokken makine başlangıçta durur */ var a = Object.assign({}, g.ayar, ayar), h = H.yol(g.bas ? [g.bas, [g.bas[0] + 1e-3, g.bas[1]]] : [[0, 0], [1, 0]]); bos = g.bas ? { y: h.ref.map(function () { return g.bas; }), v: h.ref.map(function () { return [0, 0]; }), ugra: (g.ugra || []).map(function () { return -1; }) } : { y: ham.slice(), q: ham.map(function (y) { return Math.asin(H.kis(y / H.KOL.L, -1, 1)); }), top: g.top ? ham.slice() : null, dokuldu: -1, a: a }; if (oda.cift) bos = { y: ote.ham.map(function () { return ote.ham[0]; }), q: ham.map(function (d) { return d * Math.PI / 180; }) }; }
   var bos;
   function varMi() { return oda.kod === "robot" ? yolP.length > 3 : cizilen > 0 && (!ote || ote.cizilen > 0); }
-  function hesapla() { son = varMi() ? oda.f(g, cizgiler(), ayar) : null; }
+  function hesapla() { son = varMi() ? oda.f(g, cizgiler(), ayar) : null; duyulacak = !!son; }
 
   /* ===== Yerleşim: kâğıdın yüksekliği ile makinenin yolu aynı ölçektedir ===== */
   function yerles() {
@@ -172,6 +172,8 @@
       if (oda.f(g, c, Object.assign({}, ayar, { yay: 3000, sonum: 700 })).tamam) return "Yay ve sönüm bu yola uymuyor: ikisini de değiştir."; }
     return "";
   }
+  var duyulacak = false;
+  function tin(ad) { if (window.TINI) TINI.cal(ad); }
   function sonuc() {
     var n = son.neden, k = oda.kod, T = {
       cizgi: k === "robot" ? "Çizgin engele robotun yarı eninden yakın." : k === "volan" ? "Çizgin atış anında bandın dışında." : k === "ikili" ? (n && n.kat ? "Kol" : "Asansör") + " çizgin hedef bandın dışına çıkıyor." : "Çizgin hedef bandın dışına çıkıyor.",
@@ -182,6 +184,7 @@
     if (k === "asansor" && n && n.ad === "salinim") T.salinim = ayar.sonum < 100 ? "Sönüm az: araba salınıyor." : "Yay çok sert: araba salınıyor."; if (k === "kol" && n && n.ad === "salinim") T.salinim = ayar.sonum < 15 ? "Sönüm az: kol salınıyor." : ayar.kova > 200 ? "Kova çok hızlı doluyor: kol salınıyor." : "Yay çok sert: kol salınıyor.";
     if (k === "volan" && n && n.ad === "surtunme" && ayar.agirlik >= 0.09) T.surtunme = "Yay gevşek: volan çizgiye yetişemedi.";
     Object.assign(T, OZEL[k + gi]); if (g.alan) T.cizgi = "Alan " + say(son.alan, 2) + " m çıktı, raf " + say(g.hedef[0].y, 2) + " m yukarıda.";
+    if (duyulacak) tin(!son.tamam ? "yanlis" : !kayit.bitti[k + gi] && H.ODALAR.every(function (q) { return q.gorev.every(function (h, j) { return q.kod === oda.kod && j === gi || kayit.bitti[q.kod + j]; }); }) ? "bitti" : "hedef"); duyulacak = false; /* aynı sonucu yeniden izlemek sessiz */
     if (son.tamam) { kayit.bitti[k + gi] = 1; yaz(); soyle(["Tam yerinde.", "Tam yerinde.", son.atis && son.atis.length > 1 ? "Üçü de içeride." : "İçeride.", "Temiz geçiş.", "İkisi de yerinde."][o]); ustCiz(); } else soyle(yonlu(n) || T[n.ad]);
     dugmeler(); iste();
   }

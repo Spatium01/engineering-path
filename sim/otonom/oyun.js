@@ -93,9 +93,13 @@
     B = O.bes(g, p); B.forEach(function (k) { k.uc = ucu(k); }); gos = B[0]; sec = null; t = 0; mod = "bes"; govde.classList.add("oyna"); hepsiCiz(); soyle("Aynı otonom, beş ayrı koşu.");
     if (EP.calm) { t = 99; besBitti(); } else baslat();
   }
+  var duyulan = null; /* aynı programı yeniden izlemek sessiz */
+  function tekSonuc() { soyle(N.oldu ? "Bu koşu tuttu. Şimdi beş koşuda sına." : N.soz); if (duyulan !== N) { duyulan = N; tin(N.oldu ? "dogru" : "yanlis"); } }
+  function tin(ad) { if (window.TINI) TINI.cal(ad); }
   function besBitti() {
     mod = null; govde.classList.remove("oyna"); if (M) M.hayaletler(null); var tut = B.filter(function (k) { return k.oldu; }).length, f = B.filter(function (k) { return !k.oldu; })[0];
     if (g.serbest) { soyle("En az " + Math.min.apply(null, B.map(function (k) { return k.puan; })) + ", en çok " + Math.max.apply(null, B.map(function (k) { return k.puan; })) + " top."); goster(B[0], 0); return; }
+    tin(tut < O.gecer(g) ? "yanlis" : !kayit.bitti[gi] && O.G.every(function (q, i) { return i === gi || kayit.bitti[i]; }) ? "bitti" : "hedef");
     if (tut >= O.gecer(g)) { kayit.bitti[gi] = 1; yaz(); soyle(g.son); goster(B[0], B[0].uc); } else kosuGoster(B.indexOf(f));
   }
   function goster(k, an) { gos = k; t = H.kis(an, 0, H.SURE); hepsiCiz(); kaydir(true); }
@@ -109,7 +113,7 @@
   function oynatYaz() { var y = mod === "tek" ? "Dur" : "Oynat", o = $("#oynat"); o.innerHTML = sv(mod === "tek" ? '<path d="M8 5v14M16 5v14"/>' : '<path d="M7 5l12 7-12 7z"/>') + "<span>" + y + "</span>"; o.setAttribute("aria-label", y); }
   function kare(an) {
     var ms = once ? Math.min(an - once, 60) : 16, dt = 0, surdur = false; once = an; donuyor = false;
-    if (mod === "tek") { dt = ms / 1000; t += dt; if (t >= gos.uc) { t = gos.uc; dur(); if (gos === N && !g.serbest) soyle(N.oldu ? "Bu koşu tuttu. Şimdi beş koşuda sına." : N.soz); hepsiCiz(); } else surdur = true; }
+    if (mod === "tek") { dt = ms / 1000; t += dt; if (t >= gos.uc) { t = gos.uc; dur(); if (gos === N && !g.serbest) tekSonuc(); hepsiCiz(); } else surdur = true; }
     else if (mod === "bes") { dt = ms / 1000 * 3; t += dt; var uc = Math.max.apply(null, B.map(function (k) { return k.uc; })); if (t >= uc) { besBitti(); return; } surdur = true; }
     durumCiz(dt); var h = Y.xt(Math.min(t, H.SURE)); ix2 = ix2 == null || EP.calm || !mod ? h : ix2 + (h - ix2) * Math.min(1, ms / 60); if (Math.abs(ix2 - h) > 0.4) surdur = true; imlec.style.transform = "translateX(" + ix2.toFixed(1) + "px)"; if (mod) kaydir(); if (M) M.ciz(surdur ? ms : 0);
     if (surdur) { donuyor = true; requestAnimationFrame(kare); }
@@ -227,7 +231,7 @@
   cet.addEventListener("keydown", function (o) { var d = { ArrowRight: 0.1, ArrowLeft: -0.1, PageUp: 1, PageDown: -1, Home: -99, End: 99 }[o.key]; if (!d) return; o.preventDefault(); dur(); t = H.kis(t + d, 0, o.key === "End" ? gos.uc : 20); panelCiz(); iste(); kaydir(); });
 
   /* ===== Düğmeler ===== */
-  $("#oynat").onclick = function () { if (mod === "tek") { dur(); panelCiz(); iste(); return; } if (t >= gos.uc - 0.05) t = 0; if (EP.calm && t === 0) { /* hareketi azalt: sonu göster */ t = gos.uc; if (gos === N && !g.serbest) soyle(N.oldu ? "Bu koşu tuttu. Şimdi beş koşuda sına." : N.soz); hepsiCiz(); return; } mod = "tek"; govde.classList.add("oyna"); sec = null; hepsiCiz(); baslat(); };
+  $("#oynat").onclick = function () { if (mod === "tek") { dur(); panelCiz(); iste(); return; } if (t >= gos.uc - 0.05) t = 0; if (EP.calm && t === 0) { /* hareketi azalt: sonu göster */ t = gos.uc; if (gos === N && !g.serbest) tekSonuc(); hepsiCiz(); return; } mod = "tek"; govde.classList.add("oyna"); sec = null; hepsiCiz(); baslat(); };
   $("#dene").onclick = function () { if (this.dataset.ne === "sonraki") ac(gi + 1); else dene(); };
   $("#bes").addEventListener("click", function (o) { var b = o.target.closest("button"); if (b && !b.disabled) kosuGoster(+b.dataset.i); });
   $("#geri").onclick = function () { if (!geriler.length) return; p = JSON.parse(geriler.pop()); temiz = JSON.stringify(p); kayit.prog[gi] = P.kopya(p); yaz(); sec = null; dur(); B = null; taze(); t = 0; soyle(g.y); hepsiCiz(); };

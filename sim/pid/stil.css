@@ -27,6 +27,24 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 #yok{position:absolute;inset:auto 24px 40%;text-align:center;font-size:22px}
 @media(min-width:1400px){body{--sol:440px}#panel h1{font-size:50px}#cumle{font-size:20px}}
 @media(max-height:759px){#panel{gap:12px;padding-top:76px}#panel h1{font-size:36px}#cumle{font-size:17px;margin-top:8px}input[type=range]{height:38px}}
+@media (768px <= width < 1280px){
+  body{--sol:clamp(320px,36vw,380px);--egri-boy:clamp(190px,28vh,260px);--egri-alt:82px}
+  #panel{top:72px;padding:16px 20px 18px;gap:10px;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain}
+  #panel>*{flex:none}
+  #panel h1{font-size:clamp(30px,3.6vw,38px)}
+  #cumle{font-size:17px;margin-top:8px}
+  #ayarlar label{grid-template-columns:38px minmax(0,1fr) 44px;gap:8px}
+  #olcu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #olcu div{padding:7px 10px}
+  #olcu .genis{flex-wrap:wrap;gap:2px 10px}
+  .alt .dugme{min-height:48px;min-width:0;padding-inline:8px;font-size:16px;white-space:normal}
+  #ornek{font-size:13px}
+  #egri{height:var(--egri-boy)}
+  #tahmin{left:calc(var(--sol) + 20px);right:28px;justify-content:space-between;gap:8px;height:52px;line-height:1.2}
+  #tahmin button{flex:none;height:44px}
+  #volt{top:80px;right:16px;bottom:calc(var(--egri-boy) + 16px);width:74px}
+  #volt b{font-size:20px}
+}
 @media(prefers-reduced-motion:no-preference){#gorevler button{transition:background-color .15s}}
 
 /* koyu mod */

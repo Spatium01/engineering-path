@@ -93,6 +93,7 @@
   var bu = document.currentScript, id = bu.dataset.kapi, v = VERI[id], K = KAYIT.K, H = document.documentElement, az = K.az || matchMedia("(prefers-reduced-motion:reduce)").matches;
   if (!K.kapi || typeof K.kapi !== "object") K.kapi = {};
   function yaz(t, b) { K.kapi[id] = [t, b]; KAYIT.yaz(); }
+  function cal(ad) { if (window.TINI) TINI.cal(ad); } /* tini.js olmayan simülasyonlar sessiz */
   function e(ad, sinif, yazi) { var x = document.createElement(ad); if (sinif) x.className = sinif; if (yazi != null) x.textContent = yazi; return x; }
   function bag(yazi, adres) { var a = e("a", "", yazi); a.href = new URL(adres, bu.src).href; return a; }
   function isaretle(b, iyi) { b.classList.add(iyi ? "iyi" : "kotu"); b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (iyi ? "M5 12.5l4.5 4.5L19 7.5" : "M7 7l10 10M17 7L7 17") + '"/></svg>'); }
@@ -132,7 +133,7 @@
   }
 
   function sor() {
-    var t = -1, d = e("p", "kapineden tek"), E = ekran("Tahmin et", function () { yaz(t, 0); }, v.bos || v.kapak), l = siklar(v.o, function (i) { t = i; yaz(t, 0); l.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j); }); d.textContent = "Sakladık. Dene, sonunda bakarız."; E.hazir("Başla"); });
+    var t = -1, d = e("p", "kapineden tek"), E = ekran("Tahmin et", function () { yaz(t, 0); }, v.bos || v.kapak), l = siklar(v.o, function (i) { t = i; yaz(t, 0); cal("sec"); l.forEach(function (b, j) { b.setAttribute("aria-pressed", i === j); }); d.textContent = "Sakladık. Dene, sonunda bakarız."; E.hazir("Başla"); });
     d.setAttribute("role", "status"); E.koy([e("small", "", "Tahmin et"), e("h2", "", v.h)].concat(l, d), "Geç", E.cik);
   }
   /* f: sayfanın kendi sıradaki işi. Kapanış bir kez gelir; geldikten sonra f hemen çalışır */
@@ -140,7 +141,7 @@
     var h = K.kapi[id] || [-1, 0], t = h[0]; if (h[1]) return f(); K.biten = (Array.isArray(K.biten) ? K.biten : []).concat(id); /* sirada.js okur */ yaz(t, 1); var E = ekran("Kapanış", f, v.kapak);
     function kanitla() {
       var n = e("p", "kapineden"), l = siklar(v.q.o, function (i) {
-        var ok = i === v.q.d; sonucla(l, v.q.d, i); KAYIT.cevap(v.q.id, ok); n.append(e("b", "", ok ? "Doğru. " : "Bu sefer olmadı. "), v.q.n); if (!ok) n.append(" Tekrar’da yine soracağız.");
+        var ok = i === v.q.d; sonucla(l, v.q.d, i); cal(ok ? "dogru" : "yanlis"); KAYIT.cevap(v.q.id, ok); n.append(e("b", "", ok ? "Doğru. " : "Bu sefer olmadı. "), v.q.n); if (!ok) n.append(" Tekrar’da yine soracağız.");
         E.hazir("Devam"); E.alt.append(bag("Sıradaki", "index.html#siradaki"), bag("Dersi: " + v.ders[1], "ders.html#" + v.ders[0])); E.alt.scrollIntoView({ block: "end", behavior: az ? "auto" : "smooth" });
       });
       n.setAttribute("role", "status"); E.koy([e("small", "", "Bir soru"), e("h2", "", v.q.s)].concat(l, n), "Geç", E.cik);

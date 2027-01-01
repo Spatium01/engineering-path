@@ -2,6 +2,7 @@
    Kontrol listesi yardım eder, hiçbir şeyi engellemez. */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var AD = "ep-sorular", HARF = "ABC", ALANLAR = ["mechanics", "cad", "electronics", "robotics", "strategy", "media", "public-relations", "outreach", "award-writing"];
   function bosKart(alan) { return { alan: alan || "mechanics", s: "", o: ["", "", ""], d: -1, n: "" }; }
   function dolu(k) { return !!(k.s + k.o.join("") + k.n).trim(); }
@@ -58,7 +59,7 @@
     var k = kartlar[no], r = RENK[k.alan], g = n("div", "is"), ne = n("p", "neden"), h = n("h2", k.s.length > 62 ? "uzun" : "", k.s.trim() || "Sorun burada görünür"); kart.className = "onkart " + (r[1] === "#fff" ? "salon" : "acik " + k.alan); kart.style.setProperty("--z", r[0]); ne.setAttribute("role", "status");
     k.o.forEach(function (o, i) { var b = dugme("", function () {
       if (k.d < 0) { ne.textContent = "Önce doğru şıkkı işaretle."; return; } Array.prototype.forEach.call(g.children, function (x, j) { x.disabled = true; if (j === k.d || j === i) { x.classList.add(j === k.d ? "iyi" : "kotu"); x.append(simge(j === k.d ? TIK : CARPI)); } });
-      ne.replaceChildren(n("b", "", i === k.d ? "Doğru. " : "Bu sefer olmadı. "), k.n.trim()); var y = dugme("Yeniden dene", function () { onizle(); kart.querySelector(".sik").focus(); }, "metin"); kart.append(y); y.focus({ preventScroll: true });
+      TINI.cal(i === k.d ? "dogru" : "yanlis"); ne.replaceChildren(n("b", "", i === k.d ? "Doğru. " : "Bu sefer olmadı. "), k.n.trim()); var y = dugme("Yeniden dene", function () { onizle(); kart.querySelector(".sik").focus(); }, "metin"); kart.append(y); y.focus({ preventScroll: true });
     }, "sik"); b.append(n("span", "", o.trim() || HARF[i] + " şıkkı")); g.append(b); });
     kart.replaceChildren(n("small", "", YOL[k.alan].ad), h, g, ne);
     liste.replaceChildren.apply(liste, denetle(k).map(function (x) { var li = n("li", ["bos", "bak", "tamam"][x[1] + 1]); if (x[1] > 0) li.append(simge(TIK)); li.append(n("b", "", x[0]), x[2] ? " " + x[2] : ""); return li; }));

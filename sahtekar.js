@@ -3,6 +3,7 @@
    2027'de kaldırılan "yönetici özeti" bilerek yok (kaynak: community.firstinspires.org/2026-first-impact-award-refresh, 28.08.2026). */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var ALAN = {
     "mechanics": "drivetrain tube bearing swerve-drive power tool-access weight hex-shaft gear belt wheel intake elevator shooter bolt gusset bracket mass shaft axle bushing spacer washer retaining-ring shaft-collar spur-gear idler-gear gearbox gear-ratio stage backlash pulley timing-belt tensioner tension chain sprocket hub traction traction-limit friction differential-drive roller carriage flywheel indexer game-piece handoff launch-angle exit-velocity compression guard pivot strength stiffness load-path force torque moment-arm center-of-mass support-area speed acceleration rotation guide rpm energy stored-energy loss efficiency free-speed stall-torque drum-radius pitch axial-retention clearance stroke actuator bumper",
     "cad": "profile worst-case plate caliper dimension revolute-mate technical-drawing hole sketch extrude cut revolve fillet chamfer edge section-view pattern constraint coincident concentric tangent parallel-constraint equal symmetric fix radius origin plane axis midplane midplane-plane parameter nominal tolerance interference assembly fastened-mate slider-mate degrees-of-freedom blind file-format vector-file revision",
@@ -97,12 +98,12 @@
   function acilis(ad, kacti) {
     var t = SOZ[el.terim], a = ALANI[el.terim], k = n("div", "acilan"), alt;
     k.append(n("strong", "", t.tr), n("p", "en", t.en), n("p", "", t.t));
-    if (kacti) alt = son();
+    if (kacti) { TINI.cal("bitti"); alt = son(); }
     else alt = [n("p", "sor", "Tahmini doğru muydu?"), dugme("Bildi", function () { bitti(true); }), dugme("Bilemedi", function () { bitti(false); }, "ikinci")];
     var ic = [k]; if (kacti) ic.unshift(n("p", "", "Sahtekâr " + kim(el.sahte) + "ydu."), n("p", "", NEDEN)); ekran(ad, RENK[a], ic, alt);
   }
   function bitti(bildi) {
-    ekran(bildi ? "Sahtekâr terimi bildi, turu aldı" : "Sahtekâr bilemedi, turu ekip aldı", RENK[ALANI[el.terim]], [n("p", "", "Terim: " + SOZ[el.terim].tr), n("p", "", NEDEN)], son());
+    TINI.cal("bitti"); ekran(bildi ? "Sahtekâr terimi bildi, turu aldı" : "Sahtekâr bilemedi, turu ekip aldı", RENK[ALANI[el.terim]], [n("p", "", "Terim: " + SOZ[el.terim].tr), n("p", "", NEDEN)], son());
   }
   function son() { return [dugme("Yeni tur", yeniTur), dugme("Ayarlara dön", kur, "ikinci")]; }
   kur();

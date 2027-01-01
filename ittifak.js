@@ -3,6 +3,7 @@
    Sonuç hesaptan çıkar: iki takımın onar maç kaydı birbiriyle ve rakibin on maçıyla eşleşir, 1000 maçın hepsi sayılıp 100 maça ölçeklenir (ittifak.test.js bütün ikilileri sayar). */
 (function () {
   "use strict";
+  var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var PARCA = 2, TIRMAN = 15, YAKIN = 8, OYNAMA = [6, -20, 30, -2, 12, -30, 2, 20, -12, -6]; /* rakibin on maçı: ortalamasından yüzde kaç saptığı */
   /* at: on maçta attığı parça, null: robot durdu, o maçta hiçbir şey katmaz; top: maçta topladığı; tir: tırmandığı maçlar; sav: karşısındaki robotu yüzde kaç yavaşlattığı. Sıra atış ortalamasına göredir */
   var TAKIM = [
@@ -169,7 +170,7 @@
   }
   function sonuc(r) {
     cancelAnimationFrame(saat); var d = DURUM[no], a = takim(sec[0]), b = takim(sec[1]), l = ikililer(d), en = l[0].kazan, ok = r.kazan >= en - YAKIN, us = l.find(function (x) { return x.a === TAKIM[0].id && x.b === TAKIM[1].id; }), us_ = sec.indexOf(us.a) >= 0 && sec.indexOf(us.b) >= 0;
-    asama = "sonuc"; an = SURE; son = performance.now(); kok.className = "ittifak bitti"; var h = n("h2", "", ok ? "İyi ittifak" : "Bir iş eksik kaldı"), k = n("p", "kazan"), s = n("div", "serit"), kt = n("ul", "katki"), p = n("p", "neden"), i = n("div", "isler"), dl = n("a", "dersi", "Dersi: " + d.ders[1]), q = n("details", "hesap"); h.tabIndex = -1; k.id = "kazan"; p.id = "neden"; h.setAttribute("aria-describedby", "kazan neden"); duyur.textContent = ""; if (ok) bitir(no); k.append("100 maçta ", n("b", "", r.kazan), " galibiyet");
+    asama = "sonuc"; an = SURE; son = performance.now(); kok.className = "ittifak bitti"; var h = n("h2", "", ok ? "İyi ittifak" : "Bir iş eksik kaldı"), k = n("p", "kazan"), s = n("div", "serit"), kt = n("ul", "katki"), p = n("p", "neden"), i = n("div", "isler"), dl = n("a", "dersi", "Dersi: " + d.ders[1]), q = n("details", "hesap"); h.tabIndex = -1; k.id = "kazan"; p.id = "neden"; h.setAttribute("aria-describedby", "kazan neden"); duyur.textContent = ""; TINI.cal(ok ? "hedef" : "yanlis"); if (ok) bitir(no); k.append("100 maçta ", n("b", "", r.kazan), " galibiyet");
     s.setAttribute("aria-hidden", "true"); [[us.kazan, "us"], [r.kazan, "sen"]].forEach(function (x) { var e = n("i", x[1]); e.style.left = x[0] + "%"; s.append(e); });
     [[a, b], [b, a]].forEach(function (x) { var y = katki(d, x[0], x[1]), e = n("li"), c = n("i"); c.style.width = Math.max(2, Math.min(100, y.puan / 80 * 100)) + "%"; c.style.background = x[0].renk; e.append(n("b", "", x[0].ad), n("span", "", y.is.map(function (k, i) { return i ? ISLER[k].toLocaleLowerCase("tr") : ISLER[k]; }).join(", ")), n("em", "", "+" + sayi(y.puan) + " puan"), c); kt.append(e); }); var e = n("li", "eksik"); e.append(n("b", "", "Eksik"), n("span", "", eksik(d, r))); kt.append(e);
     p.append(ok ? "İkisi senin eksiğini kapattı. " : ipucu(a, b, l).soz + " ", us_ ? "Bu, atış ortalaması en yüksek ikili." : "Atış ortalaması en yüksek ikili 100 maçta " + us.kazan + " kazanıyor. ", " "); dl.href = "ders.html#" + d.ders[0]; dl.onclick = sakla; p.append(dl);
