@@ -213,6 +213,36 @@
     /* uçtaki cetvel (boşluk durumu) */
     var yz = [], i; cet.add(ko(masa(1.3, 1.3), 0, 0, 0), ko(direk(4, 0.2, 0.14), 0, MY, 0)); for (i = -20; i <= 20; i++) { var o = E.mesh(new T.BoxGeometry(i % 5 ? 0.12 : 0.24, 0.012, 0.01), Q.black()); o.castShadow = false; yz.push(ko(o, -0.13 + (i % 5 ? 0.06 : 0.12) - 0.12, Y + i * 0.025, 0.1)); } cet.add(Q.bake(G.apply(0, [ko(Q.box(0.34, 1.3, 0.04, Q.plastic("#f5f4f4"), 0.005), -0.08, Y - 0.65, 0.07)].concat(yz)))); cet.scale.set(1, 1, 1); c.root.add(cet);
     var yay = Q.box(0.02, 0.05, 0.05, Q.plastic(SARI), 0.004), ucI = G(ko(Q.rod(0.03, 0.4, Q.plastic(SARI), "x"), 0.2, 0, 0)); kol.add(ucI);
+    var kavrama, hedefDiregi;
+    function koniKoy() {
+      if (kavrama || !window.SEZONPARCA || !window.SEZONPARCA.yap) return;
+      var koni = window.SEZONPARCA.yap(c, "koni");
+      koni.scale.setScalar(10 / 20);
+      var kutu = new T.Box3().setFromObject(koni), h = kutu.max.y - kutu.min.y;
+      // Uç kelepçesinin altına oturan başlık ve koninin ağzındaki pim.
+      kavrama = G(ko(Q.rod(0.12, 0.08, Q.rubber(), "y", 32), 0, -0.235, 0),
+        ko(Q.rod(0.055, 0.12, Q.steel(), "y"), 0, -0.335, 0),
+        ko(koni, 0, -0.275 - kutu.max.y, 0));
+      kavrama.position.x = -0.14; // ucI kiriş ucundan 0,02 ileride.
+      ucI.add(kavrama);
+      // Direk cetvel tablasına bağlı. En uzun kolda ve ±1,5° uçta da açıklık kalır.
+      var alt = MY + 0.06, ust = Y - 0.275 - h - 0.18;
+      hedefDiregi = Q.bake(G(ko(Q.box(0.35, 0.06, 0.38, Q.alu(KOYU)), -0.725, MY, 0),
+        ko(Q.rod(0.07, ust - alt - 0.09, Q.steel(ACIK), "y", 24), -0.74, (ust + alt - 0.09) / 2, 0),
+        ko(Q.rod(0.07, 0.09, Q.plastic(MAVI), "y", 24), -0.74, ust - 0.045, 0),
+        Q.bolts("cap", 0.025, [[-0.59, alt, -0.1], [-0.59, alt, 0.1]], "y")));
+      cet.add(hedefDiregi);
+    }
+    function koniCikar() {
+      if (!kavrama) return;
+      ucI.remove(kavrama); cet.remove(hedefDiregi);
+      var kaynak = new Set();
+      [kavrama, hedefDiregi].forEach(function (g) {
+        g.traverse(function (o) { if (o.isMesh) { kaynak.add(o.geometry); kaynak.add(o.material); } });
+      });
+      kaynak.forEach(function (o) { o.dispose(); });
+      kavrama = hedefDiregi = null;
+    }
     function tork() { return yuk * boy * Math.cos(aci * PI / 180); } function gereken() { return yuk * boy; }
     function tasir() { return yuk * boy * Math.cos(hedef * PI / 180) <= LIM + 1e-6; }
     function set(id, v) { if (id === "boy") { boy = v; kiris.userData.set(v * 5); cet.position.x = v * 5 + 0.62; ucI.position.x = v * 5 + 0.02; } else if (id === "yuk") { yuk = v; ag.koy(Math.max(1, Math.round(v / 10))); } else if (id === "aci") { hedef = v; sigdir(); /* kol kalkınca kadraj yeniden ölçülür */ } else if (id === "bosluk") {
@@ -222,7 +252,7 @@
     function yaz() { var a = (D === "bosluk" ? itG * bosluk / 2 : aci) * PI / 180; kol.rotation.z = a; pin.rotation.z = M.meshAngle(D === "bosluk" ? 0 : a, 20, 12, PI); ag.position.set(Math.cos(a) * boy * 5, Y + Math.sin(a) * boy * 5 - 0.32, 0); var x = ag.position.x, y = ag.position.y - 1.35; ibre.set([x, y, 0], [x, y - Math.max(0.001, yuk / 60 * 1.1), 0]); ibre.visible = D === "tork" && y > 1.2; }
     var B = baslat({ tork: { boy: 0.4, yuk: 20, aci: 0 }, bosluk: { boy: 0.5, bosluk: 2, it: 0 } }, set);
     return { states: { tork: { cam: [2, 4, 10], look: [1.4, 2.4, 0] }, bosluk: { cam: [1.6, 3.8, 9], look: [1.4, 2.6, 0] } },
-      enter: function (d) { D = d; ag.visible = ibre.visible = d === "tork"; cet.visible = ucI.visible = d === "bosluk"; if (d === "tork" && pinPay) { pinPay(0); kolPay(0); } B.gir(d); aci = d === "tork" ? aci : 0; yaz(); if (d === "bosluk") kol.rotation.z = 0; }, exit: B.cik, set: set,
+      enter: function (d) { D = d; if (d === "bosluk") koniKoy(); else koniCikar(); ag.visible = ibre.visible = d === "tork"; cet.visible = ucI.visible = d === "bosluk"; if (d === "tork" && pinPay) { pinPay(0); kolPay(0); } B.gir(d); aci = d === "tork" ? aci : 0; yaz(); if (d === "bosluk") kol.rotation.z = 0; }, exit: koniCikar, set: set,
       update: function (t, dt) { if (D === "bosluk") itG = K.damp(itG, it, 14, dt); else { var h = tasir() ? hedef : -Math.asin(Math.min(0.78, 1.42 / boy / 5)) * 180 / PI; aci = K.damp(aci, h, tasir() ? 5 : 2.6, dt); } yaz(); },
       olc: function (d) { return d === "bosluk" ? [{ k: "uc", ad: "Uçtaki oynama", v: boy * 1000 * bosluk * PI / 180, b: "mm", h: 0, en: 0, cok: 60 }, { k: "bos", ad: "Mafsaldaki boşluk", v: bosluk, b: "°", h: 1, en: 0, cok: 3 }] : [{ k: "tork", ad: "Gereken tork", v: yuk * boy * Math.cos(hedef * PI / 180), b: "N·m", h: 1, en: 0, cok: 60 }, { k: "sinir", ad: "Motorun verdiği", v: LIM, b: "N·m", h: 0, en: 0, cok: 60 }, { k: "durum", ad: "Kol", v: tasir() ? "taşıyor" : "düştü" }]; },
       parca: { mafsal: ay, kol: kiris, yuk: ag, cark: cark, pinyon: pin },
@@ -575,6 +605,36 @@
       parca: { civata: civ, somun: som, pul: pul, ustplaka: ustP, altplaka: altP, anahtar: an }, tutamak: [{ o: an, id: "sik", eksen: "x", adim: 0.03, min: 0, max: 12, kat: 0.5, oku: function () { return sik; } }, { o: ustP, id: "cek", eksen: "x", adim: 10, min: 0, max: 3000, kat: 50, oku: function () { return cek; } }] };
   });
 
+  /* m07l05: sütunlu matkapta delik. 1 birim = 1 cm. Kayma değerleri örnektir; uç ekseni x = z = 0. */
+  FRC.scene("delme", function (c) {
+    var tut = "bos", iz = 1, s = -1, D = "tut", UST = 1.5, KX = 1.2, H = 0.5, don = 0, i;
+    function plaka(x) { var k = Q.rr(6, 3, 0.3); if (x !== null) Q.hole(k, KX + x, 0, 0.3); var o = Q.plate(k, H, Q.alu(ACIK), 0.02, 24); return ko(G(ko(o, 0, 0, 0, -PI / 2, 0, 0)), -KX, UST - H / 2, 0); }
+    var pl = [plaka(null), plaka(0.02), plaka(0.3)], is = G(pl[0], pl[1], pl[2]), cz = Q.plastic("#a92e26"), cizgi = G(), nokta = ko(E.mesh(new T.CircleGeometry(0.09, 20), Q.black()), 0, UST + 0.012, 0, -PI / 2, 0, 0);
+    [[0.95, 0], [-0.95, 0], [0, 0.95], [0, -0.95]].forEach(function (a) { var o = ko(Q.box(a[0] ? 0.9 : 0.045, 0.012, a[0] ? 0.045 : 0.9, cz, 0), a[0], UST + 0.002, a[1]); o.castShadow = false; cizgi.add(o); });
+    var capak = new T.Group(); for (i = 0; i < 34; i++) { var a = i / 34 * 2 * PI, h = 0.05 + 0.05 * Math.abs(Math.sin(i * 2.7)); capak.add(ko(E.mesh(new T.ConeGeometry(0.06, h, 5), Q.steel("#57504f")), Math.cos(a) * 0.34, UST + h / 2 - 0.01, Math.sin(a) * 0.34, Math.sin(a) * 0.45, 0, -Math.cos(a) * 0.45)); } Q.bake(capak);
+    is.add(cizgi, nokta, capak);
+    var men = Q.bake(G(ko(Q.box(7.4, 0.3, 6.4, Q.steel("#5f88b5"), 0.06), 0, 0.3, 0), ko(Q.box(6.4, 1.1, 1.1, Q.steel("#5f88b5"), 0.08), 0, 0.6, -2.05), ko(Q.box(6.4, 1.1, 1.1, Q.steel("#5f88b5"), 0.08), 0, 0.6, 2.05), ko(Q.box(5.6, 0.4, 0.3, Q.steel("#8d8482"), 0.02), 0, 0.6, -1.2), ko(Q.box(5.6, 0.4, 0.3, Q.steel("#8d8482"), 0.02), 0, 0.6, 1.2), ko(Q.rod(0.2, 2.2, Q.steel(), "z"), 0, 1, 3.6), ko(Q.rod(0.1, 2.6, Q.steel(), "x"), 0, 1, 4.6), Q.bolts("cap", 0.2, [[3.1, 0.62, 2.7], [-3.1, 0.62, 2.7]], "y"))); men.position.x = -KX;
+    var alt = ko(Q.box(5, 0.72, 1.7, Q.plastic("#b98a5a"), 0.03), -KX, 0.28, 0);
+    var tez = Q.bake(G(ko(Q.box(13, 0.28, 11, Q.alu(KOYU), 0.08), 0, 0, 0), ko(Q.rod(0.75, 12.4, Q.steel("#c9c2c0"), "y"), 0, 6.2, -5), ko(Q.box(3.2, 2.6, 6.6, Q.plastic("#4f7d68"), 0.3), 0, 8.9, -2.3), ko(Q.box(2.2, 0.5, 2.2, Q.plastic(KARA), 0.1), 0, 8.5, 0), ko(Q.rod(0.13, 2.6, Q.steel(), "x"), 2.4, 9.9, -1), ko(E.mesh(new T.SphereGeometry(0.3, 20, 14), Q.plastic("#a92e26")), 3.7, 9.9, -1)));
+    var kisa = ko(Q.box(9.4, 0.28, 8, Q.alu(KOYU), 0.08), -KX, 0, 0.6), mil = ko(Q.rod(0.42, 3.4, Q.steel("#a5a2a6"), "y"), 0, 5, 0);
+    var koru = ko(seffaf(2.1, 2.5, 2.1), 0, 7.2, 0); /* saydam koruyucu */
+    var uc = new T.Group(), don2 = new T.Group(); uc.add(mil, don2);
+    don2.add(ko(Q.lathe([[0.32, 0], [0.62, 0.35], [0.7, 0.6], [0.7, 1.25], [0, 1.25]], Q.steel(KOYU), 28), 0, 2.6, 0), ko(Q.lathe([[0, 0], [0.22, 0.14], [0.22, 2.8], [0, 2.8]], Q.steel("#8d8482"), 24), 0, 0, 0));
+    [0, PI].forEach(function (f) { var n = [], j; for (j = 0; j <= 48; j++) { var w = j / 48 * 2.6 * 2 * PI + f; n.push(new T.Vector3(Math.cos(w) * 0.21, 0.12 + j / 48 * 2.1, Math.sin(w) * 0.21)); } don2.add(E.mesh(new T.TubeGeometry(new T.CatmullRomCurve3(n), 96, 0.07, 6), Q.steel("#e6e2e0"))); }); Q.bake(don2);
+    c.root.add(tez, koru, kisa, men, alt, is, uc);
+    function bitti() { return s >= 2.4; } function delik() { return tut === "mengene" && s >= 0.7; }
+    function yaz() { var b = s < 0 ? 0 : s, y = b < 0.7 ? 1 - b / 0.7 : tut === "bos" ? sinir((b - 1.9) / 0.5, 0, 1) : b < 1.6 ? -(b - 0.7) / 0.9 : sinir((b - 1.6) / 0.8, 0, 1) * 2 - 1; if (s < 0) y = 1;
+      uc.position.y = UST + (y > 0 ? y * 1.9 : tut === "bos" ? 0 : y * 0.75); var k = !iz && tut === "mengene" && s >= 0.5 && s < 2.2 ? sinir((s - 0.5) / 0.2, 0, 1) * sinir((2.2 - s) / 0.3, 0, 1) : 0; uc.rotation.z = k * 0.07; uc.position.x = k * 0.3;
+      is.rotation.y = tut === "bos" && s > 0.7 ? -(1 - Math.pow(1 - sinir((s - 0.7) / 1.7, 0, 1), 2)) * 7.1 : 0;
+      pl[0].visible = !delik(); pl[1].visible = delik() && !!iz; pl[2].visible = delik() && !iz; nokta.visible = !!iz && !delik(); capak.visible = tut === "mengene" && bitti(); capak.position.x = iz ? 0.02 : 0.3; men.visible = tut === "mengene"; alt.visible = !men.visible; tez.visible = koru.visible = mil.visible = D === "tut"; kisa.visible = !tez.visible; }
+    function set(id, v) { if (id === "tut") { tut = v; s = -1; } else if (id === "iz") { iz = +v; s = -1; } else if (id === "basla") s = v ? 0 : -1; else if (id === "delik") s = v ? 3 : -1; yaz(); }
+    var ILK = { tut: "bos", iz: 1, basla: 0 }, B = baslat({ tut: ILK, iz: { tut: "mengene", iz: 0, basla: 0 }, yakin: { tut: "mengene", iz: 1, delik: 1 } }, set);
+    return { states: { tut: { cam: [5, 8.5, 13], look: [0, 3.6, 0] }, iz: { cam: [3, 8, 11], look: [-0.8, 2, 0] }, yakin: { cam: [2.4, 9, 8], look: [-0.8, 1.8, 0] } }, enter: function (d) { D = d; B.gir(d); }, exit: B.cik, set: set,
+      update: function (t, dt) { if (s < 0 || s >= 3) return; s = Math.min(3, s + Math.min(dt, 0.1)); don -= Math.min(dt, 0.1) * 22 * (bitti() ? 0 : 1); don2.rotation.y = don; yaz(); },
+      olc: function () { var l = [{ k: "durum", ad: "Sonuç", v: s < 0 ? "bekliyor" : !bitti() ? "deliniyor" : tut === "bos" ? "parça döndü" : "delindi" }]; if (D === "iz") l.unshift({ k: "kayma", ad: "Çizgiden kayma", v: bitti() ? (iz ? 0.2 : 3) : "…", b: bitti() ? "mm" : "", h: 1, en: 0, cok: 4 }); return l; },
+      parca: { capak: capak, mengene: men, parca: pl[1], uc: uc }, tutamak: [] };
+  });
+
   /* m08l01, m08l02: toplayıcı. 1 birim = 5 cm; top 15 cm, merdane 5 cm. */
   FRC.scene("toplayici", function (c) {
     var D, hizR = 2, dev = 600, ara = 150, faz = 0, t0 = 0, x = 0, bx = 0, a = 0, ba = 0, son = "–", rob = new T.Group(), tp = topu(1.5), tg = G(tp), R = 0.5, kol = new T.Group(), mer = new T.Group(), zem = M.island(21, 6.5), i, top0 = 6.2, ust = new T.Group(), kay = new T.Group();
@@ -584,21 +644,90 @@
     [1.75, -1.75].forEach(function (z) { var s = new T.Shape(); s.moveTo(0, -0.32); s.lineTo(-3.1, 0.25); s.absarc(-3.1, 0.6, 0.35, -PI / 2, PI / 2, true); s.lineTo(0, 0.32); s.absarc(0, 0, 0.32, PI / 2, -PI / 2, true); Q.hole(s, 0, 0, 0.13); Q.hole(s, -3.1, 0.6, 0.13); Q.hole(s, -1.5, 0.27, 0.16); kol.add(ko(Q.plate(s, 0.12, Q.alu("#a5a2a6")), 0, 0, z)); }); kol.add(ko(Q.rod(0.08, 4, Q.steel(), "z"), -3.1, 0.6, 0), ko(Q.motor(0.3, 0.8, { wires: 0 }), 0, 0, -2.3)); Q.bake(kol); mer.add(Q.rod(0.12, 3.8, Q.steel(), "z", 6), Q.lathe([[0.1, -1.55], [R, -1.55], [R, 1.55], [0.1, 1.55]], Q.rubber("#2b282a"), 40, "z")); for (i = 0; i < 6; i++) mer.add(ko(Q.box(0.07, 0.05, 3.1, Q.plastic(i ? "#57504f" : SARI), 0), Math.cos(i * PI / 3) * R, Math.sin(i * PI / 3) * R, 0, 0, 0, i * PI / 3)); Q.bake(mer); ust.add(kol, mer); rob.add(ust);
     var ayak = Q.bake(G(ko(direk(3.3, 0.4, 0.4), -3.1, 0, 2.7), ko(direk(3.3, 0.4, 0.4), -3.1, 0, -2.7))); kay.add(ayak); c.root.add(zem, rob, tg, kay);
     var o1 = K.arrow([0, 0, 0], [1, 0, 0], K_AK, { r: 0.08 }), o2 = K.arrow([0, 0, 0], [1, 0, 0], C_SARI, { r: 0.08 }); c.root.add(o1, o2);
-    function vs() { return PI * 0.05 * dev / 60; } function sonuc() { if (D === "sikis") { var s = 150 - ara; return s < 5 ? "kayar" : s <= 35 ? "geçer" : "sıkışır"; } var k = vs() / hizR; return k < 1 ? "itildi" : k < 1.5 ? "sekti" : "içeri girdi"; }
-    function akim() { var s = 150 - ara; return s <= 0 ? 4 : s <= 35 ? 4 + 0.8 * s : Math.min(80, 32 + (s - 35) * 4); }
-    function yaz() { var g = D === "sikis" ? ara / 50 : 2.7, s = Math.max(0, 3 - g), top; ust.position.y = g + R; rob.position.x = x; kay.visible = false; mer.rotation.z = a; var rx = bx - x; tg.position.set(bx, 1.5, 0); tg.scale.set(1, 1, 1); tp.rotation.z = ba;
+    /* m08l02 son adım, m08l05. Yatık halka geniş bir çatalın arasından düz geçer.
+       Topun eğimli rampası, dar şasisi ve çıkıntılı merdanesi bu sırada gizlenir. */
+    var H, kalinlik = 50.8, temas = (355.6 - kalinlik) / 100;
+    function halkaKur() {
+      var halka = window.SEZONPARCA.yap(c, "halka"), sasi = G(), destek = G(), silindir = G(), kafa = G(destek, silindir);
+      var tabla = M.island(22, 10.6), grup = G(tabla, halka, sasi), geo = halka.children[0].geometry;
+      var konum = geo.attributes.position, ilk = konum.array.slice();
+      halka.scale.setScalar(2); // kitaplıkta 10 cm, burada 5 cm
+      [-1, 1].forEach(function (k) {
+        var z = k * 4.07, kulak = k * 3.81, levha = Q.rr(2.45, 0.55, 0.25);
+        sasi.add(ko(profil(7, 0.4, 0.3), -4.28, 0.41, z), ko(profil(0.46, 2.65, 0.3), -1.9, 0.81, z));
+        [-1.1, -6.85].forEach(function (u) {
+          sasi.add(ko(M.wheel(0.61, 0.38, ACIK), u, 0.61, k * 4.45, 0, PI / 2, 0), ko(Q.rod(0.09, 0.35, Q.steel(), "z"), u, 0.61, k * 4.25));
+        });
+        [-0.95, -0.45, 0, 0.45, 0.95].forEach(function (u) { Q.hole(levha, u, 0, 0.115); });
+        destek.add(ko(Q.plate(levha, 0.14, Q.alu(ORTA)), -0.95, 0, kulak),
+          ko(Q.rod(0.1, 0.5, Q.steel(), "z"), -1.9, 0, k * 3.96),
+          ko(Q.rod(0.16, 0.06, Q.steel(), "z", 6), -1.9, 0, k * 4.24));
+      });
+      sasi.add(ko(profil(0.33, 0.4, 8.44), -7.96, 0.41, 0));
+      destek.add(ko(Q.motor(0.32, 0.78, { wires: 0 }), 0, 0, -4.34));
+      /* Renk şeridi yüzeye işlenir. Dönüşte hiçbir çıkıntı 25 mm yarıçapı aşmaz. */
+      var lastik = Q.lathe([[0.1, -3.66], [R, -3.66], [R, 3.66], [0.1, 3.66]], Q.rubber("#2b282a"), 128, "z");
+      silindir.add(lastik, Q.rod(0.1, 7.86, Q.steel(), "z", 6));
+      Q.bake(silindir); Q.bake(destek); Q.bake(sasi);
+      silindir.children.forEach(function (o) {
+        var p = o.geometry.attributes.position, renk = o.geometry.attributes.color, sari = E.col(SARI);
+        for (var j = 0; j < p.count; j++) if (p.getY(j) > 0.49) renk.setXYZ(j, sari.r, sari.g, sari.b);
+      });
+      sasi.add(kafa); c.root.add(grup);
+      function yazHalka(g) {
+        sasi.position.x = x; halka.position.set(bx, kalinlik / 100, 0);
+        kafa.position.y = g + R; silindir.rotation.z = -a;
+        /* Yalnız merdanenin altındaki köpük ezilir. En geniş üçgenin x açıklığı
+           0,39 birimden küçük. 0,4 pay ile üçgen yüzleri de silindirin dışında kalır.
+           Alt teğet g, silindir alt yayı en az g + dx² (R = 0,5). */
+        var h = kalinlik / 50;
+        for (var j = 0; j < konum.count; j++) {
+          var dx = Math.max(0, Math.abs(bx - x + 2 * ilk[3 * j]) - 0.4);
+          var oran = Math.abs(bx - x) >= 4.056 ? 1 : Math.min(1, (g + dx * dx) / h);
+          konum.setY(j, (ilk[3 * j + 1] + h / 4) * oran - h / 4);
+        }
+        konum.needsUpdate = true; geo.computeVertexNormals();
+      }
+      function birak() {
+        c.root.remove(grup);
+        grup.traverse(function (o) { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+      }
+      return { yaz: yazHalka, birak: birak, kafa: kafa, parca: { merdane: silindir, kol: destek, halka: halka, sasi: sasi } };
+    }
+    function cik() { if (H) { H.birak(); H = null; faz = 0; } B.cik(); }
+    function gir(d) {
+      var halka = d === "sikisHalka" || d === "yakalaHalka";
+      if (halka && !H) H = halkaKur();
+      if (!halka && H) cik();
+      rob.visible = zem.visible = tg.visible = !halka;
+      D = d; B.gir(d); yaz();
+    }
+    function sikis() { return D === "sikis" || D === "sikisHalka"; }
+    function ezilme() { return H ? Math.round((kalinlik - ara) * 100) / 100 : 150 - ara; }
+    function vs() { return PI * 0.05 * dev / 60; } function sonuc() { if (sikis()) { var s = ezilme(); return s < 5 ? "kayar" : s <= 35 ? "geçer" : "sıkışır"; } var k = vs() / hizR; return k < 1 ? "itildi" : k < 1.5 ? "sekti" : "içeri girdi"; }
+    function akim() { var s = ezilme(); return s <= 0 ? 4 : s <= 35 ? 4 + 0.8 * s : Math.min(80, 32 + (s - 35) * 4); }
+    function yaz() { var g = sikis() || H ? ara / 50 : 2.7, s = Math.max(0, 3 - g);
+      if (H) { H.yaz(g); kay.visible = false; }
+      else { ust.position.y = g + R; rob.position.x = x; kay.visible = false; mer.rotation.z = a; var rx = bx - x; tg.position.set(bx, 1.5, 0); tg.scale.set(1, 1, 1); tp.rotation.z = ba;
       if (rx < 1.5 && rx > -1.5) { var q = Math.cos(rx / 1.5 * PI / 2), h = 3 - s * q; tg.scale.set(1 + s * q * 0.14, h / 3, 1 + s * q * 0.14); tg.position.y = h / 2; } if (rx < -1.5) tg.position.y = 1.5 + (-1.5 - rx) * 0.47 + 0.1 * Math.min(1, -1.5 - rx);
-      var r = D === "yakala"; o1.set([x - 6.6, 5.2, 0], [x - 6.6 + hizR * 0.9, 5.2, 0]); o2.set([x + 0.0, g + 2 * R + 0.7, 1.9], [x + vs() * 0.9 * 0.5 + 0.35, g + 2 * R + 0.7, 1.9]); o1.visible = r; o2.visible = r; }
-    function sifir() { faz = 0; t0 = 0; son = "–"; ba = 0; if (D === "sikis") { x = 0; bx = 3.2; } else { x = -2.6; bx = 4.6; } }
-    function set(id, v) { if (id === "robot") { hizR = v; sifir(); } else if (id === "merdane") { dev = v; sifir(); } else if (id === "aralik") { ara = v; sifir(); } else if (id === "basla") { sifir(); if (+v) faz = 1; } yaz(); }
-    var B = baslat({ yakala: { robot: 2, merdane: 600, basla: 0 }, sikis: { aralik: 150, basla: 0 } }, set);
-    return { states: { yakala: { cam: [5, 9, 25], look: [0, 1.8, 0] }, sikis: { cam: [5, 7, 25], look: [-1, 1.8, 0] } }, enter: function (d) { D = d; B.gir(d); yaz(); }, exit: B.cik, set: set,
+      }
+      var r = D === "yakala" || D === "yakalaHalka"; o1.set([x - 6.6, 5.2, 0], [x - 6.6 + hizR * 0.9, 5.2, 0]); o2.set([x + 0.0, g + 2 * R + 0.7, 1.9], [x + vs() * 0.9 * 0.5 + 0.35, g + 2 * R + 0.7, 1.9]); o1.visible = r; o2.visible = r; }
+    function sifir() { faz = 0; t0 = 0; son = "–"; ba = 0; if (H) { x = sikis() ? 0 : -2.4; bx = sikis() ? 4.15 : 2.2; } else if (D === "sikis") { x = 0; bx = 3.2; } else { x = -2.6; bx = 4.6; } }
+    function set(id, v) { if (id === "robot") { hizR = v; sifir(); } else if (id === "merdane") { dev = v; sifir(); } else if (id === "aralik") { ara = H ? sinir(+v, 10, 130) : v; sifir(); } else if (id === "basla") { sifir(); if (+v) faz = 1; } yaz(); }
+    var B = baslat({ yakala: { robot: 2, merdane: 600, basla: 0 }, sikis: { aralik: 150, basla: 0 },
+      sikisHalka: { aralik: 130, basla: 0 }, yakalaHalka: { aralik: 35, robot: 2, merdane: 600, basla: 0 } }, set);
+    return { states: { yakala: { cam: [5, 9, 25], look: [0, 1.8, 0] }, sikis: { cam: [5, 7, 25], look: [-1, 1.8, 0] },
+        yakalaHalka: { cam: [5, 9, 25], look: [0, 1.8, 0] }, sikisHalka: { cam: [5, 7, 25], look: [-1, 1.8, 0] } },
+      enter: gir, exit: cik, set: set,
       update: function (t, dt) { if (!faz) return; t0 += dt; a += dt * 9; var r = sonuc(), u;
-        if (D === "yakala") { var v = 5; if (faz === 1) { x += v * dt; if (bx - x <= 1.35) { faz = 2; t0 = 0; } } else if (faz === 2) { u = Math.exp(-t0 * 1.6); x += v * u * dt; if (r === "içeri girdi") { var w = 6.2 * dt; bx = Math.max(x - 4.3, bx + v * u * dt - w); ba += w / 1.5; } else if (r === "itildi") { bx = x + 1.35; ba -= v * u * dt / 1.5; } else { bx += (v * u + 2.6 * Math.exp(-t0 * 2)) * dt; ba -= 3 * u * dt; } if (t0 > 2.4) { faz = 0; son = r; } } }
-        else { var hdf = r === "kayar" ? 1.0 : r === "geçer" ? -4.3 : 0.25, y = bx; bx = Math.max(hdf, bx - 3.4 * dt); ba += (y - bx) / 1.5; if (t0 > 2.6) { faz = 0; son = r; } if (r === "sıkışır" && bx <= hdf) a -= dt * 9; }
+        if (!sikis()) { var v = 5, kavra = H ? temas : 1.35; if (faz === 1) { x += v * dt; if (bx - x <= kavra) { faz = 2; t0 = 0; } } else if (faz === 2) { u = Math.exp(-t0 * 1.6); x += v * u * dt; if (r === "içeri girdi") { var w = 6.2 * dt; bx = Math.max(x - (H ? 4.12 : 4.3), bx + v * u * dt - w); ba += w / 1.5; } else if (r === "itildi") { bx = x + kavra; ba -= v * u * dt / 1.5; } else { bx += (v * u + 2.6 * Math.exp(-t0 * 2)) * dt; ba -= 3 * u * dt; } if (t0 > 2.4) { faz = 0; son = r; } } }
+        else { var hdf = H ? (r === "geçer" ? -4.12 : temas) : r === "kayar" ? 1.0 : r === "geçer" ? -4.3 : 0.25, y = bx; bx = Math.max(hdf, bx - 3.4 * dt); ba += (y - bx) / 1.5; if (t0 > 2.6) { faz = 0; son = r; } if (r === "sıkışır" && bx <= hdf) a -= dt * 9; }
         yaz(); },
-      olc: function (d) { return d === "sikis" ? [{ k: "sikisma", ad: "Topun ezilmesi", v: Math.max(0, 150 - ara), b: "mm", h: 0, en: 0, cok: 60 }, { k: "akim", ad: "Motor akımı", v: akim(), b: "A", h: 0, en: 0, cok: 80 }, { k: "sonuc", ad: "Top", v: son }] : [{ k: "yuzey", ad: "Merdane yüzeyi", v: vs(), b: "m/s", h: 1, en: 0, cok: 16 }, { k: "kat", ad: "Robot hızının", v: vs() / hizR, b: "katı", h: 1, en: 0, cok: 6 }, { k: "sonuc", ad: "Top", v: son }]; },
-      parca: { merdane: mer, kol: kol, top: tg, rampa: ram }, get tutamak() { return D === "sikis" ? [{ o: ust, id: "aralik", eksen: "y", adim: 0.3, min: 90, max: 160, kat: 1, oku: function () { return ara; } }] : []; } };
+      olc: function (d) {
+        if (d === "sikisHalka") return [{ k: "sikisma", ad: "Halkanın ezilmesi", v: Math.max(0, ezilme()), b: "mm", h: 1, en: 0, cok: 50.8 }, { k: "akim", ad: "Motor akımı", v: akim(), b: "A", h: 1, en: 0, cok: 80 }, { k: "sonuc", ad: "Köpük halka", v: son }];
+        return d === "sikis" ? [{ k: "sikisma", ad: "Topun ezilmesi", v: Math.max(0, 150 - ara), b: "mm", h: 0, en: 0, cok: 60 }, { k: "akim", ad: "Motor akımı", v: akim(), b: "A", h: 0, en: 0, cok: 80 }, { k: "sonuc", ad: "Top", v: son }] : [{ k: "yuzey", ad: "Merdane yüzeyi", v: vs(), b: "m/s", h: 1, en: 0, cok: 16 }, { k: "kat", ad: "Robot hızının", v: vs() / hizR, b: "katı", h: 1, en: 0, cok: 6 }, { k: "sonuc", ad: H ? "Köpük halka" : "Top", v: son }]; },
+      get parca() { return H ? H.parca : { merdane: mer, kol: kol, top: tg, rampa: ram }; },
+      get tutamak() { return sikis() ? [{ o: H ? H.kafa : ust, id: "aralik", eksen: "y", adim: 0.3, min: H ? 10 : 90, max: H ? 60 : 160, kat: H ? 5 : 1, oku: function () { return ara; } }] : []; } };
   });
 
   /* m09l02: iki kademeli asansör. 1 birim = 25 cm. Kademe 3 kg, taşıyıcı 5 kg (örnek). */
@@ -607,7 +736,24 @@
     sab.add(ko(profil(4.4, 0.24, 0.24), 0, 0.3, 1.5), ko(profil(4.4, 0.24, 0.24), 0, 0.3, -1.5), ko(profil(0.24, 0.24, 2.8), -2.1, 0.3, 0), ko(profil(0.24, 0.24, 2.8), 2.1, 0.3, 0), ko(profil(0.24, 0.24, 2.8), 0, 0.3, 0)); [[2.1, 1.6], [2.1, -1.6], [-2.1, 1.6], [-2.1, -1.6]].forEach(function (p) { sab.add(ko(Q.rod(0.2, 0.3, Q.rubber(), "y"), p[0], 0.15, p[1])); });
     function cer(w, h, t, m, r) { var g = new T.Group(); [1, -1].forEach(function (k) { g.add(ko(profil(t, h, t * 1.3, r), 0, 0, k * w / 2)); }); g.add(ko(profil(t, t, w, r), 0, h - t, 0), ko(profil(t, t, w, r), 0, 0, 0)); return g; }
     sab.add(ko(cer(2.3, H, 0.2, 0, "#c9c6c8"), 0, 0.54, 0)); [1, -1].forEach(function (k) { sab.add(ko(Q.gusset(0.7, 0.24), 0.1, 0.5, k * 1.31, k > 0 ? 0 : 0, 0, 0), ko(profil(0.14, 2.95, 0.14), -1.75, 0.5, k * 1.32, 0, 0, -0.62)); }); kad.add(cer(1.86, H, 0.17, 0, "#f5f4f4")); Q.bake(sab); Q.bake(kad);
-    tas.add(ko(Q.plate(Q.hole(Q.rr(1.5, 1.1, 0.12), 0, 0, 0.3), 0.08, Q.alu(KOYU)), 0.24, 0.55, 0, 0, PI / 2, 0)); [1, -1].forEach(function (k) { tas.add(ko(Q.box(1.7, 0.12, 0.14, Q.alu(ACIK)), 1.1, 0, k * 0.5), Q.bolts("cap", 0.06, [[0.28, 0.15, k * 0.6], [0.28, 0.95, k * 0.6]], "x"), ko(Q.rod(0.12, 0.2, Q.plastic(KARA), "z"), 0.05, 0.25, k * 0.78), ko(Q.rod(0.12, 0.2, Q.plastic(KARA), "z"), 0.05, 0.9, k * 0.78)); }); tas.add(ko(Q.box(1.1, 0.95, 1.1, Q.plastic(SARI), 0.05), 1.3, 0.12, 0)); Q.bake(tas);
+    tas.add(ko(Q.plate(Q.hole(Q.rr(1.5, 1.1, 0.12), 0, 0, 0.3), 0.08, Q.alu(KOYU)), 0.24, 0.55, 0, 0, PI / 2, 0)); [1, -1].forEach(function (k) { tas.add(ko(Q.box(1.7, 0.12, 0.14, Q.alu(ACIK)), 1.1, 0, k * 0.5), Q.bolts("cap", 0.06, [[0.28, 0.15, k * 0.6], [0.28, 0.95, k * 0.6]], "x"), ko(Q.rod(0.12, 0.2, Q.plastic(KARA), "z"), 0.05, 0.25, k * 0.78), ko(Q.rod(0.12, 0.2, Q.plastic(KARA), "z"), 0.05, 0.9, k * 0.78)); });
+    var sezon = window.SEZONPARCA, kasa;
+    if (!sezon || !sezon.yap) tas.add(ko(Q.box(1.1, 0.95, 1.1, Q.plastic(SARI), 0.05), 1.3, 0.12, 0));
+    Q.bake(tas);
+    function kasaKoy() {
+      if (kasa || !sezon || !sezon.yap) return;
+      kasa = sezon.yap(c, "kasa");
+      kasa.scale.setScalar(10 / 25);
+      // Çatalların üstü 0,12. Kılıfın alt yüzünü buraya oturt.
+      kasa.position.set(1.25, 0.12 - new T.Box3().setFromObject(kasa).min.y, 0);
+      tas.add(kasa);
+    }
+    function kasaCikar() {
+      if (!kasa) return;
+      tas.remove(kasa);
+      kasa.traverse(function (o) { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+      kasa = null;
+    }
     tam.add(Q.lathe([[0.05, -0.3], [0.36, -0.3], [0.36, -0.25], [0.2, -0.24], [0.2, 0.24], [0.36, 0.25], [0.36, 0.3], [0.05, 0.3]], Q.alu(SARI), 36, "z"), Q.rod(0.05, 1.2, Q.steel(), "z", 6), Q.bolts("cap", 0.035, Q.circle(6, 0.28, 0.3), "z")); Q.bake(tam); tam.position.set(-0.75, 0.95, 0); sab = G(sab, Q.bake(G(ko(Q.motor(0.26, 0.7, { wires: 0 }), -0.75, 0.95, -0.95), ko(Q.box(0.6, 0.7, 0.08, Q.alu("#8d8482")), -0.75, 0.54, -0.55), ko(Q.box(0.6, 0.7, 0.08, Q.alu("#8d8482")), -0.75, 0.54, 0.55))));
     function mak(z) { return Q.bake(G(ko(Q.lathe([[0.04, -0.07], [0.2, -0.07], [0.16, 0], [0.2, 0.07], [0.04, 0.07]], Q.plastic(YESIL), 28, "z"), 0, 0, z || 0))); } var m1 = mak(), m2 = mak(), m3 = mak(); m1.position.set(-0.2, 0.54 + H - 0.05, 0); kad.add(m2, m3); m2.position.set(-0.12, H - 0.05, 0.45); m3.position.set(-0.12, 0.15, -0.0);
     var raf = Q.bake(G(ko(direk(6.35, 0.3, 0.3), 0.7, 0, 0.9), ko(direk(6.35, 0.3, 0.3), 0.7, 0, -0.9), ko(Q.box(1.7, 0.12, 2.3, Q.plastic("#e6e2e2"), 0.02), 0.3, 6.35, 0))), hal = M.island(9.6, 5); hal.position.x = 1; raf.position.set(3.9, 0, 0); c.root.add(hal, sab, kad, tas, tam, m1, raf); ips.forEach(function (o) { c.root.add(o); });
@@ -617,7 +763,7 @@
       else { ips[0].ko([-0.55, 0.95, 0], [-0.4, y1, 0]); ips[1].ko([-0.05, y1, 0], [-0.3, k + 0.15, 0]); ips[2].ko([-0.12, k, 0.0], [-0.3, k + H - 0.05, 0.45]); ips[3].ko([0.08, k + H - 0.05, 0.45], [0.2, t + 0.9, 0.45]); } }
     function set(id, v) { if (id === "kaldir") kal = v; else if (id === "tur") tur = v; yaz(); }
     var B = baslat({ asansor: { kaldir: 0, tur: "kademeli" } }, set);
-    return { states: { asansor: { cam: [4, 5, 11], look: [0.8, 3.4, 0] } }, enter: function () { B.gir("asansor"); }, exit: B.cik, set: set,
+    return { states: { asansor: { cam: [4, 5, 11], look: [0.8, 3.4, 0] } }, enter: function () { kasaKoy(); B.gir("asansor"); }, exit: kasaCikar, set: set,
       olc: function () { var p = yer(); return [{ k: "yuk", ad: "Taşıyıcı yükseldi", v: p[1] * 25, b: "cm", h: 0, en: 0, cok: 150 }, { k: "ip", ad: "Makaraya sarılan ip", v: p[2] * 25, b: "cm", h: 0, en: 0, cok: 150 }, { k: "kuvvet", ad: "İpteki kuvvet", v: F(), b: "N", h: 0, en: 0, cok: 150 }]; },
       parca: { sabit: sab, kademe: kad, tasiyici: tas, tambur: tam, raf: raf }, tutamak: [{ o: tas, id: "kaldir", eksen: "y", adim: 0.003, min: 0, max: 1, oku: function () { return kal; } }, { o: kad, id: "kaldir", eksen: "y", adim: 0.003, min: 0, max: 1, oku: function () { return kal; } }] };
   });
@@ -671,8 +817,8 @@
     var D, aci = 45, hiz = 7, uz = 3, ara = 0.5, kg = 0.5, faz = 0, t0 = 0, HY = 1.83, HR = 0.6, X0 = -2.6, CX = -0.17, CY = 0.66, r = robotum({ duz: 1, tampon: MAVI }), rob = G(r), hed = new T.Group(), toplar = [], iz = [], i, atis = [], son = null, isabet = {}, kay = [], pb = pano(2.3, 1.7, 690), cer = G(pb), nam = new T.Group(), cer2 = new T.Group(), volan = [], sonuc = "–", vol = 1, enaz = 1, girdi = 0, bas = [], AY = "";
     r.scale.setScalar(0.25); rob.position.x = X0; c.root.add(M.island(6.8, 2.9), rob, hed, cer2);
     var ag = new T.Shape(); ag.moveTo(-0.22, -0.16); ag.lineTo(0.12, -0.16); ag.lineTo(0.3, 0.05); ag.lineTo(0.2, 0.2); ag.lineTo(-0.14, 0.18); ag.closePath(); Q.hole(ag, 0, 0, 0.03); [0.12, -0.12].forEach(function (z) { nam.add(ko(Q.plate(ag, 0.012, Q.alu(ACIK), 0.002), 0, 0, z)); }); nam.add(ko(Q.rod(0.05, 0.2, Q.rubber(), "z"), 0.02, -0.06, 0), ko(Q.rod(0.012, 0.3, Q.steel(), "z"), 0.02, -0.06, 0), ko(Q.box(0.36, 0.012, 0.23, Q.alu(KOYU), 0.002), 0.02, 0.185, 0, 0, 0, 0.05), ko(Q.motor(0.035, 0.1, { wires: 0 }), 0.02, -0.06, 0.18)); Q.bake(nam); nam.position.set(CX, CY, 0); rob.add(nam, Q.bake(G(ko(profil(0.04, 0.4, 0.04), CX - 0.05, 0.2, 0.15), ko(profil(0.04, 0.4, 0.04), CX - 0.05, 0.2, -0.15))));
-    /* genel hedef: altıgen huni */
-    hed.add(ko(E.mesh((function () { var g = new T.CylinderGeometry(HR + 0.06, 0.36, 0.42, 6, 1, true); return g; })(), (function () { var m = Q.plastic("#e6e2e2"); m.side = T.DoubleSide; return m; })()), 0, HY - 0.21, 0), ko(E.mesh(new T.TorusGeometry(HR + 0.06, 0.03, 8, 6).rotateX(PI / 2).rotateY(PI / 6), Q.plastic(SARI)), 0, HY, 0), ko(Q.box(0.62, HY - 0.42, 0.62, Q.alu("#77757a"), 0.02), 0, 0, 0)); [[0.36, 0.36], [0.36, -0.36], [-0.36, 0.36], [-0.36, -0.36]].forEach(function (p) { hed.add(ko(profil(0.05, HY - 0.36, 0.05, 0, 0.09), p[0], 0, p[1])); }); Q.bake(hed);
+    /* genel hedef: yuvarlak pota, hiçbir sezonun hedefi değil */
+    hed.add(ko(E.mesh((function () { var g = new T.CylinderGeometry(HR + 0.06, 0.36, 0.42, 40, 1, true); return g; })(), (function () { var m = Q.plastic("#e6e2e2"); m.side = T.DoubleSide; return m; })()), 0, HY - 0.21, 0), ko(E.mesh(new T.TorusGeometry(HR + 0.06, 0.03, 8, 40).rotateX(PI / 2), Q.plastic(SARI)), 0, HY, 0), ko(Q.box(0.62, HY - 0.42, 0.62, Q.alu("#77757a"), 0.02), 0, 0, 0)); [[0.36, 0.36], [0.36, -0.36], [-0.36, 0.36], [-0.36, -0.36]].forEach(function (p) { hed.add(ko(profil(0.05, HY - 0.36, 0.05, 0, 0.09), p[0], 0, p[1])); }); Q.bake(hed);
     for (i = 0; i < 5; i++) { var b = topu(0.075); toplar.push(b); c.root.add(b); } for (i = 0; i < 60; i++) { var o = E.mesh(new T.SphereGeometry(0.022, 8, 6), Q.plastic("#f5f4f4")); o.castShadow = false; iz.push(o); c.root.add(o); }
     cer.add(Q.bake(G(ko(profil(0.06, 0.7, 0.06, 0, 0.1), -0.85, -1.5, -0.04), ko(profil(0.06, 0.7, 0.06, 0, 0.1), 0.85, -1.5, -0.04), ko(Q.box(0.12, 0.03, 0.5, Q.alu(KOYU)), -0.85, -1.5, 0), ko(Q.box(0.12, 0.03, 0.5, Q.alu(KOYU)), 0.85, -1.5, 0)))); cer.position.set(-1.3, 1.5, -1.1); c.root.add(cer);
     function yazi(v, h) { return v.toFixed(h).replace(".", ","); }

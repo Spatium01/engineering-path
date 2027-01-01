@@ -20,7 +20,7 @@ window.KAYIT = (function () {
   function cozKat(alt, ust) { var c = Object.assign({}, alt); for (var i in ust) if (ust[i] || c[i] == null) c[i] = ust[i]; return c; }
   /* iki cihazda da yarım ders: ileri adım kalır, cevaplar birleşir; ikisinde de cevaplanmış soruda buradaki geçerli */
   function yerBirlestir(b, y) { if (!b) return y; var i = y[0] > b[0] ? y : b; var o = i === y ? b : y, c = b[3] || i[3] ? cozKat((i[3] ? o[3] && i[3].s === o[3].s : i === y) ? o[3] : null, i[3]) : null; /* adım sırası başka sürümden model alınmaz */ return [i[0], i[1], b[2].length === y[2].length ? b[2].replace(/x/g, function (_, n) { return y[2][n]; }) : i[2]].concat(c ? [c] : []); }
-  function yer(id) { var a = !K.ders[id] && K.yer[id]; return a ? "Kaldığın yer: " + a[0] + " / " + a[1] : ""; }
+  function yer(id) { var a = !K.ders[id] && K.yer[id]; if (a && a[1] === 9 && /^(pt00l05|m08l02)$/.test(id)) a = [a[0] + (a[0] >= 5), 10]; /* bu iki derse 5. adım sonradan eklendi; ders.js EKLI */ return a ? "Kaldığın yer: " + a[0] + " / " + a[1] : ""; }
   var ARA = [1, 7, 30]; function bugun() { var t = new Date(); return Math.round(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5); }
   /* Tekrar'daki soru K.ara'da da varsa günü gelmiştir, yoksa yanlış bekliyordur; günü gelmemiş soru Tekrar'da durmaz */
   function zamani(k) { for (var i in k.ara) { var a = k.ara[i], n = k.tekrar.indexOf(i); if (!Array.isArray(a) || !(a[0] >= 0 && a[0] < 3) || !isFinite(a[1])) delete k.ara[i]; else if (a[1] > bugun()) { if (n >= 0) k.tekrar.splice(n, 1); } else if (n < 0) k.tekrar.push(i); } } zamani(K);
@@ -95,7 +95,7 @@ window.KAYIT = (function () {
     /* atölye güvenliği, on derslik tur ya da rol sırası biter bitmez gelir; ünitesi geçilmiş olsa da. Öteki ekler ünitesi az önce bittiyse hemen, yoksa alanın sırasında */
     function bittiler(idler) { return idler.every(function (i) { return K.ders[i]; }); } var ek = l.find(function (a) { return a.d.id === GUVENLIK && !K.ders[GUVENLIK] && (bittiler(O.rota) || rol && bittiler(rol.d)); }) || l.find(function (a) { return a.d.ek && acik(a) && a.u.d.some(function (d) { return d.id === K.son; }) && a.u.d.every(function (d) { return d.ek || K.ders[d.id]; }); }); if (ek) return ek;
     var x = rol ? ilk(rol.d, "rol") : K.rol === "tur" ? ilk(O.rota, "tur") : null; if (x) return x;
-    if (!l.some(function (a) { return K.gec[a.u.id] || K.ders[a.d.id] && O.rota.indexOf(a.d.id) < 0; })) { x = ilk(O.rota, "tur"); if (x) return x; }
+    if (!l.some(function (a) { return K.gec[a.u.id] || K.ders[a.d.id] && a.d.id !== "m02l02" && O.rota.indexOf(a.d.id) < 0; })) { /* m02l02 eskiden turdaydı */ x = ilk(O.rota, "tur"); if (x) return x; }
     var y = O.yollar.find(function (y) { return y.id === K.yol; }) || O.yollar[0], m = l.filter(function (a) { return a.y.g === y.g; }), i = m.findIndex(function (a) { return a.d.id === K.son && a.y === y; }); if (i < 0) i = m.findIndex(function (a) { return a.y === y; }) - 1;
     return m.slice(i + 1).concat(m.slice(0, i + 1), l).find(acik);
   }
@@ -118,7 +118,8 @@ window.KAYIT = (function () {
   function cekmece(u, yeni, hepsi) {
     var a = document.createElement("a"), l = u.d.filter(function (d) { return !d.ek || K.ders[d.id]; }), n = l.filter(function (d) { return K.ders[d.id]; }).length, b = document.createElement("b"), y = document.createElement("div"); a.className = "yuvam"; a.href = "koleksiyon.html";
     l.forEach(function (d) { var i = document.createElement("i"); i.className = (K.ders[d.id] ? "dolu" : "") + (d.id === yeni && !(window.EP && EP.calm) ? " yeni" : ""); y.append(i); }); y.setAttribute("aria-hidden", "true");
-    b.textContent = hepsi ? "Bir parça kazandın, koleksiyonunda duruyor." : l.length - n + " ders daha bitir, koleksiyonuna bir parça gelsin."; a.append(y, b); return a;
+    var rota = window.OYUN.rota, t = rota.filter(function (i) { return K.ders[i]; }).length, x = !hepsi && t < rota.length && sonraki(); /* turdaki dersler ayrı ünitelerden: parça sözü değil, turun yeri yazılır */
+    b.textContent = hepsi ? "Bir parça kazandın, koleksiyonunda duruyor." : x && x.ne === "tur" ? "Başlangıç turu: " + t + " / " + rota.length + " ders bitti." : u.ad + ": " + (l.length - n) + " ders daha, sonra parçası koleksiyonuna gelir."; a.append(y, b); return a;
   }
   /* yedek kodu: EP1/dersler/tekrar/günler/puan/alan/aralıklar/geçilenler/simülasyon ve yarıda kalan dersler/rol. Elle taşınır; yükleyince iki ilerleme birleşir, hiçbir şey silinmez.
      Simülasyon alanında ayrıca: surum-ders-s (yarım dersin adım sırası sürümü), yeni-gün-sorular (bugün yanlış yapılanlar), son-ders,

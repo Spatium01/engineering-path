@@ -9,7 +9,7 @@
   function ton(id) { var c = RENK[id][0], k = [26, 24, 23]; return KOYU ? "#" + k.map(function (z, i) { return ("0" + Math.round(z * 0.62 + parseInt(c.substr(1 + 2 * i, 2), 16) * 0.38).toString(16)).slice(-2); }).join("") : c; }
   ana.className = "ev";
   ana.append(KAYIT.ust("koleksiyon.html", "index.html"),
-    e("div.karsila", {}, e("h1", {}, dolu ? hep + " parçadan " + dolu + " tanesi senin" : "Çekmeceler seni bekliyor"), e("p", {}, "Ünite bitince parçası buradaki yerine oturur. ", son ? ["Son parçan: ", e("a", { href: "index.html#alan/" + son.y.id + "/" + son.u.id }, son.u.ad), ". "] : null, e("a", { href: "defter.html" }, "Cep defterini aç"))),
+    e("div.karsila", {}, e("h1", {}, dolu ? hep + " parçadan " + dolu + " tanesi senin" : "Çekmeceler seni bekliyor"), e("p", {}, "Ünite bitince parçası buradaki yerine oturur. ", son ? ["Son parçan: ", e("a", { href: "index.html#alan/" + son.y.id + "/" + son.u.id }, son.u.ad), ". "] : null, e("a", { href: "defter.html" }, "Cep defterini aç"), " ", e("a", { href: "sezonlar.html" }, "Sezonları gez"))),
     e("div.dolap", {}, [["technical", "Mühendislik"], ["pr", "PR ve takım"]].sort(function (a, b) { return (b[0] === once) - (a[0] === once); }).map(function (g) {
       return e("section." + g[0], { "aria-label": g[1] }, e("h2", {}, g[1]), e("div.cekmeceler", {}, sir.yollar.filter(function (y) { return y.g === g[0]; }).map(function (y) {
         var t = y.u.filter(tamam).length, r = [ton(y.id), RENK[y.id][1]];

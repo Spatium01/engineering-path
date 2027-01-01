@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var L = [
-    { s: "kilit torku", t: "Mil tutulup durdurulduğunda motorun uyguladığı döndürme etkisi." },
+    { s: "durma torku", t: "Mil tutulup durdurulduğunda motorun uyguladığı döndürme etkisi." },
     { s: "iç diren[cç]", id: "internal-resistance", t: "Akünün kendi içindeki direnç." },
     { s: "tork", id: "torque", t: "Bir kuvvetin bir parçayı eksen çevresinde döndürme etkisi." },
     { s: "mil", id: "shaft", t: "Dönmeyi bir parçadan ötekine ileten uzun silindirik ya da altıgen parça." },

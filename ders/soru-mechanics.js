@@ -6,12 +6,12 @@ SORU("m00l01q04", { s: "Savunmada iki robot sık sık çarpışacak. Darbeyi ilk
 SORU("m00l02q01", { s: "Atıcıda motor bir uçta, teker öbür uçta. Dönüşü karşıya ne taşır?", o: ["Distans", "Köşebent", "Mil"], d: 2, n: "Mil, dönmeyi ve torku ekseni boyunca iletir." });
 SORU("m00l02q02", { s: "Toplayıcı mili yan plakadan geçerek dönecek. Deliğe ne takarsın?", o: ["Flanşlı rulman", "Mil bileziği", "Perçin"], d: 0, n: "Rulman dönen mili destekler; flanşı plakadan içeri kaçmasını önler." });
 
-SORU("m00l04q03", { s: "Robot topun üstünden geçti ama top yerde kaldı. Önce nereye bakarsın?", o: ["Atıcının volanına", "Besleyicinin motoruna", "Toplayıcının merdanesine"], d: 2, n: "Topu yerden toplayıcı alır: merdanesi dönüyor mu, topa değiyor mu?" });
+SORU("m00l04q03", { s: "Robot topun üstünden geçti ama top yerde kaldı. Önce nereye bakarsın?", o: ["Atıcının tekerine", "Besleyicinin motoruna", "Toplayıcının merdanesine"], d: 2, n: "Topu yerden toplayıcı alır: merdanesi dönüyor mu, topa değiyor mu?" });
 SORU("m00l04q04", { s: "Toplar robotun içinde bekliyor, hedef 3 m uzakta. Hangi mekanizma devreye girer?", o: ["Atıcı", "Toplayıcı", "Tampon"], d: 0, n: "Atıcı oyun parçasını fırlatır." });
 
 SORU("m01l02q02", { s: "Otonomda robot düz giderken net kuvvet sıfırlandı. Ne olur?", o: ["Hızlanır", "Aynı hızla gider", "Anında durur"], d: 1, n: "Net kuvvet sıfırsa hız değişmez." });
-SORU("m01l02q03", { s: "Besleyici topa 9 N itiyor, sürtünme 4 N geri çekiyor. Net kuvvet kaç N?", n: "Zıt yönlü kuvvetler çıkarılır: 9 − 4 = 5 N." });
-SORU("m01l02q05", { s: "Toplayıcı topu içeri 7 N çekiyor, tampon dışarı doğru 3 N sürtüyor. Net kuvvet?", o: ["Dışarı 4 N", "İçeri 4 N", "İçeri 10 N"], d: 1, n: "7 − 3 = 4 N, büyük kuvvetin yönünde." });
+SORU("m01l02q03", { s: "Besleyici kasayı 9 N itiyor, sürtünme 4 N geri çekiyor. Net kuvvet kaç N?", n: "Zıt yönlü kuvvetler çıkarılır: 9 − 4 = 5 N." });
+SORU("m01l02q05", { s: "Toplayıcı koniyi içeri 7 N çekiyor, tampon dışarı doğru 3 N sürtüyor. Net kuvvet?", o: ["Dışarı 4 N", "İçeri 4 N", "İçeri 10 N"], d: 1, n: "7 − 3 = 4 N, büyük kuvvetin yönünde." });
 
 SORU("m01l03q02", { s: "Yatay kolun ucunda, mafsaldan 0,2 m uzakta 10 N ağırlık var. Tork kaç N·m?", n: "Tork = kuvvet × moment kolu: 10 × 0,2 = 2 N·m." });
 SORU("m01l03q05", { s: "Tasarımda kol ucu mafsaldan 0,1 m yerine 0,3 m’ye alındı. Aynı parçanın torku?", o: ["Aynı kalır", "Üçte birine iner", "3 katına çıkar"], d: 2, n: "Tork uzaklıkla doğru orantılıdır." });
@@ -36,13 +36,13 @@ SORU("m05l03q02", { s: "Tırmanıcıda 12 dişli zincir dişlisi 240 dev/dk, 36 
 SORU("m05l03q04", { s: "Sezon sonunda sürüş zinciri uzamış ve dişlere oturmuyor. Sebep ne olabilir?", o: ["Baklaların lastik gibi esnemesi", "Zincirin renk değiştirmesi", "Eklemlerin aşınması"], d: 2, n: "Aşınan eklemlerde boşluk büyür, adım bozulur." });
 SORU("m05l03q05", { s: "Kola gerdirici ekledin. Hangi sorunu yine çözmez?", o: ["Eğri hizalanmış zincir dişlileri", "Ayar aralığındaki gevşeklik", "Titreyen uzun boş zincir"], d: 0, n: "Hiza bozukluğu ayrıca düzeltilir." });
 
-SORU("m05l04q01", { s: "Toplayıcının triger kayışı top sıkışınca diş atlıyor. İlk neye bakarsın?", o: ["Gerginlik, diş kavraması ve yüke", "Motoru daha hızlı sürmeye", "Daha küçük rulmana"], d: 0, n: "Diş atlama bu üçünden gelir." });
+SORU("m05l04q01", { s: "Toplayıcının triger kayışı koni sıkışınca diş atlıyor. İlk neye bakarsın?", o: ["Gerginlik, diş kavraması ve yüke", "Motoru daha hızlı sürmeye", "Daha küçük rulmana"], d: 0, n: "Diş atlama bu üçünden gelir." });
 SORU("m05l04q05", { s: "Tırmanıcıya yeni zincir taktın. Hangisi yükü taşıdığını hiç göstermez?", o: ["Tekrarlı yük testi", "Sessiz çalışması", "Yük altında hız ölçümü"], d: 1, n: "Sessizlik yükü taşıdığını göstermez." });
 
 SORU("m04l02q02", { s: "Teker rulmanının dış bileziği şaside sabit. Teker dönerken hareket nerede olur?", o: ["Şasiyle rulman yuvasının arasında", "İç ve dış bilezik arasında", "Milin içinde"], d: 1, n: "İç bilezik mille birlikte döner; bilyeler iki bilezik arasında yuvarlanır." });
 SORU("m04l02q05", { s: "Arkadaşın “burç her yerde yeter” diyor. Doğrusu hangisi?", o: ["Burç her koşulda rulmandan daha iyidir", "Yüke ve hıza bakıp seçmek gerekir", "Burçta sürtünme sıfırdır"], d: 1, n: "Yavaş ve dar yerde burç, hızlı dönen milde rulman uygundur." });
 
-SORU("m04l03q02", { s: "Atıcıda makara rulmandan 0,12 m uzakta, kayış 50 N dik çekiyor. Destekteki moment kaç N·m?", n: "50 N × 0,12 m = 6 N·m." });
+SORU("m04l03q02", { s: "Atıcıda makara rulmandan 0,12 m uzakta, kayış 50 N dik çekiyor. Destekteki eğme etkisi (moment) kaç N·m?", n: "Moment = kuvvet × uzaklık: 50 N × 0,12 m = 6 N·m." });
 SORU("m04l03q04", { s: "Tırmanıcı milini iki plaka tutacak. Eğilmeyi tahmin etmek için ne gerekir?", o: ["Yalnız destek sayısı", "Destek aralığı ve yükün yeri", "Yalnız boştaki hız"], d: 1, n: "Yük desteğe ne kadar uzaksa mil o kadar eğilir." });
 
 SORU("m04l04q01", { s: "Besleyici mili altıgen dişliyi döndürüyor ama yana kayıyor. Eksik olan ne?", o: ["Daha büyük dişli", "İkinci motor", "Boyuna tutucu"], d: 2, n: "Altıgen dönmeyi iletir; kaymayı bilezik ya da halka durdurur." });
@@ -76,6 +76,9 @@ SORU("m07l03q05", { s: "Asansör arkasına çapraz eklemek istiyorsun. Neyi hesa
 
 SORU("m07l04q01", { s: "Gevşek bağlantıda plakalar cıvata gövdesine yandan bastırıyor. Bu nasıl bir yük?", o: ["Kesme", "Çekme", "Burulma"], d: 0, n: "Gövdeyi enine kesmeye çalışan yüke kesme denir." });
 SORU("m07l04q04", { s: "Atıcının somunu elle hafifçe sıkıldı. Maça hazır mı?", o: ["Evet, titreşim onu sıkar", "Evet, pul varsa yeter", "Hayır, anahtarla sıkılmalı"], d: 2, n: "Elle sıkılan somun yeterli bastırma vermez ve titreşimde gevşer." });
+SORU("m07l05q01", { s: "Küçük bir braketi deleceksin, mengene dolu. Ne yaparsın?", o: ["Elimle sıkıca tutarım", "Arkadaşıma tuttururum", "Mengeneyi beklerim"], d: 2, n: "Dönen uç parçayı kaparsa onu el tutamaz." });
+SORU("m07l05q02", { s: "Uç başlarken gezindi, delik 3 mm kaydı. Sıradaki parçada ne yaparsın?", o: ["Önce nokta izi açarım", "Matkabı daha hızlı çeviririm", "Parçayı elimle yönlendiririm"], d: 0, n: "Çukur, ucu doğru yerde başlatır." });
+SORU("m07l05q03", { s: "Delik bitti, uç hâlâ dönüyor. Talaşı nasıl alırsın?", o: ["Uç dönerken elimle", "Uç durunca fırçayla", "Uç dönerken eldivenle"], d: 1, n: "Dönen uç ve keskin talaş eli yaralar; önce dur, sonra fırça." });
 
 SORU("m08l01q02", { s: "Toplayıcı merdanesinin çevresi 0,2 m, saniyede 10 tur atıyor. Yüzey hızı kaç m/s?", n: "0,2 × 10 = 2 m/s." });
 SORU("m08l01q04", { s: "Devri aynı bırakıp daha büyük çaplı merdane taktın. Yüzey hızı?", o: ["Artar", "Azalır", "Aynı kalır"], d: 0, n: "Her turda yüzey daha uzun yol alır." });
@@ -124,7 +127,7 @@ SORU("m11l02q06", { s: "Oran kısa yola göre seçilmişti. Robot artık hep 12 
 SORU("m11l02q07", { s: "İki sürüş oranı arasında kaldınız. Neye göre seçersin?", o: ["Yalnız en yüksek hıza", "Dişlinin küçüklüğüne", "Sık gidilen yoldaki süreye"], d: 2, n: "Aynı yükle, sık gidilen mesafede ölç; akım ve sıcaklığa da bak." });
 SORU("m11l04q06", { s: "Kod, robot açılır açılmaz tekerin nereye baktığını neyden öğrenir?", o: ["Sürüş motorunun dişlisinden", "Mutlak açı ölçerden", "Akünün geriliminden"], d: 1, n: "Mutlak açı ölçer, teker kıpırdamadan yönünü bilir." });
 SORU("m07l01q06", { s: "Toplayıcının ucu ağır. Braketi nereye bağlarsın?", o: ["İnce yan kapağa", "Kablo kanalına", "Şasiye inen direğe"], d: 2, n: "Yük sağlam bir yoldan şasiye, oradan tekerlere inmeli." });
-SORU("m09l02q06", { s: "İki katlı kademeli asansörde motor 40 cm ip sardı. Taşıyıcı kaç cm yükselir?", sayi: 80, n: "Kademeli düzende taşıyıcı, sarılan ipin iki katı yol alır: 2 × 40 = 80." });
+SORU("m09l02q06", { s: "Bir hareketli kademesi olan asansörde motor 40 cm ip sardı. Taşıyıcı kaç cm yükselir?", sayi: 80, n: "Kademeli düzende taşıyıcı, sarılan ipin iki katı yol alır: 2 × 40 = 80." });
 SORU("m09l02q07", { s: "Asansörü sürekli ipli düzene çevirdin. Aynı yük için ne değişir?", o: ["İp kuvveti azalır, daha çok ip sarılır", "İp kuvveti artar, daha az ip sarılır", "Yalnız çerçevenin rengi ve boyu"], d: 0, n: "Sürekli düzende kuvvet küçülür; aynı yükseklik için daha çok ip gerekir." });
 SORU("m12l01q06", { s: "Robot hedeften uzaklaştı, atış açısı aynı kalacak. İlk neyi değiştirirsin?", o: ["Çıkış hızını azaltırım", "Çıkış hızını artırırım", "Hiçbir şeyi, yine girer"], d: 1, n: "Aynı açıda daha uzağa gitmek için top daha hızlı çıkmalı." });
 SORU("m12l02q06", { s: "Topun uçarken dönmesini istiyorsun. Hangi atıcı bunu verir?", o: ["Aynı hızda dönen iki volan", "Duran iki teker", "Tek volan ve sabit kapak"], d: 2, n: "Kapağa sürtünen yüz yavaş, volandaki yüz hızlı gider: top döner." });
@@ -134,9 +137,9 @@ SORU("m04l02q03", { o: ["Motor devrini iki katına çıkarınca ne olduğunu", "
 
 SORU("m11l02q08", { s: "Oran 7 : 1. Teker 10 tur atsın diye motor kaç tur atar?", sayi: 70, pay: 0.01, n: "Tekerin her turu için motor 7 tur atar: 10 × 7 = 70." });
 SORU("m03l02q06", { s: "Devrilmeden en sert fren 6 m/s². 3 m/s hızdan en az kaç saniyede durursun?", sayi: 0.5, pay: 0.01, n: "3 ÷ 6 = 0,5 sn. Daha kısa sürede durmaya çalışırsan robot öne devrilir." });
-SORU("m08l05q01", { s: "Denemede boşluğu ve devri birlikte değiştirdin, top geçti. Sorun ne?", o: ["Kartonla yapılan deneme sayılmaz", "Hangi değişikliğin işe yaradığı bilinmez", "Artık metal parça kesilemez"], d: 1, n: "İki ayar birlikte değişince sebep ayrılamaz. Birini sabit tutup yeniden dene." });
+SORU("m08l05q01", { s: "Denemede boşluğu ve devri birlikte değiştirdin, parça geçti. Sorun ne?", o: ["Kartonla yapılan deneme sayılmaz", "Hangi değişikliğin işe yaradığı bilinmez", "Artık metal parça kesilemez"], d: 1, n: "İki ayar birlikte değişince sebep ayrılamaz. Birini sabit tutup yeniden dene." });
 SORU("m08l05q02", { s: "Toplayıcının ölçüsünden emin değilsin. İlk ne yaparsın?", o: ["Karton ya da kontrplakla hızlıca denerim", "Bütün metal parçaları keserim", "Maç gününe kadar beklerim"], d: 0, n: "Ucuz deneme, yanlış ölçüyü metal ve zaman harcanmadan gösterir." });
-SORU("m08l05q03", { s: "Denemede 130 mm boşlukta top geçti. Deftere ne yazarsın?", o: ["Yalnız “oldu” yazarım", "Yalnız deneyenin adını yazarım", "Boşluğu, sonucu ve sabit tutulanları"], d: 2, n: "Ölçü ve koşul yazılıysa aynı denemeyi başkası da tekrarlayabilir." });
+SORU("m08l05q03", { s: "Denemede 35 mm boşlukta köpük halka geçti. Deftere ne yazarsın?", o: ["Yalnız “oldu” yazarım", "Yalnız deneyenin adını yazarım", "Boşluğu, sonucu ve sabit tutulanları"], d: 2, n: "Ölçü ve koşul yazılıysa aynı denemeyi başkası da tekrarlayabilir." });
 
 /* simülasyon ve kısa oyunların kapanış soruları; kopyası kapi.js'te */
 SORU("m02l03q06", { s: "10 dişli çark, 40 dişli çarkı döndürüyor. Çıkış torku ne olur?", o: ["Yaklaşık 4 katına çıkar", "Dörtte bire iner", "Aynı kalır"], d: 0, n: "40 bölü 10, 4 eder; birazı sürtünmeye gider. Hız ise dörtte bire iner." });
@@ -145,7 +148,7 @@ SORU("m03l03q06", { s: "Kaygan zeminde fren yolu neden uzar?", o: ["Robot orada 
 SORU("m11l01q06", { s: "Motorun yükü arttı, mili yavaşladı. Çektiği akım ne olur?", o: ["Azalır", "Sıfıra iner", "Artar"], d: 2, n: "Yük arttıkça motor yavaşlar ve daha çok akım çeker. En çoğunu mil durunca çeker." });
 SORU("m07l01q07", { s: "Yükü kolun ucundan duvara yaklaştırdın. Sarkma ne olur?", o: ["Azalır", "Artar", "Aynı kalır"], d: 0, n: "Yük duvara yaklaşınca kolu daha az büker. Ağır parça bu yüzden gövdeye yakın durur." });
 SORU("m11l02q09", { s: "Robotun tavan hızı düşük kalıyor. Dişli oranını ne yaparsın?", o: ["Büyütürüm", "Değiştirmem, hız orana bağlı değil", "Küçültürüm"], d: 2, n: "Oran küçülünce tekerlek daha hızlı döner. Karşılığında motorun itişi zayıflar." });
-SORU("m11l01q07", { s: "Motorun kilit akımı neyi anlatır?", o: ["Boşta dönerken çektiği akımı", "Mili dururken çektiği akımı", "Kablosunun taşıdığı akımı"], d: 1, n: "Mil dönemeyince motor en çok akımı çeker. Uzun sürerse motor ısınır." });
+SORU("m11l01q07", { s: "Motorun durma akımı neyi anlatır?", o: ["Boşta dönerken çektiği akımı", "Mili dururken çektiği akımı", "Kablosunun taşıdığı akımı"], d: 1, n: "Mil dönemeyince motor en çok akımı çeker. Uzun sürerse motor ısınır." });
 SORU("m11l02q10", { s: "Robot ağırlaştı, itme kuvveti aynı kaldı. Kalkışı nasıl değişir?", o: ["Yavaşlar", "Hızlanır", "Hiç değişmez"], d: 0, n: "Aynı kuvvet daha ağır robotu daha yavaş hızlandırır. Eklenen her parçanın bir bedeli vardır." });
 SORU("m11l01q08", { s: "Motor yüksüz dönüyor. Torku nasıldır?", o: ["En yüksek değerindedir", "Sıfıra yakındır", "Tam yarısıdır"], d: 1, n: "Yük yokken itecek bir şey de yoktur. Yük bindikçe tork artar, devir düşer." });
 

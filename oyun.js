@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   /* yayın geçişi: tarayıcı sakladığı eski sayfayı bu yeni betikle açtıysa sayfa bir kez yenilenir. Yenileme yetmezse oyun eksikle sürer */
-  var SV = "?v=7", ben = document.currentScript;
+  var SV = "?v=8", ben = document.currentScript;
   if (ben && /^http/.test(location.protocol) && ben.src.indexOf(SV) < 0) try { if (sessionStorage.getItem("ep-gecis") !== SV) { sessionStorage.setItem("ep-gecis", SV); location.reload(); return; } } catch (o) { /* kapalı */ }
   var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
   var O = window.OYUN, S = window.SALON, ana = document.getElementById("ekran"), K = KAYIT.K, yaz = KAYIT.yaz, sahneye = function () {};
@@ -82,8 +82,9 @@
 
   /* ===== Ana giriş: iki büyük kapı ===== */
   function anaEkrani() {
+    var donen = K.gunler.length && K.gunler.indexOf(new Date().toDateString()) < 0 ? O.yollar.reduce(function (n, y) { return y.u.reduce(function (n, u) { return n + u.d.filter(function (d) { return K.ders[d.id]; }).length; }, n); }, 0) : 0; /* başka gün çalışmış, bugün daha ders bitirmemiş */
     var basla = !Object.keys(K.ders).length, M = window.MARKA || {}, takim = M.ad;
-    kur("ev ana", null, ust(), e("div.karsila", {}, e("div.satir", {}, e("h1", { tabindex: -1 }, "FRC’yi oynayarak öğren"), e("div.bag", {}, e("a.nedir", { href: "#frc" }, "FRC nedir?"), gunGiris()), takim && takim !== "Spatium" ? e("span.takimadi", {}, [takim, M.no].filter(Boolean).join(" ") + " için") : null), siradakiDugme(basla)), e("div.sergi"), kapiListe(["muhendislik", "pr"].map(function (id) { var g = GIRIS[id]; return ["#" + id, [g[2], id === "pr" ? RENK.cad[1] : "#fff"], g[1], g[3]]; })), e("a.dugme.oyunagir", { href: "#oyunlar" }, "Oyna"), e("nav.ekler", { "aria-label": "Diğer sayfalar" }, e("a", { href: "#oyunlar" }, "Oyna"), e("a", { href: "dersler.html" }, "Bütün dersler"), e("a", { href: "simulasyon.html" }, "Simülasyon"), e("a", { href: "mentor.html" }, "Mentorlar için")));
+    kur("ev ana", null, ust(), e("div.karsila", {}, e("div.satir", {}, e("h1", { tabindex: -1 }, donen ? "Hoş geldin, " + donen + " ders bitti" : "FRC’yi oynayarak öğren"), e("div.bag", {}, e("a.nedir", { href: "#frc" }, "FRC nedir?"), gunGiris()), takim && takim !== "Spatium" ? e("span.takimadi", {}, [takim, M.no].filter(Boolean).join(" ") + " için") : null), siradakiDugme(basla)), e("div.sergi"), kapiListe(["muhendislik", "pr"].map(function (id) { var g = GIRIS[id]; return ["#" + id, [g[2], id === "pr" ? RENK.cad[1] : "#fff"], g[1], g[3]]; })), e("a.dugme.oyunagir", { href: "#oyunlar" }, "Oyna"), e("nav.ekler", { "aria-label": "Diğer sayfalar" }, e("a", { href: "#oyunlar" }, "Oyna"), e("a", { href: "dersler.html" }, "Bütün dersler"), e("a", { href: "simulasyon.html" }, "Simülasyon"), e("a", { href: "sezonlar.html" }, "Sezonlar"), e("a", { href: "mentor.html" }, "Mentorlar için")));
     sahneye = function () { if (S) S.holKur("ana", [{ renk: GIRIS.muhendislik[2] }, { renk: GIRIS.pr[2] }]); kapilariKoy("ana", 3.9, [10.6, 0]); if (S) S.bosta(["muhendislik", "pr"].flatMap(function (id) { var a = holVeri(id); return a.map(function (_, i) { return function () { S.holKur(id, a, i + 1); }; }).concat(function () { S.holIsit(id); }); }).concat(salonIsleri(alanlar("muhendislik")))); };
   }
 

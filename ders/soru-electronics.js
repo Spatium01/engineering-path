@@ -1,6 +1,6 @@
 /* Sadeleşen ve yeni sorular. Biçim: ders/BICIM.md */
 SORU("e00l01q02", { s: "Pitte robotun bütün gücünü tek hamlede kesmen gerek. Hangisini kullanırsın?", o: ["Dal kesicisi", "Ana kesici", "Motor sürücü"], d: 1, n: "Ana kesici akü ile robotun geri kalanı arasındadır." });
-SORU("e00l01q04", { s: "Toplayıcı motoru sıkışıp çok akım çekiyor. Onun 40 A dal kesicisi ne yapar?", o: ["O dalın yolunu açar", "Akımı ekranda gösterir", "Gerilimi sabit tutar"], d: 0, n: "Kesici aşırı akımda kendi dalını ayırır." });
+SORU("e00l01q04", { s: "Toplayıcı motoru sıkışıp çok akım çekiyor. Onun 40 A dal kesicisi ne yapar?", o: ["O dalın akımını keser", "Akımı ekranda gösterir", "Gerilimi sabit tutar"], d: 0, n: "Kesici aşırı akımda yalnız kendi dalının akımını keser, öbür dallar çalışır." });
 SORU("e00l02q01", { s: "Otonomda robot kendi kendine sürecek. Takımın kodu hangi cihazda çalışır?", o: ["Güç dağıtım kartı", "Systemcore", "Telsiz"], d: 1, n: "Systemcore kodu çalıştırır ve sürücülere komut verir." });
 SORU("e00l02q03", { s: "Atıcı motoru ile Systemcore arasına REV SPARK MAX takıldı. Bu nedir?", o: ["Motor sürücü", "Basınç sensörü", "Pnömatik valf"], d: 0, n: "Gelen komuta göre motora güç verir." });
 

@@ -1,5 +1,5 @@
 /* Üç hakkın var: örnek bir robota sekiz iyileştirmeden üçü takılır; ağırlık, akım, yapım süresi ve üç hedefin sonucu aynı anda değişir.
-   Kaynaklı: motorların boşta hızı, kilit torku ve akımı, motor ağırlıkları (gercek-deger.js), SPARK MAX 113,3 g, MK4i L2 oranı 6,75:1, 6,75 V kesme ve 7,5 V geri gelme.
+   Kaynaklı: motorların boşta hızı, durma torku ve akımı, motor ağırlıkları (gercek-deger.js), SPARK MAX 113,3 g, MK4i L2 oranı 6,75:1, 6,75 V kesme ve 7,5 V geri gelme.
    Kalan her sayı örnek değerdir: 52 kg robot, 20 saatlik yapım süresi, 0,2 sn kesilme, 8 m yol, 1,1 tutunma, 0,85 verim, akünün 12,5 V'u ve 0,020 Ω'u, akım sınırları, parça ağırlıkları, saatler, top süreleri. */
 (function () {
   "use strict";

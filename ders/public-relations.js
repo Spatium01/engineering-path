@@ -32,7 +32,7 @@ DERS("ph02l01", { s: ["kademe", "masa"], a: [
 ], k: ["ph02l01q01", "ph02l01q04", "ph02l01q05"], cep: "Katkı büyüdükçe görünürlük büyür; sınırlar baştan yazılır." });
 
 DERS("ph02l02", { s: ["forma", "aski"], a: [
-  { tur: "tahmin", h: "10 logoya çıkarsak en küçüğü nereden okunur?", basla: { sayi: 2 }, o: ["Tribünden", "Ancak yakından", "Hiçbir yerden"], d: 1, ayar: { sayi: 10 }, n: "En küçük logo ancak 2 m kadar yakından okunuyor, en büyüğü 9 cm.", i: "Okuma mesafesi modelin yaklaşık örnek kuralı: harf boyu (cm) × 1,2 m." },
+  { tur: "tahmin", h: "10 logoya çıkarsak en küçüğü nereden okunur?", basla: { sayi: 2 }, o: ["Tribünden", "Ancak yakından", "Hiçbir yerden"], d: 1, ayar: { sayi: 10 }, n: "En küçük logo ancak 1,6 m’den okunuyor, en büyüğü 7 cm.", i: "Okuma mesafesi modelin yaklaşık örnek kuralı: harf boyu (cm) × 1,2 m." },
   { tur: "dene", h: "En büyük destekçinin logosunu 28 cm yap.", c: [{ id: "duzen", ad: "Yerleşim", sec: [["tek", "Eşit"], ["kademe", "Kademeli"], ["ters", "Ters"]], ilk: "tek" }], hedef: { k: "buyuk", en: 27, cok: 29, b: "cm", h: 0 }, n: "Göğüste en büyük, omuzlarda iki orta, sırtta kalanlar.", ip: "Eşit dağıtırsan büyük destekçi büyüyemez. Yeri katkıya göre paylaştır." },
   { tur: "tahmin", h: "Sırayı tersine çevirirsek izleyen kimi büyük sanır?", basla: { duzen: "kademe" }, o: ["En az vereni", "En çok vereni", "Kimseyi büyük sanmaz"], d: 0, ayar: { duzen: "ters" }, n: "Göğse en az veren geldi. İzleyen katkıyı boyuttan okur." },
   { tur: "bul", h: "Kalan 7 logonun durduğu yüze dokun.", basla: { duzen: "kademe" }, p: "arka", ad: { on: "ön yüz", arka: "arka yüz" }, n: "Sırt geniş olduğu için çok logo orada okunacak yer bulur." },
@@ -55,7 +55,7 @@ DERS("pt01l01", { s: ["butce", "terazi"], a: [
   { tur: "tahmin", h: "Aynı parça, ama hiç pay yok. Kaç bin TL açık?", o: ["Açık yok", "20", "60"], d: 1, ayar: { kirik: 1 }, n: "40 bin artıdaydın, şimdi 20 bin açık var." },
   { tur: "dene", h: "Açığı başka satırlardan kapat.", basla: { kirik: 1 }, c: [{ id: "parca", ad: "Parça", min: 100, max: 300, adim: 10, ilk: 180, b: "bin TL" }, { id: "yol", ad: "Yol", min: 100, max: 400, adim: 10, ilk: 300, b: "bin TL" }], hedef: { k: "kalan", en: 0, cok: 20, b: "bin TL", h: 0 }, n: "Pay olmayınca kırılan parçanın masrafı başka bir işin bütçesinden çıktı.", ip: "Yol ya da Parça sürgüsünü sola çek; toplam 20 bin TL kıs." },
   { tur: "kural", h: "Bütçeyi sezon başında yaz", kiyas: [["Gider satırları", "Kayıt, parça, yol, çeşitli"], ["Kalan", "Gelir eksi gider; eksiye düşmesin"]] }
-], k: ["pt01l01q04", "pt01l01q02", "pt01l01q05"], cep: "Bütçeyi yaz, plansız giderlere baştan pay ayır." });
+], k: ["pt01l01q04", "pt01l01q02", "pt01l01q05"], cep: "Bütçeyi yaz, plansız giderlere baştan pay ayır.", sim: "sezon" });
 
 DERS("pt01l03", { s: ["plan", "masa"], a: [
   { tur: "tahmin", h: "Mart geldi, yol parası ödendi. Kasada ne kaldı?", t: "Mavi halka planı gösterir, kırmızı dilim planı aşan harcamayı.", o: ["Yarısından çoğu", "Tanıtıma yetecek kadar", "Hiç para"], d: 2, ayar: { ay: 5 }, n: "Kasa boş. Oysa Nisan’da tanıtım gideri bekliyor.", i: "Tutarlar ve aylar örnek." },
@@ -63,7 +63,7 @@ DERS("pt01l03", { s: ["plan", "masa"], a: [
   { tur: "dene", h: "Nisan: sezonu tamamlatacak kesintiyi seç.", basla: { ay: 6 }, c: [{ id: "kes", ad: "Neyi kes", sec: [["yok", "Yok"], ["kayit", "Kayıt"], ["parca", "Parça"], ["yol", "Yol"], ["tanitim", "Tanıtım"]], ilk: "yok" }], hedef: { k: "durum", v: "sezon tamam" }, iste: "Para sezon sonuna kadar yetsin.", n: "Kesilebilen, henüz harcanmamış ve yarışmayı engellemeyen kalemdi.", ip: "Harcanmış parayı geri kesemezsin." },
   { tur: "tahmin", h: "Yol parasını martta hiç ödemeseydin?", basla: { ay: 6 }, o: ["Sezon tamamlanır", "Parça alınamaz", "Yarışmaya gidilemez"], d: 2, ayar: { kes: "yol" }, n: "Para kasada kalırdı ama takım yarışmaya gidemezdi." },
   { tur: "kural", h: "Planla gerçeği yan yana tut", kiyas: [["Her ay", "Satır satır plan ve harcanan"], ["Satır aşınca", "Nedenini yaz, kalanı gözden geçir"], ["Sezon sonu", "Farkları yeni bütçeye taşı"]] }
-], k: ["pt01l03q01", "pt01l03q04", "pt01l03q02"], cep: "Planı gerçekle satır satır karşılaştır, sapmayı erken gör." });
+], k: ["pt01l03q01", "pt01l03q04", "pt01l03q02"], cep: "Planı gerçekle satır satır karşılaştır, sapmayı erken gör.", sim: "sezon" });
 
 DERS("pt02l03", { s: ["paraizi", "masa"], a: [
   { tur: "dene", h: "Paranın tamamının izini göster.", t: "Sponsor 50 bin TL verdi. Fiş ya da fatura, harcamanın belgesi.", c: [{ id: "fis", ad: "Saklanan fiş", min: 0, max: 5, adim: 1, ilk: 0 }], hedef: { k: "izlenen", en: 100, cok: 100, b: "%", h: 0 }, n: "Beş harcama, beş belge: sponsor her kuruşu görüyor.", ip: "Paranın izini belge gösterir. Sakladığın belge arttıkça görünen para artar." },

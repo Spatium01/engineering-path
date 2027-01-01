@@ -13,7 +13,7 @@ DERS("e00l02", { s: ["beyin", "ag"], a: [
   { tur: "tahmin", h: "Kol itili. CAN hattı koparsa motor ne yapar?", t: "CAN, Systemcore ile sürücüyü bağlayan haberleşme kablosu.", basla: { kol: 60 }, o: ["Son hızda dönmeye devam eder", "Durur", "Ters döner"], d: 1, ayar: { can: 0 }, n: "Güç kablosu yerinde ama komut gelmiyor. Sürücü komutsuz kalınca motoru durdurur." },
   { tur: "tahmin", h: "Telsiz bağlantısı gidince ekranda ne yazar?", basla: { kol: 60 }, o: ["etkin", "devre dışı", "bağlantı yok"], d: 2, ayar: { telsiz: 0 }, n: "Sürücü istasyonuna ulaşamayan robot kendini durdurur." },
   { tur: "sirala", h: "Komutun izlediği yolu diz.", o: ["Kumanda kolu", "Telsiz", "Systemcore", "Motor sürücü"], n: "Güç aküden, komut Systemcore’dan gelir. Motor sürücüde ikisi buluşur." }
-], k: ["e00l02q01", "e00l02q03"], cep: "Güç aküden, komut Systemcore’dan gelir." });
+], k: ["e00l02q01", "e00l02q03"], cep: "Güç aküden, komut Systemcore’dan gelir.", sim: "kesit" });
 
 DERS("e01l01", { s: ["kapali", "devre"], a: [
   { tur: "tahmin", h: "Dönüş kablosu sökük. Anahtarı kapatırsak?", t: "Anahtarı kapatmak, yolu birleştirmek demek.", basla: { donus: 0 }, o: ["Lamba yanar", "Lamba loş yanar", "Lamba yanmaz"], d: 2, ayar: { anahtar: 1 }, n: "Akım gidecek yer bulsa da dönecek yol bulamazsa hiç akmaz." },
@@ -65,7 +65,7 @@ DERS("e00l05", { s: ["kesici", "kesit"], a: [
 
 DERS("e06l05", { s: ["sinir", "yaris"], a: [
   { tur: "tahmin", h: "Sınırı 60 A yaptık. 5 m’yi hangi robot önce geçer?", o: ["Sınırsız robot", "Sınırlı robot", "Berabere"], d: 1, ayar: { sinir: 60 }, n: "1,32 saniyeye karşı 4,80. Sınırsız robot patinaj yaptı, aküsü çöktü.", i: "60 kg, 4 sürüş motorlu örnek robot." },
-  { tur: "tahmin", h: "Sınırı 20 A’ye indirirsek süre ne olur?", basla: { sinir: 60 }, o: ["Uzar", "Daha da kısalır", "Aynı kalır"], d: 0, ayar: { sinir: 20 }, n: "1,77 saniye. Çok kısınca motor yeterince itemiyor." },
+  { tur: "dene", h: "Patinajı kes, aküyü ayakta tut.", basla: { tutus: 1 }, c: [{ id: "sinir", ad: "Akım sınırı", sec: [[60, "60 A"], [70, "70 A"], [200, "200 A"]], ilk: 200 }], hedef: { k: "enaz", en: 6.8, b: "V", h: 1, ve: { k: "patinaj", v: "yok" } }, iste: "Patinaj olmasın, akü 6,8 V’un altına inmesin.", n: "60 A’da patinaj olmadı. Akünün en düşük gerilimi 7,14 V’tu.", ip: "Koşu bitince hem en düşük gerilime hem patinaj satırına bak.", i: "Bu örnekte 20 A’de motorun itişi azalır ve 5 m’yi geçmek 1,77 saniye sürer." },
   { tur: "dene", h: "5 m’yi 1,4 saniyenin altında geç.", t: "Her değişiklikte koşu yeniden başlar.", c: [{ id: "sinir", ad: "Akım sınırı", min: 20, max: 200, adim: 10, ilk: 200, b: "A" }], hedef: { k: "sure", en: 1, cok: 1.4, b: "sn", h: 2 }, n: "Orta bir sınır hem iter hem aküyü ayakta tutar.", i: "En iyi sınır robota göre değişir, denemeyle bulunur.", ip: "Yüksek sınır aküyü çökertir, düşük sınır itişi keser. Sınırı adım adım indir." },
   { tur: "sirala", h: "Sınırsız robot neden geç kaldı? Diz.", o: ["Motorlar çok akım çeker", "Akü gerilimi çöker", "Güç kesilir, robot bekler"], n: "Akım sınırı zinciri ilk halkada durdurur." },
   { tur: "kural", h: "Sınır yazılımdan verilir", t: "Akım sınırı, motor sürücünün motora vereceği en yüksek akımdır." }

@@ -59,7 +59,7 @@
       h: "Takım numarası uzaktan okunsun. En çok hangisi işe yarar?", o: ["Daha çok renk", "Daha uzun slogan", "Büyük ve zıt renkli rakam"], d: 2, n: "Uzaktan okunmayı rakamın boyu ve zeminle farkı belirler. Süs ve yazı yer kaplar.",
       q: { id: "pm00l06q03", s: "Beyaz zeminde sarı yazı uzaktan seçilmiyor. İlk neyi değiştirirsin?", o: ["Yazı ile zemin arasındaki kontrastı", "Afişin kâğıdını", "Takımın adını"], d: 0, n: "Koyu zeminde açık, açık zeminde koyu yazı uzaktan seçilir. Sonra yazıyı büyütürsün." } },
     goz: { ders: ["m11l01", "Motorun karakteri"], kapak: "kapak/goz-karari.webp", bit: ["button", "Bitir", 1],
-      q: { id: "m11l01q07", s: "Motorun kilit akımı neyi anlatır?", o: ["Boşta dönerken çektiği akımı", "Mili dururken çektiği akımı", "Kablosunun taşıdığı akımı"], d: 1, n: "Mil dönemeyince motor en çok akımı çeker. Uzun sürerse motor ısınır." } },
+      q: { id: "m11l01q07", s: "Motorun durma akımı neyi anlatır?", o: ["Boşta dönerken çektiği akımı", "Mili dururken çektiği akımı", "Kablosunun taşıdığı akımı"], d: 1, n: "Mil dönemeyince motor en çok akımı çeker. Uzun sürerse motor ısınır." } },
     parca: { ders: ["c09l01", "Üç görünüş"], kapak: "kapak/hangi-parca.webp", bit: ["button", "Bitir", 1],
       q: { id: "c09l01q06", s: "Parçanın derinliğini hangi görünüş vermez?", o: ["Üstten görünüş", "Soldan görünüş", "Önden görünüş"], d: 2, n: "Önden bakınca en ve yükseklik görünür. Derinlik üstten ve yandan okunur." } },
     ittifak: { ders: ["sc00l05", "İttifak seçimi"], sahne: "canvas", odak: [0.5, 0.5, 0.55, 0.7], bit: ["button", "Sıradaki durum", 1],
@@ -126,7 +126,7 @@
     d.onclick = function () { is(); }; p.oncancel = function (o) { o.preventDefault(); d.click(); };
     H.classList.add("kapida"); document.body.append(p); p.showModal(); if (v.sahne && !resim) birak = pencere(b);
     return {
-      alt: alt, hazir: function (yazi) { d.textContent = yazi; d.classList.remove("ikinci"); },
+      alt: alt, ikincil: function () { d.classList.add("ikinci"); }, hazir: function (yazi, sonra) { if (sonra) is = sonra; d.textContent = yazi; d.classList.remove("ikinci"); },
       koy: function (l, yazi, sonra) { b.replaceChildren.apply(b, l.concat(alt)); d.textContent = yazi; d.classList.toggle("ikinci", yazi === "Geç"); is = sonra; b.scrollTop = 0; var h = b.querySelector("h2"); h.tabIndex = -1; h.focus({ preventScroll: true }); },
       cik: function () { if (gitti) return; gitti = 1; cik(); H.classList.remove("kapida"); birak(); if (az) return kapan(); p.classList.add("gider"); setTimeout(kapan, 450); }
     };
@@ -139,12 +139,14 @@
   /* f: sayfanın kendi sıradaki işi. Kapanış bir kez gelir; geldikten sonra f hemen çalışır */
   function son(f) {
     var h = K.kapi[id] || [-1, 0], t = h[0]; if (h[1]) return f(); K.biten = (Array.isArray(K.biten) ? K.biten : []).concat(id); /* sirada.js okur */ yaz(t, 1); var E = ekran("Kapanış", f, v.kapak);
+    /* asıl yol büyük düğme, oyunda kalmak ikincil */
+    function yol() { var s = bag("Sıradaki", "index.html#siradaki"); s.className = "dugme"; E.ikincil(); E.alt.append(s, bag("Dersi: " + v.ders[1], "ders.html#" + v.ders[0])); }
     function kanitla() {
       var n = e("p", "kapineden"), l = siklar(v.q.o, function (i) {
         var ok = i === v.q.d; sonucla(l, v.q.d, i); cal(ok ? "dogru" : "yanlis"); KAYIT.cevap(v.q.id, ok); n.append(e("b", "", ok ? "Doğru. " : "Bu sefer olmadı. "), v.q.n); if (!ok) n.append(" Tekrar’da yine soracağız.");
-        E.hazir("Devam"); E.alt.append(bag("Sıradaki", "index.html#siradaki"), bag("Dersi: " + v.ders[1], "ders.html#" + v.ders[0])); E.alt.scrollIntoView({ block: "end", behavior: az ? "auto" : "smooth" });
+        E.hazir("Oyunda kal", E.cik); yol(); E.alt.scrollIntoView({ block: "end", behavior: az ? "auto" : "smooth" });
       });
-      n.setAttribute("role", "status"); E.koy([e("small", "", "Bir soru"), e("h2", "", v.q.s)].concat(l, n), "Geç", E.cik);
+      n.setAttribute("role", "status"); E.koy([e("small", "", "Bir soru"), e("h2", "", v.q.s)].concat(l, n), "Geç", function () { E.koy([e("small", "", "Bitti"), e("h2", "", "Yola devam edelim mi?")], "Oyunda kal", E.cik); yol(); });
     }
     if (!v.h) return kanitla();
     var l = siklar(v.o), n = e("p", "kapineden"); sonucla(l, v.d, t); n.append(e("b", "", t === v.d ? "Doğru bildin. " : t < 0 ? "Cevap bu. " : "Öyle olmadı. "), v.n);

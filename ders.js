@@ -8,7 +8,8 @@
   /* 29 Aralık'tan önceki yarım kayıt: bu derslerde ilk adımların sırası değişti. 2. adımda (ya da yazılı adıma kadar) kalmışsa baştan açılır. Yeni kayıtta çözümlerin yanında s durur; 11. turda sırası değişenler ESKI2'de, s: 2. */
   var ESKI = {}; "m02l01 m01l02:3 m02l04 m05l04 m04l03 m03l03 m11l02:3 m07l04:3 m08l01 m09l02 m09l05 m12l02:3 c00l04 c01l03 c06l02:4 c07l01 c09l01 c11l03 e01l03 e02l03 e06l01:3 e03l01 m13l02 e10l05 r09l02 sc00l02:3 sc00l03 sc01l02 sc01l04 pm01l02 pm02l01 ph02l01 pt01l01 pt02l03 po00l05 po02l03 pa01l04".split(" ").forEach(function (x) { x = x.split(":"); ESKI[x[0]] = +x[1] || 2; });
   var ESKI2 = { ph01l01: 2, ph02l04: 2, pa03l02: 4, pa03l03: 4, pm01l01: 4 };
-  function eskiYer(id, y) { var s = y[3] && y[3].s; if (s && !(s < 2 && ESKI2[id])) return; if (y[0] <= Math.max(s ? 0 : ESKI[id] || 0, ESKI2[id] || 0)) y[0] = 1; y[3] = { s: 2 }; }
+  var EKLI = { pt00l05: 5, m08l02: 5 }; /* bu sıraya sonradan adım eklendi: eski toplamla kaydedilen yer bir ileri kayar */
+  function eskiYer(id, y) { if (EKLI[id] && y[1] < L.a.length) { if (y[0] >= EKLI[id]) y[0]++; y[1] = L.a.length; } var s = y[3] && y[3].s; if (s && !(s < 2 && ESKI2[id])) return; if (y[0] <= Math.max(s ? 0 : ESKI[id] || 0, ESKI2[id] || 0)) y[0] = 1; y[3] = { s: 2 }; }
   var canli = null, D = {}, a = null, L = null, no = -1, bitti = {}, sahne = null, sayac = 0;
   window.DERS = function (id, d) { D[id] = d; };
   var AD = { tahmin: "Tahmin et", dene: "Dene", bul: "Bul", sirala: "Sırala", kural: "Kural", soru: "Kanıtla", cep: "Cebinde kalsın" };
@@ -127,6 +128,7 @@
       var is = hepsi && KAYIT.elinle(a.u); if (is) g.append(is);
       if (d.git && d.git[0] !== s.adres) g.append(e("a.odul", { href: d.git[0] }, e("b", {}, d.git[1]), e("span", {}, d.git[2])));
       if (d.sim && SIM[d.sim] && s.adres.indexOf("sim/" + d.sim + "/")) g.append(e("a.odul", { href: "sim/" + d.sim + "/index.html" }, e("b", {}, SIM[d.sim]), e("span", {}, "Öğrendiğini simülasyonda dene"))); gecti();
+      if (ilk && (!KAYIT.K.rol || KAYIT.K.rol === "tur") && window.ROLLER && O.rota.indexOf(a.d.id) >= 0 && O.rota.every(function (i) { return K.ders[i]; })) g.append(e("p.nicin", {}, e("b", {}, "Başlangıç turunu bitirdin. "), "Takımda ne yapmak istersin? Dersler ona göre gelsin; sonra Dersler sayfasından değiştirebilirsin."), e("div.rolsec", {}, ROLLER.map(function (r) { return e("button", { type: "button", ac: function () { K.rol = r.id; KAYIT.yaz(); var h = SIRADA.simdi().adres; SIRADA.git(h); location.href = h.replace(/^#/, "index.html#"); } }, r.ad); })));
       g.append(e("p.nicin", {}, e("b", {}, "Sıradaki: " + s.ad + (/[?!.…]$/.test(s.ad) ? " " : ". ")), s.neden + (s.tur === "ders" ? "" : " Bugünlük burada da bırakabilirsin.")));
       if (sd) g.append(e("a.bilen", { href: sd.d.adres }, "Ya da derse geç: " + sd.d.ad));
       g.append(KAYIT.sorun(function () { return a.d.ad + " (" + a.d.id + ")"; }));

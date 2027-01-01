@@ -1,5 +1,5 @@
-/* Veri sayfası avı: üreticinin dört sayısından (boşta devir, kilit torku, kilit akımı, boşta akım; 12 V) çizilen doğrusal motor eğrisinde istenen nokta aranır.
-   Doğrusal model: devir = w0(1−x), akım = i0+(is−i0)x, güç = tork × açısal hız; x = tork / kilit torku. Bulunan avlar "ep-av" kaydında durur. */
+/* Veri sayfası avı: üreticinin dört sayısından (boşta devir, durma torku, durma akımı, boşta akım; 12 V) çizilen doğrusal motor eğrisinde istenen nokta aranır.
+   Doğrusal model: devir = w0(1−x), akım = i0+(is−i0)x, güç = tork × açısal hız; x = tork / durma torku. Bulunan avlar "ep-av" kaydında durur. */
 (function () {
   "use strict";
   var TINI = globalThis.TINI || { cal: function () {} }; /* yayın geçişinde eski sayfa tini.js'i istemez: oyun sessiz sürer */
@@ -9,15 +9,15 @@
   function devirde(m, n) { return 1 - n / D.MOTOR[m].w0; }
   function gucte(m, w) { return (1 - Math.sqrt(1 - w / nokta(m, 0.5).guc)) / 2; } /* az akımlı kök */
   function verimde(m) { var o = D.MOTOR[m]; return (Math.sqrt(o.i0 * o.is) - o.i0) / (o.is - o.i0); }
-  /* kolaydan zora; b: av başındaki ipucu; o: gösterilen ölçüler (yoksa hepsi), av ilerledikçe çoğalır; c: gösterilen çizgiler (devir, akim, guc); x: cevap; tol: kilit torkunun payı */
+  /* kolaydan zora; b: av başındaki ipucu; o: gösterilen ölçüler (yoksa hepsi), av ilerledikçe çoğalır; c: gösterilen çizgiler (devir, akim, guc); x: cevap; tol: durma torkunun payı */
   var AV = [
     { id: "n8000", m: "n550", s: "Motorun mili dakikada 8000 tur dönüyor. Bu hangi nokta?", c: ["devir"], x: devirde("n550", 8000), tol: 0.035, n: "Yük yokken mil dakikada 11.000 tur döner, buna boşta devir denir. Yük bindikçe hız düz bir çizgiyle iner.", o: ["Devir"], b: "Mavi çizgi hız, sağa gittikçe yük artar. Dik çizgiyi kaydır, hız 8000 dev/dk olunca bırak." },
     { id: "kilit", m: "neo", s: "Mil sıkıştı, motor dönemiyor. Hangi nokta?", c: ["devir", "akim"], x: 1, tol: 0.04, n: "Buna kilit noktası denir, mil durur. Tork (döndürme etkisi) ve akım en yüksektir, elektriğin hepsi ısıya döner.", o: ["Tork", "Devir", "Akım"], b: "Kırmızı çizgi akım, sayıları sağda. Alttaki sayı yükün kendisi: tork, birimi N·m." },
-    { id: "x4500", m: "x60", s: "Yük bindi, devir 6000’den 4500’e düştü. Hangi nokta?", c: ["devir"], x: devirde("x60", 4500), tol: 0.035, n: "Devir dörtte bir azaldıysa yük kilit torkunun dörtte biridir. Doğrusal modelde kural bu kadar basit.", o: ["Tork", "Devir", "Akım"] },
+    { id: "x4500", m: "x60", s: "Yük bindi, devir 6000’den 4500’e düştü. Hangi nokta?", c: ["devir"], x: devirde("x60", 4500), tol: 0.035, n: "Devir dörtte bir azaldıysa yük durma torkunun dörtte biridir. Doğrusal modelde kural bu kadar basit.", o: ["Tork", "Devir", "Akım"] },
     { id: "neo40", m: "neo", s: "Motor 40 A çekiyor. Hangi nokta?", c: ["devir", "akim"], x: akimda("neo", 40), tol: 0.035, n: "Akım çizgisi 40 A’ya burada varır. Yük arttıkça akım da aynı oranda artar.", k: "Üretici 40 A’de yaklaşık 380 W yazar.", b: "Akımı sağdaki sayılardan oku. Bulunca güç de görünür: tork ile hızın çarpımı." },
     { id: "x6040", m: "x60", s: "Yine 40 A, bu kez Kraken X60. Hangi nokta?", c: ["devir", "akim"], x: akimda("x60", 40), tol: 0.025, n: "Kraken aynı akımda NEO’dan daha az zorlar ama çok daha hızlı döner. Güç bu yüzden fazladır.", k: "Üretici 40 A’de 413 W ölçmüş." },
     { id: "v100", m: "vortex", s: "Akım 100 A’yı nerede geçer?", c: ["devir", "akim"], x: akimda("vortex", 100), tol: 0.035, n: "Daha kilitlenmeden 100 A’yı geçti. Akım sınırı motoru bu bölgeden uzak tutar." },
-    { id: "guc", m: "neo", s: "Motor en yüksek gücü nerede verir?", c: ["devir", "akim"], x: 0.5, tol: 0.05, n: "Kilit torkunun yarısında. Tork fazlaysa mil yavaş, hız fazlaysa tork az kalır.", k: "Üretici en yüksek gücü 406 W yazar." },
+    { id: "guc", m: "neo", s: "Motor en yüksek gücü nerede verir?", c: ["devir", "akim"], x: 0.5, tol: 0.05, n: "Durma torkunun yarısında. Tork fazlaysa mil yavaş, hız fazlaysa tork az kalır.", k: "Üretici en yüksek gücü 406 W yazar." },
     { id: "cim200", m: "cim", s: "200 W’ı en az akım çekerek nerede verir?", c: ["guc", "akim"], x: gucte("cim", 200), tol: 0.035, n: "Güç eğrisi 200 W’tan iki kez geçer. Sağdaki noktada aynı güç için dört kat akım çekilir.", k: "Üretici en yüksek gücü 337 W yazar." },
     { id: "verim", m: "x44", s: "Elektriğin en büyük payını harekete çeviren nokta nerede?", c: ["devir", "akim"], x: verimde("x44"), tol: 0.045, n: "Buna en yüksek verim denir. Motor hızlı döner, yükü azdır. Dişli oranı motoru bu bölgede tutacak gibi seçilir.", k: "Üretici en yüksek verimi %81,5 yazar." }
   ];
@@ -93,7 +93,7 @@
   }
   function bitti() {
     TINI.cal("bitti"); var h = n("h1", "", "Eğri artık elinde"), l = n("ul", "avlar"), alt = n("div", "alt"); h.tabIndex = -1; a = null; tez = null; AV.forEach(function (v, i) { var li = n("li"), b = n("button", "", v.s); b.type = "button"; b.prepend(n("b", "", D.MOTOR[v.m].ad)); b.onclick = function () { ac(i); }; li.append(b); l.append(li); });
-    alt.append(dugme("Baştan oyna", function () { ac(0); }, "bak")); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("veri-avi.html", "index.html"), h, n("p", "", "Yeni bir motorun veri sayfasında da aynı dört sayıyı ara: boşta devir, kilit torku, kilit akımı, boşta akım."), l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
+    alt.append(dugme("Baştan oyna", function () { ac(0); }, "bak")); kok.className = "bitti"; kok.replaceChildren(KAYIT.ust("veri-avi.html", "index.html"), h, n("p", "", "Yeni bir motorun veri sayfasında da aynı dört sayıyı ara: boşta devir, durma torku, durma akımı, boşta akım."), l, alt); scrollTo(0, 0); h.focus({ preventScroll: true });
   }
   requestAnimationFrame(function don(z) { requestAnimationFrame(don); var dt = Math.min(0.05, (z - son) / 1000 || 0), c; son = z; if (!tez || document.hidden || az.matches || !a) return; c = bul("canvas"); if (!c) return; tez.don(-nokta(a.m, x).devir / 60 * 2 * PI * dt / 60); tez.ciz(c); }); /* 60 kat yavaş */
   addEventListener("resize", function () { if (a) boyut(); });

@@ -321,12 +321,13 @@
     var ben = null; function basla() { ben = kos(S.sinir); T0 = 0; }
     function neden() { if (T0 == null) return "bekliyor"; var l = son ? ben.l : ben.l.slice(0, Math.floor(T0 / 0.005) + 1); return l.some(function (q) { return q[3]; }) ? "akü çöktü, güç kesiliyor" : !son ? "koşuyor" : ben.t > 1.4 ? "itiş zayıf kaldı" : "aküsü ayakta"; }
     return {
-      states: { yaris: { cam: [-3.4, 6.4, 6.8], look: [0.2, 0.2, 0] } }, durum: { yaris: { ad: 1 } }, ilk: { sinir: 200, kos: 0 }, sifir: function () { T0 = null; son = null; bek = 0; ben = kos(S.sinir); },
+      states: { yaris: { cam: [-3.4, 6.4, 6.8], look: [0.2, 0.2, 0] } }, durum: { yaris: { ad: 1 } }, ilk: { sinir: 200, kos: 0, tutus: 0 }, sifir: function () { T0 = null; son = null; bek = 0; ben = kos(S.sinir); },
       deg: function (id, v) { if (id === "sinir") { T0 = null; ben = kos(S.sinir); son = null; bek = 0.35; } if (id === "kos" && v) { son = null; T0 = null; bek = 0.05; } },
       update: function (t, dt) { var z = performance.now(), g = Math.min(0.4, Math.max(dt, (z - zs) / 1000)); zs = z; /* yavaş makinede de koşu gerçek süresinde biter */ if (bek > 0) { bek -= g; if (bek <= 0) basla(); } if (T0 != null) { T0 += g; if (T0 >= Math.max(ben.t, ref.t)) { T0 = Math.max(ben.t, ref.t); } if (T0 >= ben.t && !son) son = ben; }
         rb.forEach(function (o, i) { var s = i ? ben : ref, n = T0 == null ? -1 : Math.min(s.l.length - 1, Math.floor(T0 / 0.005)), q = n < 0 ? [0, 0, 12.6, 0, 0] : s.l[n], bit = n >= s.l.length - 1, x = -L / 2 + 0.1 - 0.62 + q[0] * u; if (n < 0) o.r.position.x = damp(o.r.position.x, x, 10, dt); else { o.r.position.x = x; if (!bit) o.r.userData.mods.forEach(function (m) { m.children[0].userData.spin.rotation.y += (q[1] / 0.0508) * dt * 0.35; }); }
           o.dm.g.position.x = o.r.position.x - 0.45; o.dm.git(t, dt, n >= 0 && !bit && q[4] ? 0.55 : 0); o.e.userData.yaz(bit ? sayi(s.t, 2) + " sn" : sayi(q[2], 1) + " V", bit ? "5 metre" : q[3] ? "güç kesildi" : q[4] ? "patinaj" : "akü", bit ? "#ffffff" : q[3] ? "#ff7a5c" : "#ffc93d"); }); },
-      olc: function () { return [{ k: "sure", ad: "Senin süren", v: son ? son.t : T0 == null ? "…" : sayi(T0, 1) + " sn…", b: "sn", h: 2, en: 1, cok: 4 }, { k: "enaz", ad: "Akünün en düşüğü", v: son ? son.lo : "…", b: "V", h: 1, en: 4, cok: 13 }, { k: "durum", ad: "Robotun", v: neden() }]; },
+      olc: function () { return [{ k: "sure", ad: "Senin süren", v: son ? son.t : T0 == null ? "…" : sayi(T0, 1) + " sn…", b: "sn", h: 2, en: 1, cok: 4 }, { k: "enaz", ad: "Akünün en düşüğü", v: son ? son.lo : "…", b: "V", h: S.tutus ? 2 : 1, en: 4, cok: 13 },
+        S.tutus ? { k: "patinaj", ad: "Patinaj", v: son ? (son.l.some(function (q) { return q[4]; }) ? "var" : "yok") : "…" } : { k: "durum", ad: "Robotun", v: neden() }]; },
       parca: { sinirsiz: rb[0].r, sinirli: rb[1].r }, tutamak: []
     };
   });

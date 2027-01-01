@@ -11,7 +11,7 @@
       ["m04", "Mil ve rulman", [["m04l02", "Rulman", "Mil plakaya sürtmeden nasıl döner?"], ["m04l03", "İki yerden tut", "Tek yerden tutulan mil neden eğilir?"], ["m04l04", "Mil kaçmasın", "Mili yerinde ne tutar?"]]],
       ["m03", "Denge ve çekiş", [["m03l02", "Devrilme", "Robot neden asansörü açıkken devrilir?"], ["m03l03", "Sürtünme", "Güçlü motor neden yerinde patinaj yapar?"]]],
       ["m11", "Motor ve sürüş", [["m11l01", "Motorun karakteri", "Motor en güçlü ne zaman, en hızlı ne zaman?"], ["m11l02", "Doğru oranı seç", "Hızlı robot neden yarışı kaybedebilir?"], ["m11l03", "Tank mı, swerve mü?", "Yana kaymak ne kazandırır?"], ["m11l04", "Swerve modülünün içi", "Bir tekerleğe neden iki motor?"]]],
-      ["m07", "Sağlam yapı", [["m07l01", "Yük nereden geçer?", "Kuvvet şasinin içinde nereye gider?"], ["m07l03", "Üçgen neden sağlam?", "Kare çerçeve neden yamulur?"], ["m07l04", "Cıvata nasıl tutar?", "Cıvatayı sıkmak neden kesilmeyi önler?"]]],
+      ["m07", "Sağlam yapı", [["m07l01", "Yük nereden geçer?", "Kuvvet şasinin içinde nereye gider?"], ["m07l03", "Üçgen neden sağlam?", "Kare çerçeve neden yamulur?"], ["m07l04", "Cıvata nasıl tutar?", "Cıvatayı sıkmak neden kesilmeyi önler?"], ["m07l05", "Deliği doğru yere del", "Matkap neden parçayı elinden kapar?", 1]]],
       ["m08", "Toplayıcı", [["m08l01", "Topu yakala", "Tekerlek toptan hızlı mı dönmeli?"], ["m08l02", "Sıkıştırma", "Topu ne kadar ezmeli?"], ["m08l05", "Önce kartonla dene", "Metal kesmeden ne öğrenebilirsin?", 1]]],
       ["m09", "Kaldırma ve tırmanma", [["m09l02", "Kademeli asansör", "Asansör kendi boyunun iki katına nasıl çıkar?"], ["m09l04", "Kol ve boşluk", "Kolun ucu neden sallanır?"], ["m09l05", "Tırmanma", "Güç kesilince robot neden düşmez?"]]],
       ["m12", "Atıcı", [["m12l01", "Hız ve açı", "Aynı hedefe kaç farklı atış var?"], ["m12l02", "Topu kavra", "Top neden dönerek çıkar?"], ["m12l03", "Seri atış", "İkinci top neden kısa düşer?"]]],
@@ -48,7 +48,7 @@
       ["r10", "Kanıtla tanı", [["r10l02", "Kayıtlara bak", "O anda ne oldu?"], ["r10l03", "Belirtiden nedene", "Robot sola çekiyor. Kod mu, mekanik mi?"]]]
     ],
     strategy: [
-      ["pt00", "Oyunu anla", [["pt00l05", "Bir FRC maçı", "2 dakika 40 saniyede ne oluyor?"], ["pt00l06", "Kuraldan robota", "Kılavuzu okuyunca ilk ne çizilir?"], ["pt00l01", "Sahadaki roller", "Üç robot aynı işi yaparsa ne olur?"], ["pt00l02", "Turnuva günü", "Pitte kim ne yapar?"]]],
+      ["pt00", "Oyunu anla", [["pt00l05", "Bir FRC maçı", "Maç başlayınca robotlar ne yapıyor?"], ["pt00l06", "Kuraldan robota", "Kılavuzu okuyunca ilk ne çizilir?"], ["pt00l08", "Neyi yapmayacağız?", "Her işi yapan robot neden yetişmez?", 1], ["pt00l01", "Sahadaki roller", "Üç robot aynı işi yaparsa ne olur?"], ["pt00l09", "Kısa komut", "Koç bağırırken robot kaç metre gider?", 1], ["pt00l07", "Teknik kontrol", "Bitmiş robot neden sahaya alınmaz?", 1], ["pt00l02", "Turnuva günü", "Pitte kim ne yapar?"]]],
       ["sc00", "Gözlem ve seçim", [["sc00l02", "Maçta ne yazılır?", "Altı robotu tek kişi izleyebilir mi?"], ["sc00l03", "Sayıları oku", "Ortalaması yüksek takım daha mı iyi?"], ["sc00l06", "Sıralama puanı", "Kaybeden takım nasıl öne geçer?"], ["sc00l04", "Maç planı", "Rakibi görünce plan nasıl değişir?"], ["sc00l05", "İttifak seçimi", "İlk seçimde en iyi robotu mu alırsın?"]]],
       ["sc01", "Scout kaydını tut", [["sc01l01", "Kaydı kim görür?", "Sayıları herkes değiştirebilirse?"], ["sc01l02", "Gördüğünü yaz", "Göremediğin tırmanışa ne yazarsın?"], ["sc01l03", "İnternet yoksa", "Kaydettiğin maç nereye gider?"], ["sc01l04", "Listeyi kur", "En çok atan neden birinci değil?"]]]
     ],
@@ -84,5 +84,5 @@
   /* sadeleşen ve yeni sorular (ders/soru-<alan>.js) */
   window.SORU = function (id, s) { var q = havuz[id] = havuz[id] || { id: id }; if (!q.alan) O.yollar.forEach(function (y) { y.u.forEach(function (u) { u.d.forEach(function (d) { if (id.indexOf(d.id) === 0) q.alan = y.id; }); }); }); for (var k in s) q[k] = s[k]; };
   /* yeni başlayanın yolu: alanlardan seçilmiş on ders */
-  O.rota = ["pt00l05", "m00l04", "m02l02", "m11l03", "e00l01", "r01l01", "c00l01", "sc00l02", "po00l03", "pa01l01"];
+  O.rota = ["pt00l05", "m00l04", "m02l01", "m11l03", "e00l01", "r01l01", "c00l01", "sc00l02", "po00l03", "pa01l01"];
 })();

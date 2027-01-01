@@ -8,7 +8,7 @@ DERS("po00l01", { s: ["aile", "masa"], a: [
 ], k: ["po00l01q02", "po00l01q03"], cep: "Küçükler LEGO League, sonra Tech Challenge ve FRC." });
 
 DERS("po00l03", { s: ["yedek", "saha"], a: [
-  { tur: "tahmin", h: "Komşunun motoru yandı, sıradaki maçta ortağın. Vermezsen?", t: "İttifak, maçta birlikte oynayan üç takım.", o: ["İttifakın 2 robotla oynar", "Maç ertelenir", "Seni hiç etkilemez"], d: 0, ayar: { mac: 2 }, n: "Komşun sahaya çıkamadı, eksik kalan senin ittifakın oldu." },
+  { tur: "tahmin", h: "Maçtaki ortağının motoru yandı. Yedeğini vermezsen?", t: "İttifak, maçta birlikte oynayan üç takım.", o: ["İttifakın 2 robotla oynar", "Maç ertelenir", "Seni hiç etkilemez"], d: 0, ayar: { mac: 2 }, n: "Komşun sahaya çıkamadı, eksik kalan senin ittifakın oldu." },
   { tur: "dene", h: "İttifakın sahaya 3 robotla çıksın.", basla: { mac: 2 }, c: [{ id: "ver", ad: "Yedek motor", sec: [[0, "Bende kalsın"], [1, "Ver"]], ilk: 0 }], hedef: { k: "sen", en: 3, cok: 3, b: "robot", h: 0 }, n: "Bir yedeğini verdin, kutunda hâlâ 2 motor var.", ip: "Ortağın çıkamazsa ittifakın eksik kalır. Kutundaki yedeğe bak." },
   { tur: "tahmin", h: "Komşun bu kez rakibin. Verirsen ne olur?", basla: { mac: 1 }, o: ["Rakip 3 robotla oynar", "Rakip yine 2 robot kalır", "Senin robotun çıkamaz"], d: 0, ayar: { ver: 1 }, n: "Rakibin tam kadro çıktı. Maçın zorlaştı ama adil oynandı." },
   { tur: "bul", h: "Yardım edebilmeni sağlayan şeye dokun.", p: "kutu", ad: { kutu: "yedek parça kutusu", tezgah: "komşunun tezgâhı", sen: "senin robotun" }, n: "Düzenli tutulan yedek kutusu, zor anda paylaşacak parça demek." },

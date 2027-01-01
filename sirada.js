@@ -49,7 +49,7 @@
     if (h.length && !(t[0] === n && t[1] === v.bugun)) return { tur: "tekrar", ad: "Kısa tekrar", adres: "#tekrar/sira", neden: h.length > 5 ? "Bekleyen " + h.length + " sorudan beşi." : h.every(function (i) { return K.ara[i]; }) ? "Zamanı gelen " + h.length + " soru." : "Daha önce takıldığın " + h.length + " soru." };
     function oyun(zorla) { /* uygun oyun yoksa boş döner; zorla: başka hiçbir şey kalmadı */
       z = !d && konular(K, v.yollar)[0]; u = z ? z.u : K.son && unite(v.yollar, K.son + "q1"); y = alan(v.yollar, u) || v.yollar.find(function (y) { return y.id === K.yol; }); o = oyunSec(K, v.yollar, u, y, v.telefon); if (o.p > 2 && !zorla) return null;
-      return { tur: "oyun", ad: o.o[1], adres: o.o[0], neden: !z && !K.son ? "Araya kısa bir oyun." : o.yakin === 2 ? "Farklı bir şey dene." : (o.yakin ? "Aynı alandan: " + y.ad : (z ? "Takıldığın konu: " : "Son çalıştığın konu: ") + u.ad) + ". Bir de oynayarak dene." }; }
+      return { tur: "oyun", ad: o.o[1], adres: o.o[0], neden: !z && !K.son ? "Araya kısa bir oyun." : o.yakin === 2 ? "Farklı bir şey dene." : (o.yakin ? "Aynı alandan: " + y.ad : (z ? "Takıldığın konu: " : "Son çalıştığın konu: ") + u.ad).replace(/([^?!.…])$/, "$1.") + " Bir de oynayarak dene." }; }
     if (fark > 0 && fark % 3 === 0 && (o = oyun())) return o; /* öneriyi geçen de, uygun oyun bulunmayan da üç adım sonra yenisini görür */
     if (d) return ders();
     if (!(dizi(K.gunun)[0] === v.bugun && K.gunun[1] >= 0)) return { tur: "gun", ad: "Günün parçası", adres: "#gun", neden: "Bugünün tek sorusu." };

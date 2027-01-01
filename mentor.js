@@ -8,7 +8,7 @@
       giris: ["Bir robot maçı tek başına kazanabilir mi?", "Zor. Üç robot aynı tarafta oynar, buna ittifak denir."],
       sim: ["kesit", "İçeri yolculuk", "Robotun içine girin. Bir kişi sürsün, ötekiler gördükleri parçanın adını söylesin."],
       tel: ["gercek-boy.html", "Gerçek boyutunda", "Ekranı bir kartla ayarlayın. Rulman, zincir ve cıvatayı bulup robotta nerede durduklarını tahmin edin."],
-      yok: "Herkes bir robot çizsin. Topu yerden alan, taşıyan ve atan yeri işaretlesin.",
+      yok: "Herkes bir robot çizsin. Oyun parçasını yerden alan, taşıyan ve bırakan yeri işaretlesin.",
       son: ["Üç robot da aynı işi yaparsa ne olur?", "Aynı yerde sıkışırlar, öbür işler boş kalır. İttifak işi bölüşür."] },
     { id: "disli-tork", ad: "Dişli ve tork", amac: "Dişli oranının hızı ve torku nasıl değiştirdiği görülür.", ders: "m02l03", el: "m02",
       giris: ["Aynı motorla daha ağır bir yük nasıl kaldırılır?", "Dişli oranını büyüterek. Mil yavaşlar, torku artar."],

@@ -11,7 +11,10 @@
   function baslangic(t, r) { var d = dogruSira(t), s; do s = karistir(d, r); while (yanlis(t, s).length < 3); return s; }
   function yanlis(t, s) { var d = dogruSira(t); return s.filter(function (x, i) { return x !== d[i]; }); }
   /* beş tur: önce görülmeyenler, aynı ölçüt arka arkaya gelmez */
+  /* hiç oynamamış kişiye motor ve malzeme adı istemeyen beş tur gelir */
+  var ILK = ["avuc", "teker-hiz", "teker-agirlik", "disli-hiz", "robot-agirlik"];
   function sec(goren, r) {
+    if (!goren.length) return ILK.map(function (i) { return D.TUR.find(function (t) { return t.id === i; }); });
     var yeni = karistir(D.TUR.filter(function (t) { return goren.indexOf(t.id) < 0; }), r), eski = karistir(D.TUR.filter(function (t) { return goren.indexOf(t.id) >= 0; }), r), l = [], i;
     function renk(t) { return D.TIP[t.tip][3]; }
     while (l.length < OYUN) { var h = yeni.length ? yeni : eski, son = l[l.length - 1]; for (i = 0; i < h.length && son && renk(h[i]) === renk(son); i++); if (i === h.length && h === yeni && eski.length) { h = eski; for (i = 0; i < h.length && renk(h[i]) === renk(son); i++); } l.push(h.splice(i < h.length ? i : 0, 1)[0]); }
@@ -40,7 +43,7 @@
     t = oyun[no]; sira = baslangic(t, Math.random); secili = null; bitti = false; var tip = D.TIP[t.tip], renk = window.KOYUTON(tip[3]);
     if (window.KOYU) renk = { "#9fc5ad": "#35604c", "#5190d6": "#234f80", "#fbbf24": "#6e4c0a", "#ea6565": "#8a3338" }[tip[3]]; document.documentElement.style.setProperty("--z", renk); document.body.className = window.KOYU ? "salon" : "acik";
     var h = n("h1", "", tip[0]), bas = n("header", "bas"), l = n("ol", "sira"), alt = n("div", "alt"), uc = n("div", "uclar"); h.tabIndex = -1;
-    bas.append(h, n("p", "", t.ne)); uc.append(n("span", "", tip[1]), n("span", "", tip[2])); uc.setAttribute("aria-hidden", "true");
+    bas.append(h, n("p", "", t.ne + (/[?!.]$/.test(t.ne) ? " " : ". ") + "Resimler aynı ölçekte değil.")); uc.append(n("span", "", tip[1]), n("span", "", tip[2])); uc.setAttribute("aria-hidden", "true");
     sira.forEach(function (i) {
       var p = t.p[i], li = n("li"), k = n("button", "kart"), c = n("canvas"), y = n("span", "yazi"); li.dataset.i = i; k.type = "button"; k.setAttribute("aria-pressed", "false"); c.dataset.ad = p[1]; c.setAttribute("aria-hidden", "true"); y.append(n("b", "", p[0]), n("i", "deger")); k.append(n("span", "cubuk"), c, y); li.append(k); l.append(li); tut(li, k);
     });
