@@ -112,12 +112,12 @@
   /* ===== Sonuç ===== */
   function bitir() {
     var id = S.id, o = ozet(d), sure = d.P.sure, r = hy, fark = o.sonuc - r.sonuc, iyi = sure ? fark > 0 : fark < 0, kim = r.ornek ? "Örnek sürüşten " : "Önceki denemenden ";
-    tin(!S.son[id] && Object.keys(P.LISTE).every(function (k) { return k === id || S.son[k]; }) ? "bitti" : iyi || Math.abs(fark) < 0.005 ? "hedef" : "dogru");
-    ek = { ben: o, o: r }; S.son[id] = o; yaz();
+    tin(d.yarim ? "yanlis" : !S.son[id] && Object.keys(P.LISTE).every(function (k) { return k === id || S.son[k]; }) ? "bitti" : iyi || Math.abs(fark) < 0.005 ? "hedef" : "dogru");
+    ek = { ben: o, o: r }; if (!d.yarim) { S.son[id] = o; yaz(); } /* 90 sn dolunca yarım kalan sürüş kaydedilmez */
     $("s-puan").innerHTML = sure ? o.sonuc + "<small>" + (d.P.sarj ? " kapı" : " FUEL") + "</small>" : say(o.sonuc, 2) + "<small> sn</small>";
     var degis = ayarlar().filter(function (k) { return o.c[k] !== r.c[k]; }), yz = function (k, c) { return AYAR[k].y(c[k]).replace(/<[^>]+>/g, "").replace(" : 1", ""); };
-    $("s-fark").textContent = (Math.abs(fark) < 0.005 ? "Hayaletle aynı" : kim + (sure ? Math.abs(fark) + (iyi ? " fazla" : " eksik") : say(Math.abs(fark), 2) + " sn " + (iyi ? "hızlı" : "yavaş"))) + (degis.length === 1 ? " (" + AYAR[degis[0]].ad.toLowerCase() + " " + yz(degis[0], r.c) + " → " + yz(degis[0], o.c) + ")" : "") + ".";
-    $("s-soz").textContent = teshis(d); zaman = 0; oyna = true; ol("son"); renkSec(renk); C.kapiRenk(-1); C.yay.visible = false;
+    $("s-fark").textContent = d.yarim ? "90 sn doldu, parkur bitmedi. Bu deneme kaydedilmedi." : (Math.abs(fark) < 0.005 ? "Hayaletle aynı" : kim + (sure ? Math.abs(fark) + (iyi ? " fazla" : " eksik") : say(Math.abs(fark), 2) + " sn " + (iyi ? "hızlı" : "yavaş"))) + (degis.length === 1 ? " (" + AYAR[degis[0]].ad.toLowerCase() + " " + yz(degis[0], r.c) + " → " + yz(degis[0], o.c) + ")" : "") + ".";
+    $("s-soz").textContent = d.yarim ? "" : teshis(d); zaman = 0; oyna = true; ol("son"); renkSec(renk); C.kapiRenk(-1); C.yay.visible = false;
   }
   function teshis(d) {
     var o = d.o, c = d.b.c, t = d.t, ka = Math.round(H.kaymaAkimi(c)), oran = Math.round(o.tavan / t * 100);

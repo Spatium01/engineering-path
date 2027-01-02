@@ -65,7 +65,7 @@ var PARKUR = (function () {
       var x = b.x, y = b.y; H.adim(b, it, D, yer); if (this.sayac++ % 8 === 0) this.kati(); this.t += D; if (P.sase) this.govde(D);
       if (b.kayma > 0.6) this.o.kayma += D; if (b.kesik) this.o.kesik += D; if (b.hiz > v * 0.9) this.o.tavan += D; this.o.enV = Math.min(this.o.enV, b.V); this.o.enHiz = Math.max(this.o.enHiz, b.hiz); this.o.enAmper = Math.max(this.o.enAmper, b.cekilen);
       if (P.kapi.length && gec(P.kapi[this.kapi], x, y, b.x, b.y)) { this.gecis.push(this.t); this.olay = "kapi"; if (P.sarj) this.puan++; if (++this.kapi === P.kapi.length) return this.bit(); }
-      if (P.sure && this.t >= P.sure || P.hedef && this.puan >= P.hedef) return this.bit(); if (this.t > 90) return this.bit();
+      if (P.sure && this.t >= P.sure || P.hedef && this.puan >= P.hedef) return this.bit(); if (this.t > 90) { this.yarim = true; return this.bit(); }
       if (this.t >= this.kayitT) { this.kayitT += 1 / 30; this.yaz(); }
     }
     if (this.top.length) { n = Math.ceil(dt * 120); for (var i = 0; i < n; i++) this.toplarAdim(dt / n, g); }
